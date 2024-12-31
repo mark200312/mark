@@ -1,0 +1,2088 @@
+Component: ARM Compiler 5.06 update 7 (build 960) Tool: armlink [4d3601]
+
+==============================================================================
+
+Section Cross References
+
+    startup_gd32f30x_hd.o(STACK) refers (Special) to heapauxi.o(.text) for __use_two_region_memory
+    startup_gd32f30x_hd.o(HEAP) refers (Special) to heapauxi.o(.text) for __use_two_region_memory
+    startup_gd32f30x_hd.o(RESET) refers (Special) to heapauxi.o(.text) for __use_two_region_memory
+    startup_gd32f30x_hd.o(RESET) refers to startup_gd32f30x_hd.o(STACK) for __initial_sp
+    startup_gd32f30x_hd.o(RESET) refers to startup_gd32f30x_hd.o(.text) for Reset_Handler
+    startup_gd32f30x_hd.o(RESET) refers to gd32f30x_it.o(i.NMI_Handler) for NMI_Handler
+    startup_gd32f30x_hd.o(RESET) refers to gd32f30x_it.o(i.HardFault_Handler) for HardFault_Handler
+    startup_gd32f30x_hd.o(RESET) refers to gd32f30x_it.o(i.MemManage_Handler) for MemManage_Handler
+    startup_gd32f30x_hd.o(RESET) refers to gd32f30x_it.o(i.BusFault_Handler) for BusFault_Handler
+    startup_gd32f30x_hd.o(RESET) refers to gd32f30x_it.o(i.UsageFault_Handler) for UsageFault_Handler
+    startup_gd32f30x_hd.o(RESET) refers to gd32f30x_it.o(i.SVC_Handler) for SVC_Handler
+    startup_gd32f30x_hd.o(RESET) refers to gd32f30x_it.o(i.DebugMon_Handler) for DebugMon_Handler
+    startup_gd32f30x_hd.o(RESET) refers to gd32f30x_it.o(i.PendSV_Handler) for PendSV_Handler
+    startup_gd32f30x_hd.o(RESET) refers to gd32f30x_it.o(i.SysTick_Handler) for SysTick_Handler
+    startup_gd32f30x_hd.o(RESET) refers to tools.o(i.TIMER3_IRQHandler) for TIMER3_IRQHandler
+    startup_gd32f30x_hd.o(RESET) refers to usart.o(i.USART0_IRQHandler) for USART0_IRQHandler
+    startup_gd32f30x_hd.o(RESET) refers to usart.o(i.USART1_IRQHandler) for USART1_IRQHandler
+    startup_gd32f30x_hd.o(RESET) refers to usart.o(i.USART2_IRQHandler) for USART2_IRQHandler
+    startup_gd32f30x_hd.o(.text) refers (Special) to heapauxi.o(.text) for __use_two_region_memory
+    startup_gd32f30x_hd.o(.text) refers to system_gd32f30x.o(i.SystemInit) for SystemInit
+    startup_gd32f30x_hd.o(.text) refers to __main.o(!!!main) for __main
+    startup_gd32f30x_hd.o(.text) refers to startup_gd32f30x_hd.o(HEAP) for Heap_Mem
+    startup_gd32f30x_hd.o(.text) refers to startup_gd32f30x_hd.o(STACK) for Stack_Mem
+    main.o(i.main) refers to implement.o(i.System_Init) for System_Init
+    main.o(i.main) refers to implement.o(i.Implement) for Implement
+    system_gd32f30x.o(i.SystemCoreClockUpdate) refers to system_gd32f30x.o(.data) for SystemCoreClock
+    system_gd32f30x.o(i.SystemInit) refers to system_gd32f30x.o(i.system_clock_config) for system_clock_config
+    system_gd32f30x.o(i.system_clock_config) refers to system_gd32f30x.o(i.system_clock_120m_irc8m) for system_clock_120m_irc8m
+    delay.o(i.delay_init) refers to delay.o(.data) for g_fac_us
+    delay.o(i.delay_ms) refers to delay.o(i.delay_us) for delay_us
+    delay.o(i.delay_us) refers to delay.o(.data) for g_fac_us
+    usart.o(.rev16_text) refers (Special) to use_no_semi_2.o(.text) for __use_no_semihosting
+    usart.o(.revsh_text) refers (Special) to use_no_semi_2.o(.text) for __use_no_semihosting
+    usart.o(i.RS485_SendBox_1_Data) refers (Special) to use_no_semi_2.o(.text) for __use_no_semihosting
+    usart.o(i.RS485_SendBox_1_Data) refers to usart.o(i.RS485_delay) for RS485_delay
+    usart.o(i.RS485_SendBox_1_Data) refers to gd32f30x_gpio.o(i.gpio_bit_set) for gpio_bit_set
+    usart.o(i.RS485_SendBox_1_Data) refers to gd32f30x_usart.o(i.usart_flag_get) for usart_flag_get
+    usart.o(i.RS485_SendBox_1_Data) refers to gd32f30x_usart.o(i.usart_data_transmit) for usart_data_transmit
+    usart.o(i.RS485_SendBox_1_Data) refers to gd32f30x_gpio.o(i.gpio_bit_reset) for gpio_bit_reset
+    usart.o(i.RS485_SendBox_2_Data) refers (Special) to use_no_semi_2.o(.text) for __use_no_semihosting
+    usart.o(i.RS485_SendBox_2_Data) refers to usart.o(i.RS485_delay) for RS485_delay
+    usart.o(i.RS485_SendBox_2_Data) refers to gd32f30x_gpio.o(i.gpio_bit_set) for gpio_bit_set
+    usart.o(i.RS485_SendBox_2_Data) refers to gd32f30x_usart.o(i.usart_flag_get) for usart_flag_get
+    usart.o(i.RS485_SendBox_2_Data) refers to gd32f30x_usart.o(i.usart_data_transmit) for usart_data_transmit
+    usart.o(i.RS485_SendBox_2_Data) refers to gd32f30x_gpio.o(i.gpio_bit_reset) for gpio_bit_reset
+    usart.o(i.RS485_Send_MasterData) refers (Special) to use_no_semi_2.o(.text) for __use_no_semihosting
+    usart.o(i.RS485_Send_MasterData) refers to usart.o(i.RS485_delay) for RS485_delay
+    usart.o(i.RS485_Send_MasterData) refers to gd32f30x_gpio.o(i.gpio_bit_set) for gpio_bit_set
+    usart.o(i.RS485_Send_MasterData) refers to gd32f30x_usart.o(i.usart_flag_get) for usart_flag_get
+    usart.o(i.RS485_Send_MasterData) refers to gd32f30x_usart.o(i.usart_data_transmit) for usart_data_transmit
+    usart.o(i.RS485_Send_MasterData) refers to gd32f30x_gpio.o(i.gpio_bit_reset) for gpio_bit_reset
+    usart.o(i.RS485_delay) refers (Special) to use_no_semi_2.o(.text) for __use_no_semihosting
+    usart.o(i.USART0_IRQHandler) refers (Special) to use_no_semi_2.o(.text) for __use_no_semihosting
+    usart.o(i.USART0_IRQHandler) refers to gd32f30x_usart.o(i.usart_interrupt_flag_get) for usart_interrupt_flag_get
+    usart.o(i.USART0_IRQHandler) refers to gd32f30x_usart.o(i.usart_flag_get) for usart_flag_get
+    usart.o(i.USART0_IRQHandler) refers to gd32f30x_usart.o(i.usart_data_receive) for usart_data_receive
+    usart.o(i.USART0_IRQHandler) refers to gd32f30x_usart.o(i.usart_interrupt_flag_clear) for usart_interrupt_flag_clear
+    usart.o(i.USART0_IRQHandler) refers to usart.o(.data) for rxcountMaster
+    usart.o(i.USART0_IRQHandler) refers to usart.o(.bss) for rxbufferMaster
+    usart.o(i.USART1_IRQHandler) refers (Special) to use_no_semi_2.o(.text) for __use_no_semihosting
+    usart.o(i.USART1_IRQHandler) refers to gd32f30x_usart.o(i.usart_interrupt_flag_get) for usart_interrupt_flag_get
+    usart.o(i.USART1_IRQHandler) refers to gd32f30x_usart.o(i.usart_flag_get) for usart_flag_get
+    usart.o(i.USART1_IRQHandler) refers to gd32f30x_usart.o(i.usart_data_receive) for usart_data_receive
+    usart.o(i.USART1_IRQHandler) refers to gd32f30x_usart.o(i.usart_interrupt_flag_clear) for usart_interrupt_flag_clear
+    usart.o(i.USART1_IRQHandler) refers to usart.o(.data) for rxcountBOX1
+    usart.o(i.USART1_IRQHandler) refers to usart.o(.bss) for rxbufferBOX1
+    usart.o(i.USART2_IRQHandler) refers (Special) to use_no_semi_2.o(.text) for __use_no_semihosting
+    usart.o(i.USART2_IRQHandler) refers to gd32f30x_usart.o(i.usart_interrupt_flag_get) for usart_interrupt_flag_get
+    usart.o(i.USART2_IRQHandler) refers to gd32f30x_usart.o(i.usart_flag_get) for usart_flag_get
+    usart.o(i.USART2_IRQHandler) refers to gd32f30x_usart.o(i.usart_data_receive) for usart_data_receive
+    usart.o(i.USART2_IRQHandler) refers to gd32f30x_usart.o(i.usart_interrupt_flag_clear) for usart_interrupt_flag_clear
+    usart.o(i.USART2_IRQHandler) refers to usart.o(.data) for rxcountBOX2
+    usart.o(i.USART2_IRQHandler) refers to usart.o(.bss) for rxbufferBOX2
+    usart.o(i._sys_command_string) refers (Special) to use_no_semi_2.o(.text) for __use_no_semihosting
+    usart.o(i._sys_exit) refers (Special) to use_no_semi_2.o(.text) for __use_no_semihosting
+    usart.o(i._ttywrch) refers (Special) to use_no_semi_2.o(.text) for __use_no_semihosting
+    usart.o(i.fputc) refers (Special) to use_no_semi_2.o(.text) for __use_no_semihosting
+    usart.o(i.fputc) refers to gd32f30x_usart.o(i.usart_flag_get) for usart_flag_get
+    usart.o(i.fputc) refers to gd32f30x_usart.o(i.usart_data_transmit) for usart_data_transmit
+    usart.o(i.usart_init) refers (Special) to use_no_semi_2.o(.text) for __use_no_semihosting
+    usart.o(i.usart_init) refers to gd32f30x_rcu.o(i.rcu_periph_clock_enable) for rcu_periph_clock_enable
+    usart.o(i.usart_init) refers to gd32f30x_gpio.o(i.gpio_init) for gpio_init
+    usart.o(i.usart_init) refers to gd32f30x_usart.o(i.usart_deinit) for usart_deinit
+    usart.o(i.usart_init) refers to gd32f30x_usart.o(i.usart_baudrate_set) for usart_baudrate_set
+    usart.o(i.usart_init) refers to gd32f30x_usart.o(i.usart_stop_bit_set) for usart_stop_bit_set
+    usart.o(i.usart_init) refers to gd32f30x_usart.o(i.usart_word_length_set) for usart_word_length_set
+    usart.o(i.usart_init) refers to gd32f30x_usart.o(i.usart_parity_config) for usart_parity_config
+    usart.o(i.usart_init) refers to gd32f30x_usart.o(i.usart_receive_config) for usart_receive_config
+    usart.o(i.usart_init) refers to gd32f30x_usart.o(i.usart_transmit_config) for usart_transmit_config
+    usart.o(i.usart_init) refers to gd32f30x_usart.o(i.usart_interrupt_enable) for usart_interrupt_enable
+    usart.o(i.usart_init) refers to gd32f30x_misc.o(i.nvic_irq_enable) for nvic_irq_enable
+    usart.o(i.usart_init) refers to gd32f30x_usart.o(i.usart_enable) for usart_enable
+    usart.o(i.usart_init) refers to gd32f30x_gpio.o(i.gpio_bit_reset) for gpio_bit_reset
+    usart.o(i.usart_init) refers to gd32f30x_gpio.o(i.gpio_pin_remap_config) for gpio_pin_remap_config
+    usart.o(.bss) refers (Special) to use_no_semi_2.o(.text) for __use_no_semihosting
+    usart.o(.data) refers (Special) to use_no_semi_2.o(.text) for __use_no_semihosting
+    tools.o(i.FWDGT_Feed) refers to gd32f30x_fwdgt.o(i.fwdgt_counter_reload) for fwdgt_counter_reload
+    tools.o(i.FWDGT_Init) refers to gd32f30x_fwdgt.o(i.fwdgt_write_enable) for fwdgt_write_enable
+    tools.o(i.FWDGT_Init) refers to gd32f30x_fwdgt.o(i.fwdgt_config) for fwdgt_config
+    tools.o(i.FWDGT_Init) refers to gd32f30x_fwdgt.o(i.fwdgt_counter_reload) for fwdgt_counter_reload
+    tools.o(i.FWDGT_Init) refers to gd32f30x_fwdgt.o(i.fwdgt_enable) for fwdgt_enable
+    tools.o(i.GDFLASH_Read) refers to tools.o(i.GDFLASH_ReadHalfWord) for GDFLASH_ReadHalfWord
+    tools.o(i.GDFLASH_Write) refers to gd32f30x_fmc.o(i.fmc_unlock) for fmc_unlock
+    tools.o(i.GDFLASH_Write) refers to tools.o(i.GDFLASH_Read) for GDFLASH_Read
+    tools.o(i.GDFLASH_Write) refers to gd32f30x_fmc.o(i.fmc_page_erase) for fmc_page_erase
+    tools.o(i.GDFLASH_Write) refers to tools.o(i.GDFLASH_Write_NoCheck) for GDFLASH_Write_NoCheck
+    tools.o(i.GDFLASH_Write) refers to gd32f30x_fmc.o(i.fmc_lock) for fmc_lock
+    tools.o(i.GDFLASH_Write) refers to tools.o(.bss) for FLASH_BUF
+    tools.o(i.GDFLASH_Write_NoCheck) refers to gd32f30x_fmc.o(i.fmc_halfword_program) for fmc_halfword_program
+    tools.o(i.TIM3_Int_Init) refers to gd32f30x_rcu.o(i.rcu_periph_clock_enable) for rcu_periph_clock_enable
+    tools.o(i.TIM3_Int_Init) refers to gd32f30x_timer.o(i.timer_deinit) for timer_deinit
+    tools.o(i.TIM3_Int_Init) refers to gd32f30x_timer.o(i.timer_struct_para_init) for timer_struct_para_init
+    tools.o(i.TIM3_Int_Init) refers to gd32f30x_timer.o(i.timer_init) for timer_init
+    tools.o(i.TIM3_Int_Init) refers to gd32f30x_timer.o(i.timer_interrupt_enable) for timer_interrupt_enable
+    tools.o(i.TIM3_Int_Init) refers to gd32f30x_misc.o(i.nvic_irq_enable) for nvic_irq_enable
+    tools.o(i.TIM3_Int_Init) refers to gd32f30x_timer.o(i.timer_enable) for timer_enable
+    tools.o(i.TIM3_Int_Init) refers to tools.o(i.FWDGT_Init) for FWDGT_Init
+    tools.o(i.TIMER3_IRQHandler) refers to gd32f30x_timer.o(i.timer_interrupt_flag_get) for timer_interrupt_flag_get
+    tools.o(i.TIMER3_IRQHandler) refers to tools.o(i.FWDGT_Feed) for FWDGT_Feed
+    tools.o(i.TIMER3_IRQHandler) refers to led.o(i.gpio_togglepin) for gpio_togglepin
+    tools.o(i.TIMER3_IRQHandler) refers to gd32f30x_timer.o(i.timer_interrupt_flag_clear) for timer_interrupt_flag_clear
+    led.o(i.DoorLock_Init) refers to gd32f30x_rcu.o(i.rcu_periph_clock_enable) for rcu_periph_clock_enable
+    led.o(i.DoorLock_Init) refers to gd32f30x_gpio.o(i.gpio_init) for gpio_init
+    led.o(i.DoorLock_Init) refers to gd32f30x_gpio.o(i.gpio_bit_reset) for gpio_bit_reset
+    led.o(i.Get_Adc) refers to gd32f30x_adc.o(i.adc_regular_channel_config) for adc_regular_channel_config
+    led.o(i.Get_Adc) refers to gd32f30x_adc.o(i.adc_software_trigger_enable) for adc_software_trigger_enable
+    led.o(i.Get_Adc) refers to gd32f30x_adc.o(i.adc_flag_get) for adc_flag_get
+    led.o(i.Get_Adc) refers to gd32f30x_adc.o(i.adc_regular_data_read) for adc_regular_data_read
+    led.o(i.Get_Adc_Average) refers to led.o(i.Get_Adc) for Get_Adc
+    led.o(i.Get_Adc_Average) refers to delay.o(i.delay_ms) for delay_ms
+    led.o(i.Get_NTC_Temp) refers to led.o(i.Get_Adc_Average) for Get_Adc_Average
+    led.o(i.Get_NTC_Temp) refers to f2d.o(x$fpl$f2d) for __aeabi_f2d
+    led.o(i.Get_NTC_Temp) refers to dmul.o(x$fpl$dmul) for __aeabi_dmul
+    led.o(i.Get_NTC_Temp) refers to d2f.o(x$fpl$d2f) for __aeabi_d2f
+    led.o(i.Get_NTC_Temp) refers to led.o(i.cellNtcTemp) for cellNtcTemp
+    led.o(i.LED_Init) refers to gd32f30x_rcu.o(i.rcu_periph_clock_enable) for rcu_periph_clock_enable
+    led.o(i.LED_Init) refers to gd32f30x_gpio.o(i.gpio_init) for gpio_init
+    led.o(i.LED_Init) refers to gd32f30x_gpio.o(i.gpio_bit_reset) for gpio_bit_reset
+    led.o(i.NTC_Init) refers to gd32f30x_rcu.o(i.rcu_periph_clock_enable) for rcu_periph_clock_enable
+    led.o(i.NTC_Init) refers to gd32f30x_gpio.o(i.gpio_init) for gpio_init
+    led.o(i.NTC_Init) refers to gd32f30x_adc.o(i.adc_deinit) for adc_deinit
+    led.o(i.NTC_Init) refers to gd32f30x_rcu.o(i.rcu_adc_clock_config) for rcu_adc_clock_config
+    led.o(i.NTC_Init) refers to gd32f30x_adc.o(i.adc_mode_config) for adc_mode_config
+    led.o(i.NTC_Init) refers to gd32f30x_adc.o(i.adc_special_function_config) for adc_special_function_config
+    led.o(i.NTC_Init) refers to gd32f30x_adc.o(i.adc_data_alignment_config) for adc_data_alignment_config
+    led.o(i.NTC_Init) refers to gd32f30x_adc.o(i.adc_external_trigger_config) for adc_external_trigger_config
+    led.o(i.NTC_Init) refers to gd32f30x_adc.o(i.adc_external_trigger_source_config) for adc_external_trigger_source_config
+    led.o(i.NTC_Init) refers to gd32f30x_adc.o(i.adc_channel_length_config) for adc_channel_length_config
+    led.o(i.NTC_Init) refers to gd32f30x_adc.o(i.adc_enable) for adc_enable
+    led.o(i.NTC_Init) refers to gd32f30x_adc.o(i.adc_calibration_enable) for adc_calibration_enable
+    led.o(i.Relay_Init) refers to gd32f30x_rcu.o(i.rcu_periph_clock_enable) for rcu_periph_clock_enable
+    led.o(i.Relay_Init) refers to gd32f30x_gpio.o(i.gpio_pin_remap_config) for gpio_pin_remap_config
+    led.o(i.Relay_Init) refers to gd32f30x_gpio.o(i.gpio_init) for gpio_init
+    led.o(i.Relay_Init) refers to gd32f30x_gpio.o(i.gpio_bit_reset) for gpio_bit_reset
+    led.o(i.cellNtcTemp) refers to f2d.o(x$fpl$f2d) for __aeabi_f2d
+    led.o(i.cellNtcTemp) refers to ddiv.o(x$fpl$ddiv) for __aeabi_ddiv
+    led.o(i.cellNtcTemp) refers to log.o(i.__hardfp_log) for __hardfp_log
+    led.o(i.cellNtcTemp) refers to dmul.o(x$fpl$dmul) for __aeabi_dmul
+    led.o(i.cellNtcTemp) refers to daddsub_clz.o(x$fpl$dadd) for __aeabi_dadd
+    led.o(i.cellNtcTemp) refers to daddsub_clz.o(x$fpl$dsub) for __aeabi_dsub
+    led.o(i.cellNtcTemp) refers to d2f.o(x$fpl$d2f) for __aeabi_d2f
+    implement.o(i.Addr_key_init) refers to gd32f30x_rcu.o(i.rcu_periph_clock_enable) for rcu_periph_clock_enable
+    implement.o(i.Addr_key_init) refers to gd32f30x_gpio.o(i.gpio_init) for gpio_init
+    implement.o(i.Implement) refers to gd32f30x_gpio.o(i.gpio_bit_reset) for gpio_bit_reset
+    implement.o(i.Implement) refers to led.o(i.Get_NTC_Temp) for Get_NTC_Temp
+    implement.o(i.Implement) refers to implement.o(i.get_addr) for get_addr
+    implement.o(i.Implement) refers to gd32f30x_gpio.o(i.gpio_bit_set) for gpio_bit_set
+    implement.o(i.Implement) refers to delay.o(i.delay_ms) for delay_ms
+    implement.o(i.Implement) refers to implement.o(.data) for temp
+    implement.o(i.System_Init) refers to gd32f30x_misc.o(i.nvic_vector_table_set) for nvic_vector_table_set
+    implement.o(i.System_Init) refers to delay.o(i.delay_init) for delay_init
+    implement.o(i.System_Init) refers to led.o(i.LED_Init) for LED_Init
+    implement.o(i.System_Init) refers to led.o(i.DoorLock_Init) for DoorLock_Init
+    implement.o(i.System_Init) refers to usart.o(i.usart_init) for usart_init
+    implement.o(i.System_Init) refers to led.o(i.Relay_Init) for Relay_Init
+    implement.o(i.System_Init) refers to implement.o(i.Addr_key_init) for Addr_key_init
+    implement.o(i.System_Init) refers to led.o(i.NTC_Init) for NTC_Init
+    implement.o(i.System_Init) refers to tools.o(i.TIM3_Int_Init) for TIM3_Int_Init
+    implement.o(i.get_addr) refers to gd32f30x_gpio.o(i.gpio_input_bit_get) for gpio_input_bit_get
+    gd32f30x_adc.o(i.adc_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_enable) for rcu_periph_reset_enable
+    gd32f30x_adc.o(i.adc_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_disable) for rcu_periph_reset_disable
+    gd32f30x_bkp.o(i.bkp_deinit) refers to gd32f30x_rcu.o(i.rcu_bkp_reset_enable) for rcu_bkp_reset_enable
+    gd32f30x_bkp.o(i.bkp_deinit) refers to gd32f30x_rcu.o(i.rcu_bkp_reset_disable) for rcu_bkp_reset_disable
+    gd32f30x_can.o(i.can_debug_freeze_disable) refers to gd32f30x_dbg.o(i.dbg_periph_disable) for dbg_periph_disable
+    gd32f30x_can.o(i.can_debug_freeze_enable) refers to gd32f30x_dbg.o(i.dbg_periph_enable) for dbg_periph_enable
+    gd32f30x_can.o(i.can_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_enable) for rcu_periph_reset_enable
+    gd32f30x_can.o(i.can_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_disable) for rcu_periph_reset_disable
+    gd32f30x_can.o(i.can_interrupt_flag_get) refers to gd32f30x_can.o(i.can_receive_message_length_get) for can_receive_message_length_get
+    gd32f30x_can.o(i.can_interrupt_flag_get) refers to gd32f30x_can.o(i.can_error_get) for can_error_get
+    gd32f30x_ctc.o(i.ctc_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_enable) for rcu_periph_reset_enable
+    gd32f30x_ctc.o(i.ctc_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_disable) for rcu_periph_reset_disable
+    gd32f30x_dac.o(i.dac_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_enable) for rcu_periph_reset_enable
+    gd32f30x_dac.o(i.dac_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_disable) for rcu_periph_reset_disable
+    gd32f30x_dma.o(i.dma_channel_disable) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_channel_enable) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_circulation_disable) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_circulation_enable) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_deinit) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_init) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_interrupt_disable) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_interrupt_enable) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_memory_address_config) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_memory_increase_disable) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_memory_increase_enable) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_memory_to_memory_disable) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_memory_to_memory_enable) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_memory_width_config) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_periph_address_config) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_periph_increase_disable) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_periph_increase_enable) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_periph_width_config) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_priority_config) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_transfer_direction_config) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_transfer_number_config) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_dma.o(i.dma_transfer_number_get) refers to gd32f30x_dma.o(i.dma_periph_and_channel_check) for dma_periph_and_channel_check
+    gd32f30x_fmc.o(i.fmc_bank0_erase) refers to gd32f30x_fmc.o(i.fmc_bank0_ready_wait) for fmc_bank0_ready_wait
+    gd32f30x_fmc.o(i.fmc_bank0_ready_wait) refers to gd32f30x_fmc.o(i.fmc_bank0_state_get) for fmc_bank0_state_get
+    gd32f30x_fmc.o(i.fmc_bank1_erase) refers to gd32f30x_fmc.o(i.fmc_bank1_ready_wait) for fmc_bank1_ready_wait
+    gd32f30x_fmc.o(i.fmc_bank1_ready_wait) refers to gd32f30x_fmc.o(i.fmc_bank1_state_get) for fmc_bank1_state_get
+    gd32f30x_fmc.o(i.fmc_halfword_program) refers to gd32f30x_fmc.o(i.fmc_bank0_ready_wait) for fmc_bank0_ready_wait
+    gd32f30x_fmc.o(i.fmc_halfword_program) refers to gd32f30x_fmc.o(i.fmc_bank1_ready_wait) for fmc_bank1_ready_wait
+    gd32f30x_fmc.o(i.fmc_mass_erase) refers to gd32f30x_fmc.o(i.fmc_bank0_ready_wait) for fmc_bank0_ready_wait
+    gd32f30x_fmc.o(i.fmc_mass_erase) refers to gd32f30x_fmc.o(i.fmc_bank1_ready_wait) for fmc_bank1_ready_wait
+    gd32f30x_fmc.o(i.fmc_page_erase) refers to gd32f30x_fmc.o(i.fmc_bank0_ready_wait) for fmc_bank0_ready_wait
+    gd32f30x_fmc.o(i.fmc_page_erase) refers to gd32f30x_fmc.o(i.fmc_bank1_ready_wait) for fmc_bank1_ready_wait
+    gd32f30x_fmc.o(i.fmc_word_program) refers to gd32f30x_fmc.o(i.fmc_bank0_ready_wait) for fmc_bank0_ready_wait
+    gd32f30x_fmc.o(i.fmc_word_program) refers to gd32f30x_fmc.o(i.fmc_bank1_ready_wait) for fmc_bank1_ready_wait
+    gd32f30x_fmc.o(i.fmc_word_reprogram) refers to gd32f30x_fmc.o(i.fmc_bank0_ready_wait) for fmc_bank0_ready_wait
+    gd32f30x_fmc.o(i.fmc_word_reprogram) refers to gd32f30x_fmc.o(i.fmc_bank1_ready_wait) for fmc_bank1_ready_wait
+    gd32f30x_fmc.o(i.ob_data_program) refers to gd32f30x_fmc.o(i.fmc_bank0_ready_wait) for fmc_bank0_ready_wait
+    gd32f30x_fmc.o(i.ob_erase) refers to gd32f30x_fmc.o(i.fmc_bank0_ready_wait) for fmc_bank0_ready_wait
+    gd32f30x_fmc.o(i.ob_erase) refers to gd32f30x_fmc.o(i.ob_spc_get) for ob_spc_get
+    gd32f30x_fmc.o(i.ob_security_protection_config) refers to gd32f30x_fmc.o(i.fmc_bank0_ready_wait) for fmc_bank0_ready_wait
+    gd32f30x_fmc.o(i.ob_user_write) refers to gd32f30x_fmc.o(i.fmc_bank0_ready_wait) for fmc_bank0_ready_wait
+    gd32f30x_fmc.o(i.ob_write_protection_enable) refers to gd32f30x_fmc.o(i.fmc_bank0_ready_wait) for fmc_bank0_ready_wait
+    gd32f30x_gpio.o(i.gpio_afio_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_enable) for rcu_periph_reset_enable
+    gd32f30x_gpio.o(i.gpio_afio_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_disable) for rcu_periph_reset_disable
+    gd32f30x_gpio.o(i.gpio_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_enable) for rcu_periph_reset_enable
+    gd32f30x_gpio.o(i.gpio_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_disable) for rcu_periph_reset_disable
+    gd32f30x_i2c.o(i.i2c_clock_config) refers to gd32f30x_rcu.o(i.rcu_clock_freq_get) for rcu_clock_freq_get
+    gd32f30x_i2c.o(i.i2c_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_enable) for rcu_periph_reset_enable
+    gd32f30x_i2c.o(i.i2c_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_disable) for rcu_periph_reset_disable
+    gd32f30x_misc.o(i.nvic_irq_enable) refers to gd32f30x_misc.o(i.nvic_priority_group_set) for nvic_priority_group_set
+    gd32f30x_pmu.o(i.pmu_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_enable) for rcu_periph_reset_enable
+    gd32f30x_pmu.o(i.pmu_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_disable) for rcu_periph_reset_disable
+    gd32f30x_pmu.o(i.pmu_highdriver_switch_select) refers to gd32f30x_pmu.o(i.pmu_flag_get) for pmu_flag_get
+    gd32f30x_pmu.o(i.pmu_to_deepsleepmode) refers to gd32f30x_pmu.o(.bss) for reg_snap
+    gd32f30x_rcu.o(i.rcu_deinit) refers to gd32f30x_rcu.o(i.rcu_osci_stab_wait) for rcu_osci_stab_wait
+    gd32f30x_rcu.o(i.rcu_osci_stab_wait) refers to gd32f30x_rcu.o(i.rcu_flag_get) for rcu_flag_get
+    gd32f30x_rtc.o(i.rtc_alarm_config) refers to gd32f30x_rtc.o(i.rtc_configuration_mode_enter) for rtc_configuration_mode_enter
+    gd32f30x_rtc.o(i.rtc_alarm_config) refers to gd32f30x_rtc.o(i.rtc_configuration_mode_exit) for rtc_configuration_mode_exit
+    gd32f30x_rtc.o(i.rtc_counter_set) refers to gd32f30x_rtc.o(i.rtc_configuration_mode_enter) for rtc_configuration_mode_enter
+    gd32f30x_rtc.o(i.rtc_counter_set) refers to gd32f30x_rtc.o(i.rtc_configuration_mode_exit) for rtc_configuration_mode_exit
+    gd32f30x_rtc.o(i.rtc_prescaler_set) refers to gd32f30x_rtc.o(i.rtc_configuration_mode_enter) for rtc_configuration_mode_enter
+    gd32f30x_rtc.o(i.rtc_prescaler_set) refers to gd32f30x_rtc.o(i.rtc_configuration_mode_exit) for rtc_configuration_mode_exit
+    gd32f30x_spi.o(i.i2s_psc_config) refers to gd32f30x_rcu.o(i.rcu_clock_freq_get) for rcu_clock_freq_get
+    gd32f30x_spi.o(i.spi_i2s_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_enable) for rcu_periph_reset_enable
+    gd32f30x_spi.o(i.spi_i2s_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_disable) for rcu_periph_reset_disable
+    gd32f30x_timer.o(i.timer_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_enable) for rcu_periph_reset_enable
+    gd32f30x_timer.o(i.timer_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_disable) for rcu_periph_reset_disable
+    gd32f30x_timer.o(i.timer_external_clock_mode0_config) refers to gd32f30x_timer.o(i.timer_external_trigger_config) for timer_external_trigger_config
+    gd32f30x_timer.o(i.timer_external_clock_mode1_config) refers to gd32f30x_timer.o(i.timer_external_trigger_config) for timer_external_trigger_config
+    gd32f30x_timer.o(i.timer_external_trigger_as_external_clock_config) refers to gd32f30x_timer.o(i.timer_input_trigger_source_select) for timer_input_trigger_source_select
+    gd32f30x_timer.o(i.timer_input_capture_config) refers to gd32f30x_timer.o(i.timer_channel_input_capture_prescaler_config) for timer_channel_input_capture_prescaler_config
+    gd32f30x_timer.o(i.timer_input_pwm_capture_config) refers to gd32f30x_timer.o(i.timer_channel_input_capture_prescaler_config) for timer_channel_input_capture_prescaler_config
+    gd32f30x_timer.o(i.timer_internal_trigger_as_external_clock_config) refers to gd32f30x_timer.o(i.timer_input_trigger_source_select) for timer_input_trigger_source_select
+    gd32f30x_usart.o(i.usart_baudrate_set) refers to gd32f30x_rcu.o(i.rcu_clock_freq_get) for rcu_clock_freq_get
+    gd32f30x_usart.o(i.usart_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_enable) for rcu_periph_reset_enable
+    gd32f30x_usart.o(i.usart_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_disable) for rcu_periph_reset_disable
+    gd32f30x_wwdgt.o(i.wwdgt_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_enable) for rcu_periph_reset_enable
+    gd32f30x_wwdgt.o(i.wwdgt_deinit) refers to gd32f30x_rcu.o(i.rcu_periph_reset_disable) for rcu_periph_reset_disable
+    use_no_semi_2.o(.text) refers (Special) to use_no_semi.o(.text) for __use_no_semihosting_swi
+    __main.o(!!!main) refers to __rtentry.o(.ARM.Collect$$rtentry$$00000000) for __rt_entry
+    d2f.o(x$fpl$d2f) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    d2f.o(x$fpl$d2f) refers to fretinf.o(x$fpl$fretinf) for __fpl_fretinf
+    d2f.o(x$fpl$d2f) refers to dnaninf.o(x$fpl$dnaninf) for __fpl_dnaninf
+    daddsub_clz.o(x$fpl$dadd) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    daddsub_clz.o(x$fpl$dadd) refers to daddsub_clz.o(x$fpl$dsub) for _dsub1
+    daddsub_clz.o(x$fpl$dadd) refers to dretinf.o(x$fpl$dretinf) for __fpl_dretinf
+    daddsub_clz.o(x$fpl$dadd) refers to dnaninf.o(x$fpl$dnaninf) for __fpl_dnaninf
+    daddsub_clz.o(x$fpl$drsb) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    daddsub_clz.o(x$fpl$drsb) refers to daddsub_clz.o(x$fpl$dadd) for _dadd1
+    daddsub_clz.o(x$fpl$drsb) refers to daddsub_clz.o(x$fpl$dsub) for _dsub1
+    daddsub_clz.o(x$fpl$dsub) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    daddsub_clz.o(x$fpl$dsub) refers to daddsub_clz.o(x$fpl$dadd) for _dadd1
+    daddsub_clz.o(x$fpl$dsub) refers to dnaninf.o(x$fpl$dnaninf) for __fpl_dnaninf
+    ddiv.o(x$fpl$drdiv) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    ddiv.o(x$fpl$drdiv) refers to ddiv.o(x$fpl$ddiv) for ddiv_entry
+    ddiv.o(x$fpl$ddiv) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    ddiv.o(x$fpl$ddiv) refers to dretinf.o(x$fpl$dretinf) for __fpl_dretinf
+    ddiv.o(x$fpl$ddiv) refers to dnaninf.o(x$fpl$dnaninf) for __fpl_dnaninf
+    dmul.o(x$fpl$dmul) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    dmul.o(x$fpl$dmul) refers to dretinf.o(x$fpl$dretinf) for __fpl_dretinf
+    dmul.o(x$fpl$dmul) refers to dnaninf.o(x$fpl$dnaninf) for __fpl_dnaninf
+    f2d.o(x$fpl$f2d) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    f2d.o(x$fpl$f2d) refers to fnaninf.o(x$fpl$fnaninf) for __fpl_fnaninf
+    f2d.o(x$fpl$f2d) refers to dretinf.o(x$fpl$dretinf) for __fpl_dretinf
+    log.o(i.__hardfp_log) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    log.o(i.__hardfp_log) refers to dunder.o(i.__mathlib_dbl_infnan) for __mathlib_dbl_infnan
+    log.o(i.__hardfp_log) refers to _rserrno.o(.text) for __set_errno
+    log.o(i.__hardfp_log) refers to dunder.o(i.__mathlib_dbl_invalid) for __mathlib_dbl_invalid
+    log.o(i.__hardfp_log) refers to dunder.o(i.__mathlib_dbl_divzero) for __mathlib_dbl_divzero
+    log.o(i.__hardfp_log) refers to basic.o(x$fpl$basic) for __aeabi_dneg
+    log.o(i.__hardfp_log) refers to dmul.o(x$fpl$dmul) for __aeabi_dmul
+    log.o(i.__hardfp_log) refers to daddsub_clz.o(x$fpl$dsub) for __aeabi_dsub
+    log.o(i.__hardfp_log) refers to deqf.o(x$fpl$deqf) for __aeabi_cdcmpeq
+    log.o(i.__hardfp_log) refers to dflt_clz.o(x$fpl$dflt) for __aeabi_i2d
+    log.o(i.__hardfp_log) refers to daddsub_clz.o(x$fpl$dadd) for __aeabi_dadd
+    log.o(i.__hardfp_log) refers to daddsub_clz.o(x$fpl$drsb) for __aeabi_drsub
+    log.o(i.__hardfp_log) refers to ddiv.o(x$fpl$ddiv) for __aeabi_ddiv
+    log.o(i.__hardfp_log) refers to poly.o(i.__kernel_poly) for __kernel_poly
+    log.o(i.__hardfp_log) refers to qnan.o(.constdata) for __mathlib_zero
+    log.o(i.__hardfp_log) refers to log.o(.constdata) for .constdata
+    log.o(i.__softfp_log) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    log.o(i.__softfp_log) refers to log.o(i.__hardfp_log) for __hardfp_log
+    log.o(i.log) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    log.o(i.log) refers to log.o(i.__hardfp_log) for __hardfp_log
+    log.o(.constdata) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    log_x.o(i.____hardfp_log$lsc) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    log_x.o(i.____hardfp_log$lsc) refers to dunder.o(i.__mathlib_dbl_infnan) for __mathlib_dbl_infnan
+    log_x.o(i.____hardfp_log$lsc) refers to _rserrno.o(.text) for __set_errno
+    log_x.o(i.____hardfp_log$lsc) refers to dmul.o(x$fpl$dmul) for __aeabi_dmul
+    log_x.o(i.____hardfp_log$lsc) refers to daddsub_clz.o(x$fpl$dsub) for __aeabi_dsub
+    log_x.o(i.____hardfp_log$lsc) refers to deqf.o(x$fpl$deqf) for __aeabi_cdcmpeq
+    log_x.o(i.____hardfp_log$lsc) refers to dflt_clz.o(x$fpl$dflt) for __aeabi_i2d
+    log_x.o(i.____hardfp_log$lsc) refers to daddsub_clz.o(x$fpl$dadd) for __aeabi_dadd
+    log_x.o(i.____hardfp_log$lsc) refers to daddsub_clz.o(x$fpl$drsb) for __aeabi_drsub
+    log_x.o(i.____hardfp_log$lsc) refers to ddiv.o(x$fpl$ddiv) for __aeabi_ddiv
+    log_x.o(i.____hardfp_log$lsc) refers to poly.o(i.__kernel_poly) for __kernel_poly
+    log_x.o(i.____hardfp_log$lsc) refers to qnan.o(.constdata) for __mathlib_zero
+    log_x.o(i.____hardfp_log$lsc) refers to log_x.o(.constdata) for .constdata
+    log_x.o(i.____softfp_log$lsc) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    log_x.o(i.____softfp_log$lsc) refers to log_x.o(i.____hardfp_log$lsc) for ____hardfp_log$lsc
+    log_x.o(i.__log$lsc) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    log_x.o(i.__log$lsc) refers to log_x.o(i.____hardfp_log$lsc) for ____hardfp_log$lsc
+    log_x.o(.constdata) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$0000000A) for __rt_entry_li
+    __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$0000000D) for __rt_entry_main
+    __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$0000000C) for __rt_entry_postli_1
+    __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$00000009) for __rt_entry_postsh_1
+    __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$00000002) for __rt_entry_presh_1
+    __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry4.o(.ARM.Collect$$rtentry$$00000004) for __rt_entry_sh
+    _rserrno.o(.text) refers to rt_errno_addr_intlibspace.o(.text) for __aeabi_errno_addr
+    basic.o(x$fpl$basic) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    deqf.o(x$fpl$deqf) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    deqf.o(x$fpl$deqf) refers to dnaninf.o(x$fpl$dnaninf) for __fpl_dnaninf
+    deqf.o(x$fpl$deqf) refers to dcmpi.o(x$fpl$dcmpinf) for __fpl_dcmp_Inf
+    dflt_clz.o(x$fpl$dfltu) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    dflt_clz.o(x$fpl$dflt) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    dflt_clz.o(x$fpl$dfltn) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    dnaninf.o(x$fpl$dnaninf) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    dretinf.o(x$fpl$dretinf) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    fnaninf.o(x$fpl$fnaninf) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    fretinf.o(x$fpl$fretinf) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    dunder.o(i.__mathlib_dbl_divzero) refers to ddiv.o(x$fpl$ddiv) for __aeabi_ddiv
+    dunder.o(i.__mathlib_dbl_infnan) refers to daddsub_clz.o(x$fpl$dadd) for __aeabi_dadd
+    dunder.o(i.__mathlib_dbl_infnan2) refers to daddsub_clz.o(x$fpl$dadd) for __aeabi_dadd
+    dunder.o(i.__mathlib_dbl_invalid) refers to ddiv.o(x$fpl$ddiv) for __aeabi_ddiv
+    dunder.o(i.__mathlib_dbl_overflow) refers to dmul.o(x$fpl$dmul) for __aeabi_dmul
+    dunder.o(i.__mathlib_dbl_posinfnan) refers to dmul.o(x$fpl$dmul) for __aeabi_dmul
+    dunder.o(i.__mathlib_dbl_underflow) refers to dmul.o(x$fpl$dmul) for __aeabi_dmul
+    poly.o(i.__kernel_poly) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    poly.o(i.__kernel_poly) refers to dmul.o(x$fpl$dmul) for __aeabi_dmul
+    poly.o(i.__kernel_poly) refers to daddsub_clz.o(x$fpl$dadd) for __aeabi_dadd
+    qnan.o(.constdata) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    __rtentry2.o(.ARM.Collect$$rtentry$$00000008) refers to boardinit2.o(.text) for _platform_post_stackheap_init
+    __rtentry2.o(.ARM.Collect$$rtentry$$0000000A) refers to libinit.o(.ARM.Collect$$libinit$$00000000) for __rt_lib_init
+    __rtentry2.o(.ARM.Collect$$rtentry$$0000000B) refers to boardinit3.o(.text) for _platform_post_lib_init
+    __rtentry2.o(.ARM.Collect$$rtentry$$0000000D) refers to main.o(i.main) for main
+    __rtentry2.o(.ARM.Collect$$rtentry$$0000000D) refers to exit.o(.text) for exit
+    __rtentry2.o(.ARM.exidx) refers to __rtentry2.o(.ARM.Collect$$rtentry$$00000001) for .ARM.Collect$$rtentry$$00000001
+    __rtentry2.o(.ARM.exidx) refers to __rtentry2.o(.ARM.Collect$$rtentry$$00000008) for .ARM.Collect$$rtentry$$00000008
+    __rtentry2.o(.ARM.exidx) refers to __rtentry2.o(.ARM.Collect$$rtentry$$0000000A) for .ARM.Collect$$rtentry$$0000000A
+    __rtentry2.o(.ARM.exidx) refers to __rtentry2.o(.ARM.Collect$$rtentry$$0000000B) for .ARM.Collect$$rtentry$$0000000B
+    __rtentry2.o(.ARM.exidx) refers to __rtentry2.o(.ARM.Collect$$rtentry$$0000000D) for .ARM.Collect$$rtentry$$0000000D
+    __rtentry4.o(.ARM.Collect$$rtentry$$00000004) refers to sys_stackheap_outer.o(.text) for __user_setup_stackheap
+    __rtentry4.o(.ARM.exidx) refers to __rtentry4.o(.ARM.Collect$$rtentry$$00000004) for .ARM.Collect$$rtentry$$00000004
+    rt_errno_addr.o(.text) refers to rt_errno_addr.o(.bss) for __aeabi_errno_addr_data
+    rt_errno_addr_intlibspace.o(.text) refers to libspace.o(.bss) for __libspace_start
+    dcmpi.o(x$fpl$dcmpinf) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    libspace.o(.text) refers to libspace.o(.bss) for __libspace_start
+    sys_stackheap_outer.o(.text) refers to libspace.o(.text) for __user_perproc_libspace
+    sys_stackheap_outer.o(.text) refers to startup_gd32f30x_hd.o(.text) for __user_initial_stackheap
+    exit.o(.text) refers to rtexit.o(.ARM.Collect$$rtexit$$00000000) for __rt_exit
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000002E) for __rt_lib_init_alloca_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000002C) for __rt_lib_init_argv_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000001B) for __rt_lib_init_atexit_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000021) for __rt_lib_init_clock_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000032) for __rt_lib_init_cpp_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000030) for __rt_lib_init_exceptions_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000001) for __rt_lib_init_fp_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000001F) for __rt_lib_init_fp_trap_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000023) for __rt_lib_init_getenv_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000000A) for __rt_lib_init_heap_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000011) for __rt_lib_init_lc_collate_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000013) for __rt_lib_init_lc_ctype_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000015) for __rt_lib_init_lc_monetary_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000017) for __rt_lib_init_lc_numeric_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000019) for __rt_lib_init_lc_time_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000004) for __rt_lib_init_preinit_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000000E) for __rt_lib_init_rand_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000033) for __rt_lib_init_return
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000001D) for __rt_lib_init_signal_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000025) for __rt_lib_init_stdio_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000000C) for __rt_lib_init_user_alloc_1
+    rtexit.o(.ARM.Collect$$rtexit$$00000000) refers (Special) to rtexit2.o(.ARM.Collect$$rtexit$$00000004) for __rt_exit_exit
+    rtexit.o(.ARM.Collect$$rtexit$$00000000) refers (Special) to rtexit2.o(.ARM.Collect$$rtexit$$00000003) for __rt_exit_ls
+    rtexit.o(.ARM.Collect$$rtexit$$00000000) refers (Special) to rtexit2.o(.ARM.Collect$$rtexit$$00000002) for __rt_exit_prels_1
+    rtexit.o(.ARM.exidx) refers (Special) to rtexit2.o(.ARM.Collect$$rtexit$$00000004) for __rt_exit_exit
+    rtexit.o(.ARM.exidx) refers (Special) to rtexit2.o(.ARM.Collect$$rtexit$$00000003) for __rt_exit_ls
+    rtexit.o(.ARM.exidx) refers (Special) to rtexit2.o(.ARM.Collect$$rtexit$$00000002) for __rt_exit_prels_1
+    rtexit.o(.ARM.exidx) refers to rtexit.o(.ARM.Collect$$rtexit$$00000000) for .ARM.Collect$$rtexit$$00000000
+    libinit2.o(.ARM.Collect$$libinit$$00000001) refers to fpinit.o(x$fpl$fpinit) for _fp_init
+    libinit2.o(.ARM.Collect$$libinit$$00000010) refers to libinit2.o(.ARM.Collect$$libinit$$0000000F) for .ARM.Collect$$libinit$$0000000F
+    libinit2.o(.ARM.Collect$$libinit$$00000012) refers to libinit2.o(.ARM.Collect$$libinit$$0000000F) for .ARM.Collect$$libinit$$0000000F
+    libinit2.o(.ARM.Collect$$libinit$$00000014) refers to libinit2.o(.ARM.Collect$$libinit$$0000000F) for .ARM.Collect$$libinit$$0000000F
+    libinit2.o(.ARM.Collect$$libinit$$00000016) refers to libinit2.o(.ARM.Collect$$libinit$$0000000F) for .ARM.Collect$$libinit$$0000000F
+    libinit2.o(.ARM.Collect$$libinit$$00000018) refers to libinit2.o(.ARM.Collect$$libinit$$0000000F) for .ARM.Collect$$libinit$$0000000F
+    libinit2.o(.ARM.Collect$$libinit$$00000026) refers to argv_veneer.o(.emb_text) for __ARM_argv_veneer
+    libinit2.o(.ARM.Collect$$libinit$$00000027) refers to argv_veneer.o(.emb_text) for __ARM_argv_veneer
+    rtexit2.o(.ARM.Collect$$rtexit$$00000003) refers to libshutdown.o(.ARM.Collect$$libshutdown$$00000000) for __rt_lib_shutdown
+    rtexit2.o(.ARM.Collect$$rtexit$$00000004) refers to usart.o(i._sys_exit) for _sys_exit
+    rtexit2.o(.ARM.exidx) refers to rtexit2.o(.ARM.Collect$$rtexit$$00000001) for .ARM.Collect$$rtexit$$00000001
+    rtexit2.o(.ARM.exidx) refers to rtexit2.o(.ARM.Collect$$rtexit$$00000003) for .ARM.Collect$$rtexit$$00000003
+    rtexit2.o(.ARM.exidx) refers to rtexit2.o(.ARM.Collect$$rtexit$$00000004) for .ARM.Collect$$rtexit$$00000004
+    argv_veneer.o(.emb_text) refers to no_argv.o(.text) for __ARM_get_argv
+    _get_argv_nomalloc.o(.text) refers (Special) to hrguard.o(.text) for __heap_region$guard
+    _get_argv_nomalloc.o(.text) refers to defsig_rtmem_outer.o(.text) for __rt_SIGRTMEM
+    _get_argv_nomalloc.o(.text) refers to usart.o(i._sys_command_string) for _sys_command_string
+    libshutdown.o(.ARM.Collect$$libshutdown$$00000000) refers (Special) to libshutdown2.o(.ARM.Collect$$libshutdown$$00000004) for __rt_lib_shutdown_cpp_1
+    libshutdown.o(.ARM.Collect$$libshutdown$$00000000) refers (Special) to libshutdown2.o(.ARM.Collect$$libshutdown$$00000002) for __rt_lib_shutdown_fini_1
+    libshutdown.o(.ARM.Collect$$libshutdown$$00000000) refers (Special) to libshutdown2.o(.ARM.Collect$$libshutdown$$00000009) for __rt_lib_shutdown_fp_trap_1
+    libshutdown.o(.ARM.Collect$$libshutdown$$00000000) refers (Special) to libshutdown2.o(.ARM.Collect$$libshutdown$$00000011) for __rt_lib_shutdown_heap_1
+    libshutdown.o(.ARM.Collect$$libshutdown$$00000000) refers (Special) to libshutdown2.o(.ARM.Collect$$libshutdown$$00000012) for __rt_lib_shutdown_return
+    libshutdown.o(.ARM.Collect$$libshutdown$$00000000) refers (Special) to libshutdown2.o(.ARM.Collect$$libshutdown$$0000000C) for __rt_lib_shutdown_signal_1
+    libshutdown.o(.ARM.Collect$$libshutdown$$00000000) refers (Special) to libshutdown2.o(.ARM.Collect$$libshutdown$$00000006) for __rt_lib_shutdown_stdio_1
+    libshutdown.o(.ARM.Collect$$libshutdown$$00000000) refers (Special) to libshutdown2.o(.ARM.Collect$$libshutdown$$0000000E) for __rt_lib_shutdown_user_alloc_1
+    defsig_rtmem_outer.o(.text) refers to defsig_rtmem_inner.o(.text) for __rt_SIGRTMEM_inner
+    defsig_rtmem_outer.o(.text) refers to defsig_exit.o(.text) for __sig_exit
+    defsig_rtmem_formal.o(.text) refers to rt_raise.o(.text) for __rt_raise
+    rt_raise.o(.text) refers to __raise.o(.text) for __raise
+    rt_raise.o(.text) refers to usart.o(i._sys_exit) for _sys_exit
+    defsig_exit.o(.text) refers to usart.o(i._sys_exit) for _sys_exit
+    defsig_rtmem_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
+    __raise.o(.text) refers to defsig.o(CL$$defsig) for __default_signal_handler
+    defsig_general.o(.text) refers to usart.o(i._ttywrch) for _ttywrch
+    defsig.o(CL$$defsig) refers to defsig_rtmem_inner.o(.text) for __rt_SIGRTMEM_inner
+    defsig_abrt_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
+    defsig_fpe_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
+    defsig_rtred_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
+    defsig_stak_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
+    defsig_pvfn_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
+    defsig_cppl_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
+    defsig_segv_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
+    defsig_other.o(.text) refers to defsig_general.o(.text) for __default_signal_display
+
+
+==============================================================================
+
+Removing Unused input sections from the image.
+
+    Removing main.o(.rev16_text), (4 bytes).
+    Removing main.o(.revsh_text), (4 bytes).
+    Removing main.o(i.RS485_delay), (18 bytes).
+    Removing gd32f30x_it.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_it.o(.revsh_text), (4 bytes).
+    Removing system_gd32f30x.o(.rev16_text), (4 bytes).
+    Removing system_gd32f30x.o(.revsh_text), (4 bytes).
+    Removing system_gd32f30x.o(i.SystemCoreClockUpdate), (316 bytes).
+    Removing system_gd32f30x.o(.data), (4 bytes).
+    Removing delay.o(.rev16_text), (4 bytes).
+    Removing delay.o(.revsh_text), (4 bytes).
+    Removing delay.o(i.RS485_delay), (18 bytes).
+    Removing sys.o(.rev16_text), (4 bytes).
+    Removing sys.o(.revsh_text), (4 bytes).
+    Removing sys.o(i.RS485_delay), (18 bytes).
+    Removing sys.o(i.sys_intx_disable), (4 bytes).
+    Removing sys.o(i.sys_intx_enable), (4 bytes).
+    Removing sys.o(i.sys_msr_msp), (10 bytes).
+    Removing sys.o(i.sys_wfi_set), (4 bytes).
+    Removing usart.o(.rev16_text), (4 bytes).
+    Removing usart.o(.revsh_text), (4 bytes).
+    Removing usart.o(i.RS485_SendBox_1_Data), (100 bytes).
+    Removing usart.o(i.RS485_SendBox_2_Data), (104 bytes).
+    Removing usart.o(i.RS485_Send_MasterData), (104 bytes).
+    Removing usart.o(i.RS485_delay), (18 bytes).
+    Removing usart.o(i._sys_command_string), (6 bytes).
+    Removing usart.o(i._ttywrch), (4 bytes).
+    Removing usart.o(i.fputc), (36 bytes).
+    Removing bms.o(.rev16_text), (4 bytes).
+    Removing bms.o(.revsh_text), (4 bytes).
+    Removing bms.o(i.RS485_delay), (18 bytes).
+    Removing tools.o(.rev16_text), (4 bytes).
+    Removing tools.o(.revsh_text), (4 bytes).
+    Removing tools.o(i.GDFLASH_Read), (34 bytes).
+    Removing tools.o(i.GDFLASH_ReadHalfWord), (6 bytes).
+    Removing tools.o(i.GDFLASH_Write), (232 bytes).
+    Removing tools.o(i.GDFLASH_Write_NoCheck), (38 bytes).
+    Removing tools.o(i.RS485_delay), (18 bytes).
+    Removing tools.o(i.check_bits), (34 bytes).
+    Removing tools.o(i.crc_modbus_RTU), (58 bytes).
+    Removing tools.o(.bss), (2048 bytes).
+    Removing led.o(.rev16_text), (4 bytes).
+    Removing led.o(.revsh_text), (4 bytes).
+    Removing led.o(i.RS485_delay), (18 bytes).
+    Removing implement.o(.rev16_text), (4 bytes).
+    Removing implement.o(.revsh_text), (4 bytes).
+    Removing implement.o(i.RS485_delay), (18 bytes).
+    Removing implement.o(.constdata), (2 bytes).
+    Removing gd32f30x_adc.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_adc.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_adc.o(i.adc_disable), (10 bytes).
+    Removing gd32f30x_adc.o(i.adc_discontinuous_mode_config), (76 bytes).
+    Removing gd32f30x_adc.o(i.adc_dma_mode_disable), (10 bytes).
+    Removing gd32f30x_adc.o(i.adc_dma_mode_enable), (10 bytes).
+    Removing gd32f30x_adc.o(i.adc_flag_clear), (6 bytes).
+    Removing gd32f30x_adc.o(i.adc_inserted_channel_config), (116 bytes).
+    Removing gd32f30x_adc.o(i.adc_inserted_channel_offset_config), (36 bytes).
+    Removing gd32f30x_adc.o(i.adc_inserted_data_read), (46 bytes).
+    Removing gd32f30x_adc.o(i.adc_interrupt_disable), (44 bytes).
+    Removing gd32f30x_adc.o(i.adc_interrupt_enable), (44 bytes).
+    Removing gd32f30x_adc.o(i.adc_interrupt_flag_clear), (6 bytes).
+    Removing gd32f30x_adc.o(i.adc_interrupt_flag_get), (88 bytes).
+    Removing gd32f30x_adc.o(i.adc_oversample_mode_config), (58 bytes).
+    Removing gd32f30x_adc.o(i.adc_oversample_mode_disable), (14 bytes).
+    Removing gd32f30x_adc.o(i.adc_oversample_mode_enable), (14 bytes).
+    Removing gd32f30x_adc.o(i.adc_resolution_config), (20 bytes).
+    Removing gd32f30x_adc.o(i.adc_sync_mode_convert_value_read), (12 bytes).
+    Removing gd32f30x_adc.o(i.adc_tempsensor_vrefint_disable), (20 bytes).
+    Removing gd32f30x_adc.o(i.adc_tempsensor_vrefint_enable), (20 bytes).
+    Removing gd32f30x_adc.o(i.adc_watchdog_disable), (16 bytes).
+    Removing gd32f30x_adc.o(i.adc_watchdog_group_channel_enable), (64 bytes).
+    Removing gd32f30x_adc.o(i.adc_watchdog_single_channel_enable), (32 bytes).
+    Removing gd32f30x_adc.o(i.adc_watchdog_threshold_config), (14 bytes).
+    Removing gd32f30x_bkp.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_bkp.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_bkp.o(i.bkp_deinit), (12 bytes).
+    Removing gd32f30x_bkp.o(i.bkp_flag_clear), (20 bytes).
+    Removing gd32f30x_bkp.o(i.bkp_flag_get), (24 bytes).
+    Removing gd32f30x_bkp.o(i.bkp_interrupt_flag_clear), (20 bytes).
+    Removing gd32f30x_bkp.o(i.bkp_interrupt_flag_get), (24 bytes).
+    Removing gd32f30x_bkp.o(i.bkp_read_data), (56 bytes).
+    Removing gd32f30x_bkp.o(i.bkp_rtc_calibration_output_disable), (20 bytes).
+    Removing gd32f30x_bkp.o(i.bkp_rtc_calibration_output_enable), (20 bytes).
+    Removing gd32f30x_bkp.o(i.bkp_rtc_calibration_value_set), (28 bytes).
+    Removing gd32f30x_bkp.o(i.bkp_rtc_clock_calibration_direction), (24 bytes).
+    Removing gd32f30x_bkp.o(i.bkp_rtc_clock_output_select), (28 bytes).
+    Removing gd32f30x_bkp.o(i.bkp_rtc_output_select), (28 bytes).
+    Removing gd32f30x_bkp.o(i.bkp_rtc_signal_output_disable), (20 bytes).
+    Removing gd32f30x_bkp.o(i.bkp_rtc_signal_output_enable), (20 bytes).
+    Removing gd32f30x_bkp.o(i.bkp_tamper_active_level_set), (28 bytes).
+    Removing gd32f30x_bkp.o(i.bkp_tamper_detection_disable), (20 bytes).
+    Removing gd32f30x_bkp.o(i.bkp_tamper_detection_enable), (20 bytes).
+    Removing gd32f30x_bkp.o(i.bkp_tamper_interrupt_disable), (20 bytes).
+    Removing gd32f30x_bkp.o(i.bkp_tamper_interrupt_enable), (20 bytes).
+    Removing gd32f30x_bkp.o(i.bkp_write_data), (52 bytes).
+    Removing gd32f30x_can.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_can.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_can.o(i.can1_filter_start_bank), (56 bytes).
+    Removing gd32f30x_can.o(i.can_debug_freeze_disable), (32 bytes).
+    Removing gd32f30x_can.o(i.can_debug_freeze_enable), (32 bytes).
+    Removing gd32f30x_can.o(i.can_deinit), (32 bytes).
+    Removing gd32f30x_can.o(i.can_error_get), (12 bytes).
+    Removing gd32f30x_can.o(i.can_fifo_release), (32 bytes).
+    Removing gd32f30x_can.o(i.can_filter_init), (272 bytes).
+    Removing gd32f30x_can.o(i.can_flag_clear), (16 bytes).
+    Removing gd32f30x_can.o(i.can_flag_get), (30 bytes).
+    Removing gd32f30x_can.o(i.can_init), (290 bytes).
+    Removing gd32f30x_can.o(i.can_interrupt_disable), (8 bytes).
+    Removing gd32f30x_can.o(i.can_interrupt_enable), (8 bytes).
+    Removing gd32f30x_can.o(i.can_interrupt_flag_clear), (16 bytes).
+    Removing gd32f30x_can.o(i.can_interrupt_flag_get), (116 bytes).
+    Removing gd32f30x_can.o(i.can_message_receive), (228 bytes).
+    Removing gd32f30x_can.o(i.can_message_transmit), (336 bytes).
+    Removing gd32f30x_can.o(i.can_receive_error_number_get), (8 bytes).
+    Removing gd32f30x_can.o(i.can_receive_message_length_get), (26 bytes).
+    Removing gd32f30x_can.o(i.can_struct_para_init), (164 bytes).
+    Removing gd32f30x_can.o(i.can_time_trigger_mode_disable), (48 bytes).
+    Removing gd32f30x_can.o(i.can_time_trigger_mode_enable), (48 bytes).
+    Removing gd32f30x_can.o(i.can_transmission_stop), (80 bytes).
+    Removing gd32f30x_can.o(i.can_transmit_error_number_get), (10 bytes).
+    Removing gd32f30x_can.o(i.can_transmit_states), (124 bytes).
+    Removing gd32f30x_can.o(i.can_wakeup), (48 bytes).
+    Removing gd32f30x_can.o(i.can_working_mode_set), (168 bytes).
+    Removing gd32f30x_crc.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_crc.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_crc.o(i.crc_block_data_calculate), (36 bytes).
+    Removing gd32f30x_crc.o(i.crc_data_register_read), (12 bytes).
+    Removing gd32f30x_crc.o(i.crc_data_register_reset), (20 bytes).
+    Removing gd32f30x_crc.o(i.crc_deinit), (24 bytes).
+    Removing gd32f30x_crc.o(i.crc_free_data_register_read), (12 bytes).
+    Removing gd32f30x_crc.o(i.crc_free_data_register_write), (12 bytes).
+    Removing gd32f30x_crc.o(i.crc_single_data_calculate), (16 bytes).
+    Removing gd32f30x_ctc.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_ctc.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_clock_limit_value_config), (28 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_counter_capture_value_read), (16 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_counter_direction_read), (24 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_counter_disable), (20 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_counter_enable), (20 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_counter_reload_value_config), (28 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_counter_reload_value_read), (16 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_deinit), (20 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_flag_clear), (36 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_flag_get), (24 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_hardware_trim_mode_config), (28 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_interrupt_disable), (16 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_interrupt_enable), (16 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_interrupt_flag_clear), (36 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_interrupt_flag_get), (56 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_irc48m_trim_value_config), (28 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_irc48m_trim_value_read), (16 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_refsource_polarity_config), (28 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_refsource_prescaler_config), (28 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_refsource_signal_select), (28 bytes).
+    Removing gd32f30x_ctc.o(i.ctc_software_refsource_pulse_generate), (20 bytes).
+    Removing gd32f30x_dac.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_dac.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_dac.o(i.dac_concurrent_data_set), (64 bytes).
+    Removing gd32f30x_dac.o(i.dac_concurrent_disable), (24 bytes).
+    Removing gd32f30x_dac.o(i.dac_concurrent_enable), (24 bytes).
+    Removing gd32f30x_dac.o(i.dac_concurrent_output_buffer_disable), (24 bytes).
+    Removing gd32f30x_dac.o(i.dac_concurrent_output_buffer_enable), (24 bytes).
+    Removing gd32f30x_dac.o(i.dac_concurrent_software_trigger_disable), (20 bytes).
+    Removing gd32f30x_dac.o(i.dac_concurrent_software_trigger_enable), (20 bytes).
+    Removing gd32f30x_dac.o(i.dac_data_set), (88 bytes).
+    Removing gd32f30x_dac.o(i.dac_deinit), (20 bytes).
+    Removing gd32f30x_dac.o(i.dac_disable), (36 bytes).
+    Removing gd32f30x_dac.o(i.dac_dma_disable), (36 bytes).
+    Removing gd32f30x_dac.o(i.dac_dma_enable), (36 bytes).
+    Removing gd32f30x_dac.o(i.dac_enable), (36 bytes).
+    Removing gd32f30x_dac.o(i.dac_lfsr_noise_config), (52 bytes).
+    Removing gd32f30x_dac.o(i.dac_output_buffer_disable), (36 bytes).
+    Removing gd32f30x_dac.o(i.dac_output_buffer_enable), (36 bytes).
+    Removing gd32f30x_dac.o(i.dac_output_value_get), (28 bytes).
+    Removing gd32f30x_dac.o(i.dac_software_trigger_disable), (36 bytes).
+    Removing gd32f30x_dac.o(i.dac_software_trigger_enable), (36 bytes).
+    Removing gd32f30x_dac.o(i.dac_triangle_noise_config), (52 bytes).
+    Removing gd32f30x_dac.o(i.dac_trigger_disable), (36 bytes).
+    Removing gd32f30x_dac.o(i.dac_trigger_enable), (36 bytes).
+    Removing gd32f30x_dac.o(i.dac_trigger_source_config), (52 bytes).
+    Removing gd32f30x_dac.o(i.dac_wave_bit_width_config), (52 bytes).
+    Removing gd32f30x_dac.o(i.dac_wave_mode_config), (52 bytes).
+    Removing gd32f30x_dbg.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_dbg.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_dbg.o(i.dbg_deinit), (12 bytes).
+    Removing gd32f30x_dbg.o(i.dbg_id_get), (12 bytes).
+    Removing gd32f30x_dbg.o(i.dbg_low_power_disable), (16 bytes).
+    Removing gd32f30x_dbg.o(i.dbg_low_power_enable), (16 bytes).
+    Removing gd32f30x_dbg.o(i.dbg_periph_disable), (32 bytes).
+    Removing gd32f30x_dbg.o(i.dbg_periph_enable), (32 bytes).
+    Removing gd32f30x_dbg.o(i.dbg_trace_pin_disable), (20 bytes).
+    Removing gd32f30x_dbg.o(i.dbg_trace_pin_enable), (20 bytes).
+    Removing gd32f30x_dma.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_dma.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_dma.o(i.dma_channel_disable), (50 bytes).
+    Removing gd32f30x_dma.o(i.dma_channel_enable), (50 bytes).
+    Removing gd32f30x_dma.o(i.dma_circulation_disable), (50 bytes).
+    Removing gd32f30x_dma.o(i.dma_circulation_enable), (50 bytes).
+    Removing gd32f30x_dma.o(i.dma_deinit), (112 bytes).
+    Removing gd32f30x_dma.o(i.dma_flag_clear), (16 bytes).
+    Removing gd32f30x_dma.o(i.dma_flag_get), (24 bytes).
+    Removing gd32f30x_dma.o(i.dma_init), (302 bytes).
+    Removing gd32f30x_dma.o(i.dma_interrupt_disable), (50 bytes).
+    Removing gd32f30x_dma.o(i.dma_interrupt_enable), (50 bytes).
+    Removing gd32f30x_dma.o(i.dma_interrupt_flag_clear), (16 bytes).
+    Removing gd32f30x_dma.o(i.dma_interrupt_flag_get), (130 bytes).
+    Removing gd32f30x_dma.o(i.dma_memory_address_config), (36 bytes).
+    Removing gd32f30x_dma.o(i.dma_memory_increase_disable), (50 bytes).
+    Removing gd32f30x_dma.o(i.dma_memory_increase_enable), (50 bytes).
+    Removing gd32f30x_dma.o(i.dma_memory_to_memory_disable), (50 bytes).
+    Removing gd32f30x_dma.o(i.dma_memory_to_memory_enable), (50 bytes).
+    Removing gd32f30x_dma.o(i.dma_memory_width_config), (58 bytes).
+    Removing gd32f30x_dma.o(i.dma_periph_address_config), (36 bytes).
+    Removing gd32f30x_dma.o(i.dma_periph_and_channel_check), (24 bytes).
+    Removing gd32f30x_dma.o(i.dma_periph_increase_disable), (50 bytes).
+    Removing gd32f30x_dma.o(i.dma_periph_increase_enable), (50 bytes).
+    Removing gd32f30x_dma.o(i.dma_periph_width_config), (58 bytes).
+    Removing gd32f30x_dma.o(i.dma_priority_config), (58 bytes).
+    Removing gd32f30x_dma.o(i.dma_struct_para_init), (28 bytes).
+    Removing gd32f30x_dma.o(i.dma_transfer_direction_config), (84 bytes).
+    Removing gd32f30x_dma.o(i.dma_transfer_number_config), (38 bytes).
+    Removing gd32f30x_dma.o(i.dma_transfer_number_get), (34 bytes).
+    Removing gd32f30x_enet.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_enet.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_exmc.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_exmc.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_ecc_get), (12 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_flag_clear), (20 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_flag_get), (28 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_interrupt_disable), (20 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_interrupt_enable), (20 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_interrupt_flag_clear), (22 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_interrupt_flag_get), (38 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_nand_deinit), (42 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_nand_disable), (22 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_nand_ecc_config), (48 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_nand_enable), (22 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_nand_init), (174 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_nand_struct_para_init), (54 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_norsram_deinit), (52 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_norsram_disable), (22 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_norsram_enable), (22 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_norsram_init), (284 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_norsram_page_size_config), (40 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_norsram_struct_para_init), (106 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_pccard_deinit), (40 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_pccard_disable), (24 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_pccard_enable), (24 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_pccard_init), (192 bytes).
+    Removing gd32f30x_exmc.o(i.exmc_pccard_struct_para_init), (60 bytes).
+    Removing gd32f30x_exti.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_exti.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_exti.o(i.exti_deinit), (28 bytes).
+    Removing gd32f30x_exti.o(i.exti_event_disable), (16 bytes).
+    Removing gd32f30x_exti.o(i.exti_event_enable), (16 bytes).
+    Removing gd32f30x_exti.o(i.exti_flag_clear), (12 bytes).
+    Removing gd32f30x_exti.o(i.exti_flag_get), (24 bytes).
+    Removing gd32f30x_exti.o(i.exti_init), (188 bytes).
+    Removing gd32f30x_exti.o(i.exti_interrupt_disable), (16 bytes).
+    Removing gd32f30x_exti.o(i.exti_interrupt_enable), (16 bytes).
+    Removing gd32f30x_exti.o(i.exti_interrupt_flag_clear), (12 bytes).
+    Removing gd32f30x_exti.o(i.exti_interrupt_flag_get), (24 bytes).
+    Removing gd32f30x_exti.o(i.exti_software_interrupt_disable), (16 bytes).
+    Removing gd32f30x_exti.o(i.exti_software_interrupt_enable), (16 bytes).
+    Removing gd32f30x_fmc.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_fmc.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_bank0_erase), (68 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_bank0_lock), (20 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_bank0_ready_wait), (34 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_bank0_state_get), (48 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_bank0_unlock), (36 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_bank1_erase), (68 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_bank1_lock), (20 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_bank1_ready_wait), (34 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_bank1_state_get), (48 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_bank1_unlock), (36 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_flag_clear), (32 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_flag_get), (36 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_halfword_program), (184 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_interrupt_disable), (32 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_interrupt_enable), (32 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_interrupt_flag_clear), (32 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_interrupt_flag_get), (108 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_lock), (44 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_mass_erase), (192 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_page_erase), (228 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_unlock), (68 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_word_program), (184 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_word_reprogram), (236 bytes).
+    Removing gd32f30x_fmc.o(i.fmc_wscnt_set), (24 bytes).
+    Removing gd32f30x_fmc.o(i.ob_data_get), (16 bytes).
+    Removing gd32f30x_fmc.o(i.ob_data_program), (68 bytes).
+    Removing gd32f30x_fmc.o(i.ob_erase), (140 bytes).
+    Removing gd32f30x_fmc.o(i.ob_lock), (20 bytes).
+    Removing gd32f30x_fmc.o(i.ob_security_protection_config), (132 bytes).
+    Removing gd32f30x_fmc.o(i.ob_spc_get), (24 bytes).
+    Removing gd32f30x_fmc.o(i.ob_unlock), (36 bytes).
+    Removing gd32f30x_fmc.o(i.ob_user_get), (16 bytes).
+    Removing gd32f30x_fmc.o(i.ob_user_write), (96 bytes).
+    Removing gd32f30x_fmc.o(i.ob_write_protection_enable), (164 bytes).
+    Removing gd32f30x_fmc.o(i.ob_write_protection_get), (12 bytes).
+    Removing gd32f30x_fwdgt.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_fwdgt.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_fwdgt.o(i.fwdgt_flag_get), (24 bytes).
+    Removing gd32f30x_fwdgt.o(i.fwdgt_prescaler_value_config), (60 bytes).
+    Removing gd32f30x_fwdgt.o(i.fwdgt_reload_value_config), (64 bytes).
+    Removing gd32f30x_fwdgt.o(i.fwdgt_write_disable), (12 bytes).
+    Removing gd32f30x_gpio.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_gpio.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_gpio.o(i.gpio_afio_deinit), (20 bytes).
+    Removing gd32f30x_gpio.o(i.gpio_bit_write), (10 bytes).
+    Removing gd32f30x_gpio.o(i.gpio_compensation_config), (24 bytes).
+    Removing gd32f30x_gpio.o(i.gpio_compensation_flag_get), (24 bytes).
+    Removing gd32f30x_gpio.o(i.gpio_deinit), (196 bytes).
+    Removing gd32f30x_gpio.o(i.gpio_event_output_config), (28 bytes).
+    Removing gd32f30x_gpio.o(i.gpio_event_output_disable), (20 bytes).
+    Removing gd32f30x_gpio.o(i.gpio_event_output_enable), (20 bytes).
+    Removing gd32f30x_gpio.o(i.gpio_exti_source_select), (152 bytes).
+    Removing gd32f30x_gpio.o(i.gpio_input_port_get), (8 bytes).
+    Removing gd32f30x_gpio.o(i.gpio_output_bit_get), (16 bytes).
+    Removing gd32f30x_gpio.o(i.gpio_output_port_get), (8 bytes).
+    Removing gd32f30x_gpio.o(i.gpio_pin_lock), (18 bytes).
+    Removing gd32f30x_gpio.o(i.gpio_port_write), (4 bytes).
+    Removing gd32f30x_i2c.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_i2c.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_ack_config), (16 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_ackpos_config), (16 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_clock_config), (320 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_data_receive), (8 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_data_transmit), (6 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_deinit), (64 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_disable), (10 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_dma_config), (16 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_dma_last_transfer_config), (16 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_dualaddr_disable), (10 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_dualaddr_enable), (12 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_enable), (10 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_flag_clear), (40 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_flag_get), (30 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_interrupt_disable), (26 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_interrupt_enable), (26 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_interrupt_flag_clear), (36 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_interrupt_flag_get), (92 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_master_addressing), (20 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_mode_addr_config), (28 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_pec_config), (16 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_pec_transfer_config), (16 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_pec_value_get), (10 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_slave_response_to_gcall_config), (16 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_smbus_alert_config), (16 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_smbus_arp_config), (16 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_smbus_type_config), (24 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_software_reset_config), (16 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_start_on_bus), (10 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_stop_on_bus), (10 bytes).
+    Removing gd32f30x_i2c.o(i.i2c_stretch_scl_low_config), (16 bytes).
+    Removing gd32f30x_misc.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_misc.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_misc.o(i.nvic_irq_disable), (24 bytes).
+    Removing gd32f30x_misc.o(i.system_lowpower_reset), (16 bytes).
+    Removing gd32f30x_misc.o(i.system_lowpower_set), (16 bytes).
+    Removing gd32f30x_misc.o(i.systick_clksource_set), (40 bytes).
+    Removing gd32f30x_pmu.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_pmu.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_pmu.o(i.pmu_backup_write_disable), (20 bytes).
+    Removing gd32f30x_pmu.o(i.pmu_backup_write_enable), (20 bytes).
+    Removing gd32f30x_pmu.o(i.pmu_deinit), (20 bytes).
+    Removing gd32f30x_pmu.o(i.pmu_flag_clear), (48 bytes).
+    Removing gd32f30x_pmu.o(i.pmu_flag_get), (24 bytes).
+    Removing gd32f30x_pmu.o(i.pmu_highdriver_mode_disable), (20 bytes).
+    Removing gd32f30x_pmu.o(i.pmu_highdriver_mode_enable), (20 bytes).
+    Removing gd32f30x_pmu.o(i.pmu_highdriver_switch_select), (44 bytes).
+    Removing gd32f30x_pmu.o(i.pmu_ldo_output_select), (28 bytes).
+    Removing gd32f30x_pmu.o(i.pmu_lowdriver_mode_disable), (20 bytes).
+    Removing gd32f30x_pmu.o(i.pmu_lowdriver_mode_enable), (20 bytes).
+    Removing gd32f30x_pmu.o(i.pmu_lowpower_driver_config), (28 bytes).
+    Removing gd32f30x_pmu.o(i.pmu_lvd_disable), (20 bytes).
+    Removing gd32f30x_pmu.o(i.pmu_lvd_select), (48 bytes).
+    Removing gd32f30x_pmu.o(i.pmu_normalpower_driver_config), (28 bytes).
+    Removing gd32f30x_pmu.o(i.pmu_to_deepsleepmode), (244 bytes).
+    Removing gd32f30x_pmu.o(i.pmu_to_sleepmode), (28 bytes).
+    Removing gd32f30x_pmu.o(i.pmu_to_standbymode), (100 bytes).
+    Removing gd32f30x_pmu.o(i.pmu_wakeup_pin_disable), (20 bytes).
+    Removing gd32f30x_pmu.o(i.pmu_wakeup_pin_enable), (20 bytes).
+    Removing gd32f30x_pmu.o(.bss), (16 bytes).
+    Removing gd32f30x_rcu.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_rcu.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_ahb_clock_config), (24 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_all_reset_flag_clear), (20 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_apb1_clock_config), (24 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_apb2_clock_config), (24 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_bkp_reset_disable), (20 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_bkp_reset_enable), (20 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_ck48m_clock_config), (28 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_ckout0_config), (24 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_deepsleep_voltage_set), (16 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_deinit), (120 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_flag_get), (36 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_hxtal_clock_monitor_disable), (20 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_hxtal_clock_monitor_enable), (20 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_interrupt_disable), (32 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_interrupt_enable), (32 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_interrupt_flag_clear), (32 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_interrupt_flag_get), (36 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_irc8m_adjust_value_set), (28 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_lxtal_drive_capability_config), (24 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_osci_bypass_mode_disable), (100 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_osci_bypass_mode_enable), (100 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_osci_off), (32 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_osci_on), (32 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_osci_stab_wait), (272 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_periph_clock_disable), (32 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_periph_clock_sleep_disable), (32 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_periph_clock_sleep_enable), (32 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_pll_config), (32 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_pllpresel_config), (24 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_predv0_config), (32 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_rtc_clock_config), (24 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_system_clock_source_config), (24 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_system_clock_source_get), (16 bytes).
+    Removing gd32f30x_rcu.o(i.rcu_usb_clock_config), (24 bytes).
+    Removing gd32f30x_rtc.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_rtc.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_rtc.o(i.rtc_alarm_config), (32 bytes).
+    Removing gd32f30x_rtc.o(i.rtc_configuration_mode_enter), (20 bytes).
+    Removing gd32f30x_rtc.o(i.rtc_configuration_mode_exit), (20 bytes).
+    Removing gd32f30x_rtc.o(i.rtc_counter_get), (20 bytes).
+    Removing gd32f30x_rtc.o(i.rtc_counter_set), (32 bytes).
+    Removing gd32f30x_rtc.o(i.rtc_divider_get), (24 bytes).
+    Removing gd32f30x_rtc.o(i.rtc_flag_clear), (16 bytes).
+    Removing gd32f30x_rtc.o(i.rtc_flag_get), (24 bytes).
+    Removing gd32f30x_rtc.o(i.rtc_interrupt_disable), (16 bytes).
+    Removing gd32f30x_rtc.o(i.rtc_interrupt_enable), (16 bytes).
+    Removing gd32f30x_rtc.o(i.rtc_lwoff_wait), (20 bytes).
+    Removing gd32f30x_rtc.o(i.rtc_prescaler_set), (32 bytes).
+    Removing gd32f30x_rtc.o(i.rtc_register_sync_wait), (32 bytes).
+    Removing gd32f30x_sdio.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_sdio.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_bus_mode_set), (28 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_ceata_command_completion_disable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_ceata_command_completion_enable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_ceata_command_disable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_ceata_command_enable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_ceata_interrupt_disable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_ceata_interrupt_enable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_clock_config), (52 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_clock_disable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_clock_enable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_command_index_get), (12 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_command_response_config), (44 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_csm_disable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_csm_enable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_data_config), (52 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_data_counter_get), (12 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_data_read), (12 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_data_transfer_config), (28 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_data_write), (12 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_deinit), (28 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_dma_disable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_dma_enable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_dsm_disable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_dsm_enable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_fifo_counter_get), (12 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_flag_clear), (12 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_flag_get), (24 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_hardware_clock_disable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_hardware_clock_enable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_interrupt_disable), (16 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_interrupt_enable), (16 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_interrupt_flag_clear), (12 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_interrupt_flag_get), (24 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_operation_disable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_operation_enable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_power_state_get), (12 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_power_state_set), (12 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_readwait_disable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_readwait_enable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_readwait_type_set), (40 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_response_get), (56 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_stop_readwait_disable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_stop_readwait_enable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_suspend_disable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_suspend_enable), (20 bytes).
+    Removing gd32f30x_sdio.o(i.sdio_wait_type_set), (28 bytes).
+    Removing gd32f30x_spi.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_spi.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_spi.o(i.i2s_disable), (10 bytes).
+    Removing gd32f30x_spi.o(i.i2s_enable), (10 bytes).
+    Removing gd32f30x_spi.o(i.i2s_init), (28 bytes).
+    Removing gd32f30x_spi.o(i.i2s_psc_config), (170 bytes).
+    Removing gd32f30x_spi.o(i.spi_bidirectional_transfer_config), (26 bytes).
+    Removing gd32f30x_spi.o(i.spi_crc_error_clear), (8 bytes).
+    Removing gd32f30x_spi.o(i.spi_crc_get), (16 bytes).
+    Removing gd32f30x_spi.o(i.spi_crc_next), (10 bytes).
+    Removing gd32f30x_spi.o(i.spi_crc_off), (10 bytes).
+    Removing gd32f30x_spi.o(i.spi_crc_on), (10 bytes).
+    Removing gd32f30x_spi.o(i.spi_crc_polynomial_get), (8 bytes).
+    Removing gd32f30x_spi.o(i.spi_crc_polynomial_set), (4 bytes).
+    Removing gd32f30x_spi.o(i.spi_disable), (10 bytes).
+    Removing gd32f30x_spi.o(i.spi_dma_disable), (22 bytes).
+    Removing gd32f30x_spi.o(i.spi_dma_enable), (22 bytes).
+    Removing gd32f30x_spi.o(i.spi_enable), (10 bytes).
+    Removing gd32f30x_spi.o(i.spi_i2s_data_frame_format_config), (16 bytes).
+    Removing gd32f30x_spi.o(i.spi_i2s_data_receive), (8 bytes).
+    Removing gd32f30x_spi.o(i.spi_i2s_data_transmit), (4 bytes).
+    Removing gd32f30x_spi.o(i.spi_i2s_deinit), (88 bytes).
+    Removing gd32f30x_spi.o(i.spi_i2s_flag_get), (16 bytes).
+    Removing gd32f30x_spi.o(i.spi_i2s_format_error_clear), (6 bytes).
+    Removing gd32f30x_spi.o(i.spi_i2s_interrupt_disable), (48 bytes).
+    Removing gd32f30x_spi.o(i.spi_i2s_interrupt_enable), (48 bytes).
+    Removing gd32f30x_spi.o(i.spi_i2s_interrupt_flag_get), (112 bytes).
+    Removing gd32f30x_spi.o(i.spi_init), (50 bytes).
+    Removing gd32f30x_spi.o(i.spi_nss_internal_high), (10 bytes).
+    Removing gd32f30x_spi.o(i.spi_nss_internal_low), (10 bytes).
+    Removing gd32f30x_spi.o(i.spi_nss_output_disable), (10 bytes).
+    Removing gd32f30x_spi.o(i.spi_nss_output_enable), (10 bytes).
+    Removing gd32f30x_spi.o(i.spi_nssp_mode_disable), (10 bytes).
+    Removing gd32f30x_spi.o(i.spi_nssp_mode_enable), (10 bytes).
+    Removing gd32f30x_spi.o(i.spi_quad_disable), (14 bytes).
+    Removing gd32f30x_spi.o(i.spi_quad_enable), (14 bytes).
+    Removing gd32f30x_spi.o(i.spi_quad_io23_output_disable), (14 bytes).
+    Removing gd32f30x_spi.o(i.spi_quad_io23_output_enable), (14 bytes).
+    Removing gd32f30x_spi.o(i.spi_quad_read_enable), (14 bytes).
+    Removing gd32f30x_spi.o(i.spi_quad_write_enable), (14 bytes).
+    Removing gd32f30x_spi.o(i.spi_struct_para_init), (18 bytes).
+    Removing gd32f30x_spi.o(i.spi_ti_mode_disable), (10 bytes).
+    Removing gd32f30x_spi.o(i.spi_ti_mode_enable), (10 bytes).
+    Removing gd32f30x_timer.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_timer.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_timer.o(i.timer_auto_reload_shadow_disable), (10 bytes).
+    Removing gd32f30x_timer.o(i.timer_auto_reload_shadow_enable), (10 bytes).
+    Removing gd32f30x_timer.o(i.timer_automatic_output_disable), (10 bytes).
+    Removing gd32f30x_timer.o(i.timer_automatic_output_enable), (10 bytes).
+    Removing gd32f30x_timer.o(i.timer_autoreload_value_config), (4 bytes).
+    Removing gd32f30x_timer.o(i.timer_break_config), (30 bytes).
+    Removing gd32f30x_timer.o(i.timer_break_disable), (10 bytes).
+    Removing gd32f30x_timer.o(i.timer_break_enable), (10 bytes).
+    Removing gd32f30x_timer.o(i.timer_break_struct_para_init), (18 bytes).
+    Removing gd32f30x_timer.o(i.timer_channel_capture_value_register_read), (42 bytes).
+    Removing gd32f30x_timer.o(i.timer_channel_complementary_output_polarity_config), (70 bytes).
+    Removing gd32f30x_timer.o(i.timer_channel_complementary_output_state_config), (70 bytes).
+    Removing gd32f30x_timer.o(i.timer_channel_control_shadow_config), (24 bytes).
+    Removing gd32f30x_timer.o(i.timer_channel_control_shadow_update_config), (26 bytes).
+    Removing gd32f30x_timer.o(i.timer_channel_dma_request_source_select), (26 bytes).
+    Removing gd32f30x_timer.o(i.timer_channel_input_capture_prescaler_config), (90 bytes).
+    Removing gd32f30x_timer.o(i.timer_channel_input_struct_para_init), (16 bytes).
+    Removing gd32f30x_timer.o(i.timer_channel_output_clear_config), (90 bytes).
+    Removing gd32f30x_timer.o(i.timer_channel_output_config), (492 bytes).
+    Removing gd32f30x_timer.o(i.timer_channel_output_fast_config), (90 bytes).
+    Removing gd32f30x_timer.o(i.timer_channel_output_mode_config), (90 bytes).
+    Removing gd32f30x_timer.o(i.timer_channel_output_polarity_config), (92 bytes).
+    Removing gd32f30x_timer.o(i.timer_channel_output_pulse_value_config), (38 bytes).
+    Removing gd32f30x_timer.o(i.timer_channel_output_shadow_config), (90 bytes).
+    Removing gd32f30x_timer.o(i.timer_channel_output_state_config), (92 bytes).
+    Removing gd32f30x_timer.o(i.timer_channel_output_struct_para_init), (16 bytes).
+    Removing gd32f30x_timer.o(i.timer_counter_alignment), (16 bytes).
+    Removing gd32f30x_timer.o(i.timer_counter_down_direction), (10 bytes).
+    Removing gd32f30x_timer.o(i.timer_counter_read), (8 bytes).
+    Removing gd32f30x_timer.o(i.timer_counter_up_direction), (10 bytes).
+    Removing gd32f30x_timer.o(i.timer_counter_value_config), (4 bytes).
+    Removing gd32f30x_timer.o(i.timer_disable), (10 bytes).
+    Removing gd32f30x_timer.o(i.timer_dma_disable), (8 bytes).
+    Removing gd32f30x_timer.o(i.timer_dma_enable), (8 bytes).
+    Removing gd32f30x_timer.o(i.timer_dma_transfer_config), (24 bytes).
+    Removing gd32f30x_timer.o(i.timer_event_software_generate), (8 bytes).
+    Removing gd32f30x_timer.o(i.timer_external_clock_mode0_config), (40 bytes).
+    Removing gd32f30x_timer.o(i.timer_external_clock_mode1_config), (32 bytes).
+    Removing gd32f30x_timer.o(i.timer_external_clock_mode1_disable), (10 bytes).
+    Removing gd32f30x_timer.o(i.timer_external_trigger_as_external_clock_config), (166 bytes).
+    Removing gd32f30x_timer.o(i.timer_external_trigger_config), (30 bytes).
+    Removing gd32f30x_timer.o(i.timer_flag_clear), (6 bytes).
+    Removing gd32f30x_timer.o(i.timer_flag_get), (16 bytes).
+    Removing gd32f30x_timer.o(i.timer_hall_mode_config), (26 bytes).
+    Removing gd32f30x_timer.o(i.timer_input_capture_config), (326 bytes).
+    Removing gd32f30x_timer.o(i.timer_input_pwm_capture_config), (356 bytes).
+    Removing gd32f30x_timer.o(i.timer_input_trigger_source_select), (16 bytes).
+    Removing gd32f30x_timer.o(i.timer_internal_clock_config), (10 bytes).
+    Removing gd32f30x_timer.o(i.timer_internal_trigger_as_external_clock_config), (32 bytes).
+    Removing gd32f30x_timer.o(i.timer_interrupt_disable), (8 bytes).
+    Removing gd32f30x_timer.o(i.timer_master_output_trigger_source_select), (16 bytes).
+    Removing gd32f30x_timer.o(i.timer_master_slave_mode_config), (26 bytes).
+    Removing gd32f30x_timer.o(i.timer_output_value_selection_config), (34 bytes).
+    Removing gd32f30x_timer.o(i.timer_prescaler_config), (14 bytes).
+    Removing gd32f30x_timer.o(i.timer_prescaler_read), (10 bytes).
+    Removing gd32f30x_timer.o(i.timer_primary_output_config), (24 bytes).
+    Removing gd32f30x_timer.o(i.timer_quadrature_decoder_mode_config), (64 bytes).
+    Removing gd32f30x_timer.o(i.timer_repetition_value_config), (4 bytes).
+    Removing gd32f30x_timer.o(i.timer_single_pulse_mode_config), (26 bytes).
+    Removing gd32f30x_timer.o(i.timer_slave_mode_select), (16 bytes).
+    Removing gd32f30x_timer.o(i.timer_update_event_disable), (10 bytes).
+    Removing gd32f30x_timer.o(i.timer_update_event_enable), (10 bytes).
+    Removing gd32f30x_timer.o(i.timer_update_source_config), (26 bytes).
+    Removing gd32f30x_timer.o(i.timer_write_chxval_register_config), (34 bytes).
+    Removing gd32f30x_usart.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_usart.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_usart.o(i.usart_address_config), (20 bytes).
+    Removing gd32f30x_usart.o(i.usart_block_length_config), (28 bytes).
+    Removing gd32f30x_usart.o(i.usart_data_first_config), (20 bytes).
+    Removing gd32f30x_usart.o(i.usart_data_transmit), (8 bytes).
+    Removing gd32f30x_usart.o(i.usart_disable), (10 bytes).
+    Removing gd32f30x_usart.o(i.usart_dma_receive_config), (20 bytes).
+    Removing gd32f30x_usart.o(i.usart_dma_transmit_config), (20 bytes).
+    Removing gd32f30x_usart.o(i.usart_flag_clear), (18 bytes).
+    Removing gd32f30x_usart.o(i.usart_guard_time_config), (24 bytes).
+    Removing gd32f30x_usart.o(i.usart_halfduplex_disable), (10 bytes).
+    Removing gd32f30x_usart.o(i.usart_halfduplex_enable), (10 bytes).
+    Removing gd32f30x_usart.o(i.usart_hardware_flow_cts_config), (20 bytes).
+    Removing gd32f30x_usart.o(i.usart_hardware_flow_rts_config), (20 bytes).
+    Removing gd32f30x_usart.o(i.usart_interrupt_disable), (26 bytes).
+    Removing gd32f30x_usart.o(i.usart_invert_config), (104 bytes).
+    Removing gd32f30x_usart.o(i.usart_irda_lowpower_config), (20 bytes).
+    Removing gd32f30x_usart.o(i.usart_irda_mode_disable), (10 bytes).
+    Removing gd32f30x_usart.o(i.usart_irda_mode_enable), (10 bytes).
+    Removing gd32f30x_usart.o(i.usart_lin_break_detection_length_config), (20 bytes).
+    Removing gd32f30x_usart.o(i.usart_lin_mode_disable), (10 bytes).
+    Removing gd32f30x_usart.o(i.usart_lin_mode_enable), (10 bytes).
+    Removing gd32f30x_usart.o(i.usart_mute_mode_disable), (10 bytes).
+    Removing gd32f30x_usart.o(i.usart_mute_mode_enable), (10 bytes).
+    Removing gd32f30x_usart.o(i.usart_mute_mode_wakeup_config), (16 bytes).
+    Removing gd32f30x_usart.o(i.usart_prescaler_config), (16 bytes).
+    Removing gd32f30x_usart.o(i.usart_receiver_timeout_disable), (14 bytes).
+    Removing gd32f30x_usart.o(i.usart_receiver_timeout_enable), (14 bytes).
+    Removing gd32f30x_usart.o(i.usart_receiver_timeout_threshold_config), (20 bytes).
+    Removing gd32f30x_usart.o(i.usart_send_break), (10 bytes).
+    Removing gd32f30x_usart.o(i.usart_smartcard_autoretry_config), (26 bytes).
+    Removing gd32f30x_usart.o(i.usart_smartcard_mode_disable), (10 bytes).
+    Removing gd32f30x_usart.o(i.usart_smartcard_mode_enable), (10 bytes).
+    Removing gd32f30x_usart.o(i.usart_smartcard_mode_nack_disable), (10 bytes).
+    Removing gd32f30x_usart.o(i.usart_smartcard_mode_nack_enable), (10 bytes).
+    Removing gd32f30x_usart.o(i.usart_synchronous_clock_config), (34 bytes).
+    Removing gd32f30x_usart.o(i.usart_synchronous_clock_disable), (10 bytes).
+    Removing gd32f30x_usart.o(i.usart_synchronous_clock_enable), (10 bytes).
+    Removing gd32f30x_wwdgt.o(.rev16_text), (4 bytes).
+    Removing gd32f30x_wwdgt.o(.revsh_text), (4 bytes).
+    Removing gd32f30x_wwdgt.o(i.wwdgt_config), (28 bytes).
+    Removing gd32f30x_wwdgt.o(i.wwdgt_counter_update), (16 bytes).
+    Removing gd32f30x_wwdgt.o(i.wwdgt_deinit), (20 bytes).
+    Removing gd32f30x_wwdgt.o(i.wwdgt_enable), (20 bytes).
+    Removing gd32f30x_wwdgt.o(i.wwdgt_flag_clear), (12 bytes).
+    Removing gd32f30x_wwdgt.o(i.wwdgt_flag_get), (24 bytes).
+    Removing gd32f30x_wwdgt.o(i.wwdgt_interrupt_enable), (20 bytes).
+
+641 unused section(s) (total 25002 bytes) removed from the image.
+
+==============================================================================
+
+Image Symbol Table
+
+    Local Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit2.o ABSOLUTE
+    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit1.o ABSOLUTE
+    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardshut.o ABSOLUTE
+    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit3.o ABSOLUTE
+    ../clib/angel/handlers.s                 0x00000000   Number         0  __scatter_zi.o ABSOLUTE
+    ../clib/angel/handlers.s                 0x00000000   Number         0  __scatter_copy.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry2.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry4.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  rtexit.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  rtexit2.o ABSOLUTE
+    ../clib/angel/rt.s                       0x00000000   Number         0  rt_raise.o ABSOLUTE
+    ../clib/angel/rt.s                       0x00000000   Number         0  rt_errno_addr.o ABSOLUTE
+    ../clib/angel/rt.s                       0x00000000   Number         0  rt_errno_addr_intlibspace.o ABSOLUTE
+    ../clib/angel/scatter.s                  0x00000000   Number         0  __scatter.o ABSOLUTE
+    ../clib/angel/startup.s                  0x00000000   Number         0  __main.o ABSOLUTE
+    ../clib/angel/sys.s                      0x00000000   Number         0  sys_stackheap_outer.o ABSOLUTE
+    ../clib/angel/sys.s                      0x00000000   Number         0  use_no_semi.o ABSOLUTE
+    ../clib/angel/sys.s                      0x00000000   Number         0  libspace.o ABSOLUTE
+    ../clib/angel/sys.s                      0x00000000   Number         0  use_no_semi_2.o ABSOLUTE
+    ../clib/armsys.c                         0x00000000   Number         0  _get_argv_nomalloc.o ABSOLUTE
+    ../clib/armsys.c                         0x00000000   Number         0  argv_veneer.o ABSOLUTE
+    ../clib/armsys.c                         0x00000000   Number         0  argv_veneer.o ABSOLUTE
+    ../clib/armsys.c                         0x00000000   Number         0  no_argv.o ABSOLUTE
+    ../clib/fenv.c                           0x00000000   Number         0  _rserrno.o ABSOLUTE
+    ../clib/heapalloc.c                      0x00000000   Number         0  hrguard.o ABSOLUTE
+    ../clib/heapaux.c                        0x00000000   Number         0  heapauxi.o ABSOLUTE
+    ../clib/libinit.s                        0x00000000   Number         0  libshutdown2.o ABSOLUTE
+    ../clib/libinit.s                        0x00000000   Number         0  libshutdown.o ABSOLUTE
+    ../clib/libinit.s                        0x00000000   Number         0  libinit.o ABSOLUTE
+    ../clib/libinit.s                        0x00000000   Number         0  libinit2.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_formal.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_outer.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtred_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_fpe_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_exit.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_abrt_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_stak_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_pvfn_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_cppl_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_segv_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_other.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_general.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  __raise.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_inner.o ABSOLUTE
+    ../clib/signal.s                         0x00000000   Number         0  defsig.o ABSOLUTE
+    ../clib/stdlib.c                         0x00000000   Number         0  exit.o ABSOLUTE
+    ../fplib/basic.s                         0x00000000   Number         0  basic.o ABSOLUTE
+    ../fplib/d2f.s                           0x00000000   Number         0  d2f.o ABSOLUTE
+    ../fplib/daddsub.s                       0x00000000   Number         0  daddsub_clz.o ABSOLUTE
+    ../fplib/dcmpi.s                         0x00000000   Number         0  dcmpi.o ABSOLUTE
+    ../fplib/ddiv.s                          0x00000000   Number         0  ddiv.o ABSOLUTE
+    ../fplib/deqf.s                          0x00000000   Number         0  deqf.o ABSOLUTE
+    ../fplib/dflt.s                          0x00000000   Number         0  dflt_clz.o ABSOLUTE
+    ../fplib/dmul.s                          0x00000000   Number         0  dmul.o ABSOLUTE
+    ../fplib/dnaninf.s                       0x00000000   Number         0  dnaninf.o ABSOLUTE
+    ../fplib/dretinf.s                       0x00000000   Number         0  dretinf.o ABSOLUTE
+    ../fplib/f2d.s                           0x00000000   Number         0  f2d.o ABSOLUTE
+    ../fplib/fnaninf.s                       0x00000000   Number         0  fnaninf.o ABSOLUTE
+    ../fplib/fpinit.s                        0x00000000   Number         0  fpinit.o ABSOLUTE
+    ../fplib/fretinf.s                       0x00000000   Number         0  fretinf.o ABSOLUTE
+    ../fplib/usenofp.s                       0x00000000   Number         0  usenofp.o ABSOLUTE
+    ../mathlib/dunder.c                      0x00000000   Number         0  dunder.o ABSOLUTE
+    ../mathlib/log.c                         0x00000000   Number         0  log_x.o ABSOLUTE
+    ../mathlib/log.c                         0x00000000   Number         0  log.o ABSOLUTE
+    ../mathlib/poly.c                        0x00000000   Number         0  poly.o ABSOLUTE
+    ../mathlib/qnan.c                        0x00000000   Number         0  qnan.o ABSOLUTE
+    ..\..\Drivers\CMSIS\GD\GD32F30x\Source\ARM\startup_gd32f30x_hd.s 0x00000000   Number         0  startup_gd32f30x_hd.o ABSOLUTE
+    ..\..\Drivers\CMSIS\GD\GD32F30x\Source\system_gd32f30x.c 0x00000000   Number         0  system_gd32f30x.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_adc.c 0x00000000   Number         0  gd32f30x_adc.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_bkp.c 0x00000000   Number         0  gd32f30x_bkp.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_can.c 0x00000000   Number         0  gd32f30x_can.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_crc.c 0x00000000   Number         0  gd32f30x_crc.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_ctc.c 0x00000000   Number         0  gd32f30x_ctc.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_dac.c 0x00000000   Number         0  gd32f30x_dac.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_dbg.c 0x00000000   Number         0  gd32f30x_dbg.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_dma.c 0x00000000   Number         0  gd32f30x_dma.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_enet.c 0x00000000   Number         0  gd32f30x_enet.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_exmc.c 0x00000000   Number         0  gd32f30x_exmc.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_exti.c 0x00000000   Number         0  gd32f30x_exti.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_fmc.c 0x00000000   Number         0  gd32f30x_fmc.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_fwdgt.c 0x00000000   Number         0  gd32f30x_fwdgt.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_gpio.c 0x00000000   Number         0  gd32f30x_gpio.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_i2c.c 0x00000000   Number         0  gd32f30x_i2c.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_misc.c 0x00000000   Number         0  gd32f30x_misc.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_pmu.c 0x00000000   Number         0  gd32f30x_pmu.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_rcu.c 0x00000000   Number         0  gd32f30x_rcu.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_rtc.c 0x00000000   Number         0  gd32f30x_rtc.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_sdio.c 0x00000000   Number         0  gd32f30x_sdio.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_spi.c 0x00000000   Number         0  gd32f30x_spi.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_timer.c 0x00000000   Number         0  gd32f30x_timer.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_usart.c 0x00000000   Number         0  gd32f30x_usart.o ABSOLUTE
+    ..\..\Drivers\GD32F30x_standard_peripheral\Source\gd32f30x_wwdgt.c 0x00000000   Number         0  gd32f30x_wwdgt.o ABSOLUTE
+    ..\..\Drivers\SYSTEM\Implement\Implement.c 0x00000000   Number         0  implement.o ABSOLUTE
+    ..\..\Drivers\SYSTEM\Tools\Tools.c       0x00000000   Number         0  tools.o ABSOLUTE
+    ..\..\Drivers\SYSTEM\bms\bms.c           0x00000000   Number         0  bms.o ABSOLUTE
+    ..\..\Drivers\SYSTEM\delay\delay.c       0x00000000   Number         0  delay.o ABSOLUTE
+    ..\..\Drivers\SYSTEM\led\LED.c           0x00000000   Number         0  led.o ABSOLUTE
+    ..\..\Drivers\SYSTEM\sys\sys.c           0x00000000   Number         0  sys.o ABSOLUTE
+    ..\..\Drivers\SYSTEM\usart\usart.c       0x00000000   Number         0  usart.o ABSOLUTE
+    ..\..\User\gd32f30x_it.c                 0x00000000   Number         0  gd32f30x_it.o ABSOLUTE
+    ..\..\User\main.c                        0x00000000   Number         0  main.o ABSOLUTE
+    ..\\..\\Drivers\\CMSIS\\GD\\GD32F30x\\Source\\system_gd32f30x.c 0x00000000   Number         0  system_gd32f30x.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_adc.c 0x00000000   Number         0  gd32f30x_adc.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_bkp.c 0x00000000   Number         0  gd32f30x_bkp.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_can.c 0x00000000   Number         0  gd32f30x_can.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_crc.c 0x00000000   Number         0  gd32f30x_crc.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_ctc.c 0x00000000   Number         0  gd32f30x_ctc.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_dac.c 0x00000000   Number         0  gd32f30x_dac.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_dbg.c 0x00000000   Number         0  gd32f30x_dbg.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_dma.c 0x00000000   Number         0  gd32f30x_dma.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_enet.c 0x00000000   Number         0  gd32f30x_enet.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_exmc.c 0x00000000   Number         0  gd32f30x_exmc.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_exti.c 0x00000000   Number         0  gd32f30x_exti.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_fmc.c 0x00000000   Number         0  gd32f30x_fmc.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_fwdgt.c 0x00000000   Number         0  gd32f30x_fwdgt.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_gpio.c 0x00000000   Number         0  gd32f30x_gpio.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_i2c.c 0x00000000   Number         0  gd32f30x_i2c.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_misc.c 0x00000000   Number         0  gd32f30x_misc.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_pmu.c 0x00000000   Number         0  gd32f30x_pmu.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_rcu.c 0x00000000   Number         0  gd32f30x_rcu.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_rtc.c 0x00000000   Number         0  gd32f30x_rtc.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_sdio.c 0x00000000   Number         0  gd32f30x_sdio.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_spi.c 0x00000000   Number         0  gd32f30x_spi.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_timer.c 0x00000000   Number         0  gd32f30x_timer.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_usart.c 0x00000000   Number         0  gd32f30x_usart.o ABSOLUTE
+    ..\\..\\Drivers\\GD32F30x_standard_peripheral\\Source\\gd32f30x_wwdgt.c 0x00000000   Number         0  gd32f30x_wwdgt.o ABSOLUTE
+    ..\\..\\Drivers\\SYSTEM\\Implement\\Implement.c 0x00000000   Number         0  implement.o ABSOLUTE
+    ..\\..\\Drivers\\SYSTEM\\Tools\\Tools.c  0x00000000   Number         0  tools.o ABSOLUTE
+    ..\\..\\Drivers\\SYSTEM\\bms\\bms.c      0x00000000   Number         0  bms.o ABSOLUTE
+    ..\\..\\Drivers\\SYSTEM\\delay\\delay.c  0x00000000   Number         0  delay.o ABSOLUTE
+    ..\\..\\Drivers\\SYSTEM\\led\\LED.c      0x00000000   Number         0  led.o ABSOLUTE
+    ..\\..\\Drivers\\SYSTEM\\sys\\sys.c      0x00000000   Number         0  sys.o ABSOLUTE
+    ..\\..\\Drivers\\SYSTEM\\usart\\usart.c  0x00000000   Number         0  usart.o ABSOLUTE
+    ..\\..\\User\\gd32f30x_it.c              0x00000000   Number         0  gd32f30x_it.o ABSOLUTE
+    ..\\..\\User\\main.c                     0x00000000   Number         0  main.o ABSOLUTE
+    dc.s                                     0x00000000   Number         0  dc.o ABSOLUTE
+    RESET                                    0x08003000   Section      304  startup_gd32f30x_hd.o(RESET)
+    !!!main                                  0x08003130   Section        8  __main.o(!!!main)
+    !!!scatter                               0x08003138   Section       52  __scatter.o(!!!scatter)
+    !!handler_copy                           0x0800316c   Section       26  __scatter_copy.o(!!handler_copy)
+    !!handler_zi                             0x08003188   Section       28  __scatter_zi.o(!!handler_zi)
+    .ARM.Collect$$libinit$$00000000          0x080031a4   Section        2  libinit.o(.ARM.Collect$$libinit$$00000000)
+    .ARM.Collect$$libinit$$00000001          0x080031a6   Section        4  libinit2.o(.ARM.Collect$$libinit$$00000001)
+    .ARM.Collect$$libinit$$00000004          0x080031aa   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000004)
+    .ARM.Collect$$libinit$$0000000A          0x080031aa   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000000A)
+    .ARM.Collect$$libinit$$0000000C          0x080031aa   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000000C)
+    .ARM.Collect$$libinit$$0000000E          0x080031aa   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000000E)
+    .ARM.Collect$$libinit$$00000011          0x080031aa   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000011)
+    .ARM.Collect$$libinit$$00000013          0x080031aa   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000013)
+    .ARM.Collect$$libinit$$00000015          0x080031aa   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000015)
+    .ARM.Collect$$libinit$$00000017          0x080031aa   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000017)
+    .ARM.Collect$$libinit$$00000019          0x080031aa   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000019)
+    .ARM.Collect$$libinit$$0000001B          0x080031aa   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000001B)
+    .ARM.Collect$$libinit$$0000001D          0x080031aa   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000001D)
+    .ARM.Collect$$libinit$$0000001F          0x080031aa   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000001F)
+    .ARM.Collect$$libinit$$00000021          0x080031aa   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000021)
+    .ARM.Collect$$libinit$$00000023          0x080031aa   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000023)
+    .ARM.Collect$$libinit$$00000025          0x080031aa   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000025)
+    .ARM.Collect$$libinit$$0000002C          0x080031aa   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000002C)
+    .ARM.Collect$$libinit$$0000002E          0x080031aa   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000002E)
+    .ARM.Collect$$libinit$$00000030          0x080031aa   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000030)
+    .ARM.Collect$$libinit$$00000032          0x080031aa   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000032)
+    .ARM.Collect$$libinit$$00000033          0x080031aa   Section        2  libinit2.o(.ARM.Collect$$libinit$$00000033)
+    .ARM.Collect$$libshutdown$$00000000      0x080031ac   Section        2  libshutdown.o(.ARM.Collect$$libshutdown$$00000000)
+    .ARM.Collect$$libshutdown$$00000002      0x080031ae   Section        0  libshutdown2.o(.ARM.Collect$$libshutdown$$00000002)
+    .ARM.Collect$$libshutdown$$00000004      0x080031ae   Section        0  libshutdown2.o(.ARM.Collect$$libshutdown$$00000004)
+    .ARM.Collect$$libshutdown$$00000006      0x080031ae   Section        0  libshutdown2.o(.ARM.Collect$$libshutdown$$00000006)
+    .ARM.Collect$$libshutdown$$00000009      0x080031ae   Section        0  libshutdown2.o(.ARM.Collect$$libshutdown$$00000009)
+    .ARM.Collect$$libshutdown$$0000000C      0x080031ae   Section        0  libshutdown2.o(.ARM.Collect$$libshutdown$$0000000C)
+    .ARM.Collect$$libshutdown$$0000000E      0x080031ae   Section        0  libshutdown2.o(.ARM.Collect$$libshutdown$$0000000E)
+    .ARM.Collect$$libshutdown$$00000011      0x080031ae   Section        0  libshutdown2.o(.ARM.Collect$$libshutdown$$00000011)
+    .ARM.Collect$$libshutdown$$00000012      0x080031ae   Section        2  libshutdown2.o(.ARM.Collect$$libshutdown$$00000012)
+    .ARM.Collect$$rtentry$$00000000          0x080031b0   Section        0  __rtentry.o(.ARM.Collect$$rtentry$$00000000)
+    .ARM.Collect$$rtentry$$00000002          0x080031b0   Section        0  __rtentry2.o(.ARM.Collect$$rtentry$$00000002)
+    .ARM.Collect$$rtentry$$00000004          0x080031b0   Section        6  __rtentry4.o(.ARM.Collect$$rtentry$$00000004)
+    .ARM.Collect$$rtentry$$00000009          0x080031b6   Section        0  __rtentry2.o(.ARM.Collect$$rtentry$$00000009)
+    .ARM.Collect$$rtentry$$0000000A          0x080031b6   Section        4  __rtentry2.o(.ARM.Collect$$rtentry$$0000000A)
+    .ARM.Collect$$rtentry$$0000000C          0x080031ba   Section        0  __rtentry2.o(.ARM.Collect$$rtentry$$0000000C)
+    .ARM.Collect$$rtentry$$0000000D          0x080031ba   Section        8  __rtentry2.o(.ARM.Collect$$rtentry$$0000000D)
+    .ARM.Collect$$rtexit$$00000000           0x080031c2   Section        2  rtexit.o(.ARM.Collect$$rtexit$$00000000)
+    .ARM.Collect$$rtexit$$00000002           0x080031c4   Section        0  rtexit2.o(.ARM.Collect$$rtexit$$00000002)
+    .ARM.Collect$$rtexit$$00000003           0x080031c4   Section        4  rtexit2.o(.ARM.Collect$$rtexit$$00000003)
+    .ARM.Collect$$rtexit$$00000004           0x080031c8   Section        6  rtexit2.o(.ARM.Collect$$rtexit$$00000004)
+    .text                                    0x080031d0   Section       64  startup_gd32f30x_hd.o(.text)
+    $v0                                      0x080031d0   Number         0  startup_gd32f30x_hd.o(.text)
+    .text                                    0x08003210   Section        2  use_no_semi_2.o(.text)
+    .text                                    0x08003212   Section        0  heapauxi.o(.text)
+    .text                                    0x08003218   Section        2  use_no_semi.o(.text)
+    .text                                    0x0800321a   Section        0  _rserrno.o(.text)
+    .text                                    0x08003230   Section        8  rt_errno_addr_intlibspace.o(.text)
+    .text                                    0x08003238   Section        8  libspace.o(.text)
+    .text                                    0x08003240   Section       74  sys_stackheap_outer.o(.text)
+    .text                                    0x0800328a   Section        0  exit.o(.text)
+    i.Addr_key_init                          0x0800329c   Section        0  implement.o(i.Addr_key_init)
+    i.BusFault_Handler                       0x080032e4   Section        0  gd32f30x_it.o(i.BusFault_Handler)
+    i.DebugMon_Handler                       0x080032e8   Section        0  gd32f30x_it.o(i.DebugMon_Handler)
+    i.DoorLock_Init                          0x080032ec   Section        0  led.o(i.DoorLock_Init)
+    i.FWDGT_Feed                             0x08003348   Section        0  tools.o(i.FWDGT_Feed)
+    i.FWDGT_Init                             0x08003350   Section        0  tools.o(i.FWDGT_Init)
+    i.Get_Adc                                0x0800336c   Section        0  led.o(i.Get_Adc)
+    i.Get_Adc_Average                        0x080033a4   Section        0  led.o(i.Get_Adc_Average)
+    i.Get_NTC_Temp                           0x080033d4   Section        0  led.o(i.Get_NTC_Temp)
+    i.HardFault_Handler                      0x08003438   Section        0  gd32f30x_it.o(i.HardFault_Handler)
+    i.Implement                              0x0800343c   Section        0  implement.o(i.Implement)
+    i.LED_Init                               0x080034a4   Section        0  led.o(i.LED_Init)
+    i.MemManage_Handler                      0x0800355c   Section        0  gd32f30x_it.o(i.MemManage_Handler)
+    i.NMI_Handler                            0x08003560   Section        0  gd32f30x_it.o(i.NMI_Handler)
+    i.NTC_Init                               0x08003564   Section        0  led.o(i.NTC_Init)
+    i.PendSV_Handler                         0x080035e8   Section        0  gd32f30x_it.o(i.PendSV_Handler)
+    i.Relay_Init                             0x080035ec   Section        0  led.o(i.Relay_Init)
+    i.SVC_Handler                            0x0800367c   Section        0  gd32f30x_it.o(i.SVC_Handler)
+    i.SysTick_Handler                        0x0800367e   Section        0  gd32f30x_it.o(i.SysTick_Handler)
+    i.SystemInit                             0x08003680   Section        0  system_gd32f30x.o(i.SystemInit)
+    i.System_Init                            0x08003728   Section        0  implement.o(i.System_Init)
+    i.TIM3_Int_Init                          0x08003768   Section        0  tools.o(i.TIM3_Int_Init)
+    i.TIMER3_IRQHandler                      0x080037c4   Section        0  tools.o(i.TIMER3_IRQHandler)
+    i.USART0_IRQHandler                      0x080037f4   Section        0  usart.o(i.USART0_IRQHandler)
+    i.USART1_IRQHandler                      0x08003864   Section        0  usart.o(i.USART1_IRQHandler)
+    i.USART2_IRQHandler                      0x080038d4   Section        0  usart.o(i.USART2_IRQHandler)
+    i.UsageFault_Handler                     0x08003944   Section        0  gd32f30x_it.o(i.UsageFault_Handler)
+    i.__hardfp_log                           0x08003948   Section        0  log.o(i.__hardfp_log)
+    i.__kernel_poly                          0x08003d0c   Section        0  poly.o(i.__kernel_poly)
+    i.__mathlib_dbl_divzero                  0x08003e08   Section        0  dunder.o(i.__mathlib_dbl_divzero)
+    i.__mathlib_dbl_infnan                   0x08003e38   Section        0  dunder.o(i.__mathlib_dbl_infnan)
+    i.__mathlib_dbl_invalid                  0x08003e50   Section        0  dunder.o(i.__mathlib_dbl_invalid)
+    i._sys_exit                              0x08003e70   Section        0  usart.o(i._sys_exit)
+    i.adc_calibration_enable                 0x08003e74   Section        0  gd32f30x_adc.o(i.adc_calibration_enable)
+    i.adc_channel_length_config              0x08003e9e   Section        0  gd32f30x_adc.o(i.adc_channel_length_config)
+    i.adc_data_alignment_config              0x08003ee4   Section        0  gd32f30x_adc.o(i.adc_data_alignment_config)
+    i.adc_deinit                             0x08003efc   Section        0  gd32f30x_adc.o(i.adc_deinit)
+    i.adc_enable                             0x08003f54   Section        0  gd32f30x_adc.o(i.adc_enable)
+    i.adc_external_trigger_config            0x08003f66   Section        0  gd32f30x_adc.o(i.adc_external_trigger_config)
+    i.adc_external_trigger_source_config     0x08003fa4   Section        0  gd32f30x_adc.o(i.adc_external_trigger_source_config)
+    i.adc_flag_get                           0x08003fd4   Section        0  gd32f30x_adc.o(i.adc_flag_get)
+    i.adc_mode_config                        0x08003fe4   Section        0  gd32f30x_adc.o(i.adc_mode_config)
+    i.adc_regular_channel_config             0x08004000   Section        0  gd32f30x_adc.o(i.adc_regular_channel_config)
+    i.adc_regular_data_read                  0x080040ac   Section        0  gd32f30x_adc.o(i.adc_regular_data_read)
+    i.adc_software_trigger_enable            0x080040b4   Section        0  gd32f30x_adc.o(i.adc_software_trigger_enable)
+    i.adc_special_function_config            0x080040d2   Section        0  gd32f30x_adc.o(i.adc_special_function_config)
+    i.cellNtcTemp                            0x0800412c   Section        0  led.o(i.cellNtcTemp)
+    i.delay_init                             0x08004258   Section        0  delay.o(i.delay_init)
+    i.delay_ms                               0x08004280   Section        0  delay.o(i.delay_ms)
+    i.delay_us                               0x080042b8   Section        0  delay.o(i.delay_us)
+    i.fwdgt_config                           0x08004304   Section        0  gd32f30x_fwdgt.o(i.fwdgt_config)
+    i.fwdgt_counter_reload                   0x0800436c   Section        0  gd32f30x_fwdgt.o(i.fwdgt_counter_reload)
+    i.fwdgt_enable                           0x0800437c   Section        0  gd32f30x_fwdgt.o(i.fwdgt_enable)
+    i.fwdgt_write_enable                     0x0800438c   Section        0  gd32f30x_fwdgt.o(i.fwdgt_write_enable)
+    i.get_addr                               0x0800439c   Section        0  implement.o(i.get_addr)
+    i.gpio_bit_reset                         0x08004408   Section        0  gd32f30x_gpio.o(i.gpio_bit_reset)
+    i.gpio_bit_set                           0x0800440c   Section        0  gd32f30x_gpio.o(i.gpio_bit_set)
+    i.gpio_init                              0x08004410   Section        0  gd32f30x_gpio.o(i.gpio_init)
+    i.gpio_input_bit_get                     0x080044cc   Section        0  gd32f30x_gpio.o(i.gpio_input_bit_get)
+    i.gpio_pin_remap_config                  0x080044dc   Section        0  gd32f30x_gpio.o(i.gpio_pin_remap_config)
+    i.gpio_togglepin                         0x0800456c   Section        0  led.o(i.gpio_togglepin)
+    i.main                                   0x08004580   Section        0  main.o(i.main)
+    i.nvic_irq_enable                        0x08004590   Section        0  gd32f30x_misc.o(i.nvic_irq_enable)
+    i.nvic_priority_group_set                0x08004654   Section        0  gd32f30x_misc.o(i.nvic_priority_group_set)
+    i.nvic_vector_table_set                  0x08004668   Section        0  gd32f30x_misc.o(i.nvic_vector_table_set)
+    i.rcu_adc_clock_config                   0x08004680   Section        0  gd32f30x_rcu.o(i.rcu_adc_clock_config)
+    i.rcu_clock_freq_get                     0x080046ec   Section        0  gd32f30x_rcu.o(i.rcu_clock_freq_get)
+    i.rcu_periph_clock_enable                0x08004844   Section        0  gd32f30x_rcu.o(i.rcu_periph_clock_enable)
+    i.rcu_periph_reset_disable               0x08004864   Section        0  gd32f30x_rcu.o(i.rcu_periph_reset_disable)
+    i.rcu_periph_reset_enable                0x08004884   Section        0  gd32f30x_rcu.o(i.rcu_periph_reset_enable)
+    i.system_clock_120m_irc8m                0x080048a4   Section        0  system_gd32f30x.o(i.system_clock_120m_irc8m)
+    system_clock_120m_irc8m                  0x080048a5   Thumb Code   236  system_gd32f30x.o(i.system_clock_120m_irc8m)
+    i.system_clock_config                    0x080049a0   Section        0  system_gd32f30x.o(i.system_clock_config)
+    system_clock_config                      0x080049a1   Thumb Code     8  system_gd32f30x.o(i.system_clock_config)
+    i.timer_deinit                           0x080049a8   Section        0  gd32f30x_timer.o(i.timer_deinit)
+    i.timer_enable                           0x08004a84   Section        0  gd32f30x_timer.o(i.timer_enable)
+    i.timer_init                             0x08004a90   Section        0  gd32f30x_timer.o(i.timer_init)
+    i.timer_interrupt_enable                 0x08004b28   Section        0  gd32f30x_timer.o(i.timer_interrupt_enable)
+    i.timer_interrupt_flag_clear             0x08004b30   Section        0  gd32f30x_timer.o(i.timer_interrupt_flag_clear)
+    i.timer_interrupt_flag_get               0x08004b36   Section        0  gd32f30x_timer.o(i.timer_interrupt_flag_get)
+    i.timer_struct_para_init                 0x08004b4e   Section        0  gd32f30x_timer.o(i.timer_struct_para_init)
+    i.usart_baudrate_set                     0x08004b64   Section        0  gd32f30x_usart.o(i.usart_baudrate_set)
+    i.usart_data_receive                     0x08004bf4   Section        0  gd32f30x_usart.o(i.usart_data_receive)
+    i.usart_deinit                           0x08004c00   Section        0  gd32f30x_usart.o(i.usart_deinit)
+    i.usart_enable                           0x08004c90   Section        0  gd32f30x_usart.o(i.usart_enable)
+    i.usart_flag_get                         0x08004c9a   Section        0  gd32f30x_usart.o(i.usart_flag_get)
+    i.usart_init                             0x08004cb8   Section        0  usart.o(i.usart_init)
+    i.usart_interrupt_enable                 0x08004e94   Section        0  gd32f30x_usart.o(i.usart_interrupt_enable)
+    i.usart_interrupt_flag_clear             0x08004eae   Section        0  gd32f30x_usart.o(i.usart_interrupt_flag_clear)
+    i.usart_interrupt_flag_get               0x08004ec0   Section        0  gd32f30x_usart.o(i.usart_interrupt_flag_get)
+    i.usart_parity_config                    0x08004ef8   Section        0  gd32f30x_usart.o(i.usart_parity_config)
+    i.usart_receive_config                   0x08004f08   Section        0  gd32f30x_usart.o(i.usart_receive_config)
+    i.usart_stop_bit_set                     0x08004f1c   Section        0  gd32f30x_usart.o(i.usart_stop_bit_set)
+    i.usart_transmit_config                  0x08004f2c   Section        0  gd32f30x_usart.o(i.usart_transmit_config)
+    i.usart_word_length_set                  0x08004f40   Section        0  gd32f30x_usart.o(i.usart_word_length_set)
+    x$fpl$basic                              0x08004f50   Section       24  basic.o(x$fpl$basic)
+    $v0                                      0x08004f50   Number         0  basic.o(x$fpl$basic)
+    x$fpl$d2f                                0x08004f68   Section       98  d2f.o(x$fpl$d2f)
+    $v0                                      0x08004f68   Number         0  d2f.o(x$fpl$d2f)
+    x$fpl$dadd                               0x08004fcc   Section      336  daddsub_clz.o(x$fpl$dadd)
+    $v0                                      0x08004fcc   Number         0  daddsub_clz.o(x$fpl$dadd)
+    _dadd1                                   0x08004fdd   Thumb Code     0  daddsub_clz.o(x$fpl$dadd)
+    x$fpl$dcmpinf                            0x0800511c   Section       24  dcmpi.o(x$fpl$dcmpinf)
+    $v0                                      0x0800511c   Number         0  dcmpi.o(x$fpl$dcmpinf)
+    x$fpl$ddiv                               0x08005134   Section      688  ddiv.o(x$fpl$ddiv)
+    $v0                                      0x08005134   Number         0  ddiv.o(x$fpl$ddiv)
+    ddiv_entry                               0x0800513b   Thumb Code     0  ddiv.o(x$fpl$ddiv)
+    x$fpl$deqf                               0x080053e4   Section      120  deqf.o(x$fpl$deqf)
+    $v0                                      0x080053e4   Number         0  deqf.o(x$fpl$deqf)
+    x$fpl$dflt                               0x0800545c   Section       46  dflt_clz.o(x$fpl$dflt)
+    $v0                                      0x0800545c   Number         0  dflt_clz.o(x$fpl$dflt)
+    x$fpl$dmul                               0x0800548c   Section      340  dmul.o(x$fpl$dmul)
+    $v0                                      0x0800548c   Number         0  dmul.o(x$fpl$dmul)
+    x$fpl$dnaninf                            0x080055e0   Section      156  dnaninf.o(x$fpl$dnaninf)
+    $v0                                      0x080055e0   Number         0  dnaninf.o(x$fpl$dnaninf)
+    x$fpl$dretinf                            0x0800567c   Section       12  dretinf.o(x$fpl$dretinf)
+    $v0                                      0x0800567c   Number         0  dretinf.o(x$fpl$dretinf)
+    x$fpl$drsb                               0x08005688   Section       22  daddsub_clz.o(x$fpl$drsb)
+    $v0                                      0x08005688   Number         0  daddsub_clz.o(x$fpl$drsb)
+    x$fpl$dsub                               0x080056a0   Section      468  daddsub_clz.o(x$fpl$dsub)
+    $v0                                      0x080056a0   Number         0  daddsub_clz.o(x$fpl$dsub)
+    _dsub1                                   0x080056b1   Thumb Code     0  daddsub_clz.o(x$fpl$dsub)
+    x$fpl$f2d                                0x08005874   Section       86  f2d.o(x$fpl$f2d)
+    $v0                                      0x08005874   Number         0  f2d.o(x$fpl$f2d)
+    x$fpl$fnaninf                            0x080058ca   Section      140  fnaninf.o(x$fpl$fnaninf)
+    $v0                                      0x080058ca   Number         0  fnaninf.o(x$fpl$fnaninf)
+    x$fpl$fpinit                             0x08005956   Section       10  fpinit.o(x$fpl$fpinit)
+    $v0                                      0x08005956   Number         0  fpinit.o(x$fpl$fpinit)
+    x$fpl$fretinf                            0x08005960   Section       10  fretinf.o(x$fpl$fretinf)
+    $v0                                      0x08005960   Number         0  fretinf.o(x$fpl$fretinf)
+    x$fpl$usenofp                            0x0800596a   Section        0  usenofp.o(x$fpl$usenofp)
+    .constdata                               0x08005970   Section       56  log.o(.constdata)
+    Lg2                                      0x08005970   Data          24  log.o(.constdata)
+    Lg                                       0x08005988   Data          32  log.o(.constdata)
+    .constdata                               0x080059a8   Section        8  qnan.o(.constdata)
+    .data                                    0x20000000   Section        2  delay.o(.data)
+    g_fac_us                                 0x20000000   Data           2  delay.o(.data)
+    .data                                    0x20000004   Section       12  usart.o(.data)
+    .data                                    0x20000010   Section        4  implement.o(.data)
+    .bss                                     0x20000014   Section      500  usart.o(.bss)
+    .bss                                     0x20000208   Section       96  libspace.o(.bss)
+    HEAP                                     0x20000268   Section     1024  startup_gd32f30x_hd.o(HEAP)
+    Heap_Mem                                 0x20000268   Data        1024  startup_gd32f30x_hd.o(HEAP)
+    STACK                                    0x20000668   Section     1024  startup_gd32f30x_hd.o(STACK)
+    Stack_Mem                                0x20000668   Data        1024  startup_gd32f30x_hd.o(STACK)
+    __initial_sp                             0x20000a68   Data           0  startup_gd32f30x_hd.o(STACK)
+
+    Global Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    BuildAttributes$$THM_ISAv4$E$P$D$K$B$S$7EM$VFPi3$EXTD16$VFPS$VFMA$PE$A:L22UL41UL21$X:L11$S22US41US21$IEEE1$IW$USESV6$~STKCKD$USESV7$~SHL$OTIME$ROPI$IEEEX$EBA8$UX$STANDARDLIB$REQ8$PRES8$EABIv2 0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    __ARM_use_no_argv                        0x00000000   Number         0  main.o ABSOLUTE
+    __ARM_exceptions_init                     - Undefined Weak Reference
+    __alloca_initialize                       - Undefined Weak Reference
+    __arm_fini_                               - Undefined Weak Reference
+    __arm_preinit_                            - Undefined Weak Reference
+    __cpp_initialize__aeabi_                  - Undefined Weak Reference
+    __cxa_finalize                            - Undefined Weak Reference
+    __rt_locale                               - Undefined Weak Reference
+    __sigvec_lookup                           - Undefined Weak Reference
+    _atexit_init                              - Undefined Weak Reference
+    _call_atexit_fns                          - Undefined Weak Reference
+    _clock_init                               - Undefined Weak Reference
+    _fp_trap_init                             - Undefined Weak Reference
+    _fp_trap_shutdown                         - Undefined Weak Reference
+    _get_lc_collate                           - Undefined Weak Reference
+    _get_lc_ctype                             - Undefined Weak Reference
+    _get_lc_monetary                          - Undefined Weak Reference
+    _get_lc_numeric                           - Undefined Weak Reference
+    _get_lc_time                              - Undefined Weak Reference
+    _getenv_init                              - Undefined Weak Reference
+    _handle_redirection                       - Undefined Weak Reference
+    _init_alloc                               - Undefined Weak Reference
+    _init_user_alloc                          - Undefined Weak Reference
+    _initio                                   - Undefined Weak Reference
+    _rand_init                                - Undefined Weak Reference
+    _signal_finish                            - Undefined Weak Reference
+    _signal_init                              - Undefined Weak Reference
+    _terminate_alloc                          - Undefined Weak Reference
+    _terminate_user_alloc                     - Undefined Weak Reference
+    _terminateio                              - Undefined Weak Reference
+    __Vectors_Size                           0x00000130   Number         0  startup_gd32f30x_hd.o ABSOLUTE
+    __Vectors                                0x08003000   Data           4  startup_gd32f30x_hd.o(RESET)
+    __Vectors_End                            0x08003130   Data           0  startup_gd32f30x_hd.o(RESET)
+    __main                                   0x08003131   Thumb Code     8  __main.o(!!!main)
+    __scatterload                            0x08003139   Thumb Code     0  __scatter.o(!!!scatter)
+    __scatterload_rt2                        0x08003139   Thumb Code    44  __scatter.o(!!!scatter)
+    __scatterload_rt2_thumb_only             0x08003139   Thumb Code     0  __scatter.o(!!!scatter)
+    __scatterload_null                       0x08003147   Thumb Code     0  __scatter.o(!!!scatter)
+    __scatterload_copy                       0x0800316d   Thumb Code    26  __scatter_copy.o(!!handler_copy)
+    __scatterload_zeroinit                   0x08003189   Thumb Code    28  __scatter_zi.o(!!handler_zi)
+    __rt_lib_init                            0x080031a5   Thumb Code     0  libinit.o(.ARM.Collect$$libinit$$00000000)
+    __rt_lib_init_fp_1                       0x080031a7   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000001)
+    __rt_lib_init_alloca_1                   0x080031ab   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000002E)
+    __rt_lib_init_argv_1                     0x080031ab   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000002C)
+    __rt_lib_init_atexit_1                   0x080031ab   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000001B)
+    __rt_lib_init_clock_1                    0x080031ab   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000021)
+    __rt_lib_init_cpp_1                      0x080031ab   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000032)
+    __rt_lib_init_exceptions_1               0x080031ab   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000030)
+    __rt_lib_init_fp_trap_1                  0x080031ab   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000001F)
+    __rt_lib_init_getenv_1                   0x080031ab   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000023)
+    __rt_lib_init_heap_1                     0x080031ab   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000000A)
+    __rt_lib_init_lc_collate_1               0x080031ab   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000011)
+    __rt_lib_init_lc_ctype_1                 0x080031ab   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000013)
+    __rt_lib_init_lc_monetary_1              0x080031ab   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000015)
+    __rt_lib_init_lc_numeric_1               0x080031ab   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000017)
+    __rt_lib_init_lc_time_1                  0x080031ab   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000019)
+    __rt_lib_init_preinit_1                  0x080031ab   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000004)
+    __rt_lib_init_rand_1                     0x080031ab   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000000E)
+    __rt_lib_init_return                     0x080031ab   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000033)
+    __rt_lib_init_signal_1                   0x080031ab   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000001D)
+    __rt_lib_init_stdio_1                    0x080031ab   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000025)
+    __rt_lib_init_user_alloc_1               0x080031ab   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000000C)
+    __rt_lib_shutdown                        0x080031ad   Thumb Code     0  libshutdown.o(.ARM.Collect$$libshutdown$$00000000)
+    __rt_lib_shutdown_cpp_1                  0x080031af   Thumb Code     0  libshutdown2.o(.ARM.Collect$$libshutdown$$00000004)
+    __rt_lib_shutdown_fini_1                 0x080031af   Thumb Code     0  libshutdown2.o(.ARM.Collect$$libshutdown$$00000002)
+    __rt_lib_shutdown_fp_trap_1              0x080031af   Thumb Code     0  libshutdown2.o(.ARM.Collect$$libshutdown$$00000009)
+    __rt_lib_shutdown_heap_1                 0x080031af   Thumb Code     0  libshutdown2.o(.ARM.Collect$$libshutdown$$00000011)
+    __rt_lib_shutdown_return                 0x080031af   Thumb Code     0  libshutdown2.o(.ARM.Collect$$libshutdown$$00000012)
+    __rt_lib_shutdown_signal_1               0x080031af   Thumb Code     0  libshutdown2.o(.ARM.Collect$$libshutdown$$0000000C)
+    __rt_lib_shutdown_stdio_1                0x080031af   Thumb Code     0  libshutdown2.o(.ARM.Collect$$libshutdown$$00000006)
+    __rt_lib_shutdown_user_alloc_1           0x080031af   Thumb Code     0  libshutdown2.o(.ARM.Collect$$libshutdown$$0000000E)
+    __rt_entry                               0x080031b1   Thumb Code     0  __rtentry.o(.ARM.Collect$$rtentry$$00000000)
+    __rt_entry_presh_1                       0x080031b1   Thumb Code     0  __rtentry2.o(.ARM.Collect$$rtentry$$00000002)
+    __rt_entry_sh                            0x080031b1   Thumb Code     0  __rtentry4.o(.ARM.Collect$$rtentry$$00000004)
+    __rt_entry_li                            0x080031b7   Thumb Code     0  __rtentry2.o(.ARM.Collect$$rtentry$$0000000A)
+    __rt_entry_postsh_1                      0x080031b7   Thumb Code     0  __rtentry2.o(.ARM.Collect$$rtentry$$00000009)
+    __rt_entry_main                          0x080031bb   Thumb Code     0  __rtentry2.o(.ARM.Collect$$rtentry$$0000000D)
+    __rt_entry_postli_1                      0x080031bb   Thumb Code     0  __rtentry2.o(.ARM.Collect$$rtentry$$0000000C)
+    __rt_exit                                0x080031c3   Thumb Code     0  rtexit.o(.ARM.Collect$$rtexit$$00000000)
+    __rt_exit_ls                             0x080031c5   Thumb Code     0  rtexit2.o(.ARM.Collect$$rtexit$$00000003)
+    __rt_exit_prels_1                        0x080031c5   Thumb Code     0  rtexit2.o(.ARM.Collect$$rtexit$$00000002)
+    __rt_exit_exit                           0x080031c9   Thumb Code     0  rtexit2.o(.ARM.Collect$$rtexit$$00000004)
+    Reset_Handler                            0x080031d1   Thumb Code     8  startup_gd32f30x_hd.o(.text)
+    ADC0_1_IRQHandler                        0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    ADC2_IRQHandler                          0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    CAN0_EWMC_IRQHandler                     0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    CAN0_RX1_IRQHandler                      0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    DMA0_Channel0_IRQHandler                 0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    DMA0_Channel1_IRQHandler                 0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    DMA0_Channel2_IRQHandler                 0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    DMA0_Channel3_IRQHandler                 0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    DMA0_Channel4_IRQHandler                 0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    DMA0_Channel5_IRQHandler                 0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    DMA0_Channel6_IRQHandler                 0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    DMA1_Channel0_IRQHandler                 0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    DMA1_Channel1_IRQHandler                 0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    DMA1_Channel2_IRQHandler                 0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    DMA1_Channel3_4_IRQHandler               0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    EXMC_IRQHandler                          0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    EXTI0_IRQHandler                         0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    EXTI10_15_IRQHandler                     0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    EXTI1_IRQHandler                         0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    EXTI2_IRQHandler                         0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    EXTI3_IRQHandler                         0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    EXTI4_IRQHandler                         0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    EXTI5_9_IRQHandler                       0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    FMC_IRQHandler                           0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    I2C0_ER_IRQHandler                       0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    I2C0_EV_IRQHandler                       0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    I2C1_ER_IRQHandler                       0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    I2C1_EV_IRQHandler                       0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    LVD_IRQHandler                           0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    RCU_CTC_IRQHandler                       0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    RTC_Alarm_IRQHandler                     0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    RTC_IRQHandler                           0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    SDIO_IRQHandler                          0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    SPI0_IRQHandler                          0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    SPI1_IRQHandler                          0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    SPI2_IRQHandler                          0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    TAMPER_IRQHandler                        0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    TIMER0_BRK_IRQHandler                    0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    TIMER0_Channel_IRQHandler                0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    TIMER0_TRG_CMT_IRQHandler                0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    TIMER0_UP_IRQHandler                     0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    TIMER1_IRQHandler                        0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    TIMER2_IRQHandler                        0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    TIMER4_IRQHandler                        0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    TIMER5_IRQHandler                        0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    TIMER6_IRQHandler                        0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    TIMER7_BRK_IRQHandler                    0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    TIMER7_Channel_IRQHandler                0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    TIMER7_TRG_CMT_IRQHandler                0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    TIMER7_UP_IRQHandler                     0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    UART3_IRQHandler                         0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    UART4_IRQHandler                         0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    USBD_HP_CAN0_TX_IRQHandler               0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    USBD_LP_CAN0_RX0_IRQHandler              0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    USBD_WKUP_IRQHandler                     0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    WWDGT_IRQHandler                         0x080031eb   Thumb Code     0  startup_gd32f30x_hd.o(.text)
+    __user_initial_stackheap                 0x080031ed   Thumb Code    10  startup_gd32f30x_hd.o(.text)
+    __use_no_semihosting                     0x08003211   Thumb Code     2  use_no_semi_2.o(.text)
+    __use_two_region_memory                  0x08003213   Thumb Code     2  heapauxi.o(.text)
+    __rt_heap_escrow$2region                 0x08003215   Thumb Code     2  heapauxi.o(.text)
+    __rt_heap_expand$2region                 0x08003217   Thumb Code     2  heapauxi.o(.text)
+    __semihosting$guard                      0x08003219   Thumb Code     0  use_no_semi.o(.text)
+    __use_no_semihosting_swi                 0x08003219   Thumb Code     2  use_no_semi.o(.text)
+    __read_errno                             0x0800321b   Thumb Code    10  _rserrno.o(.text)
+    __set_errno                              0x08003225   Thumb Code    12  _rserrno.o(.text)
+    __aeabi_errno_addr                       0x08003231   Thumb Code     8  rt_errno_addr_intlibspace.o(.text)
+    __errno$intlibspace                      0x08003231   Thumb Code     0  rt_errno_addr_intlibspace.o(.text)
+    __rt_errno_addr$intlibspace              0x08003231   Thumb Code     0  rt_errno_addr_intlibspace.o(.text)
+    __user_libspace                          0x08003239   Thumb Code     8  libspace.o(.text)
+    __user_perproc_libspace                  0x08003239   Thumb Code     0  libspace.o(.text)
+    __user_perthread_libspace                0x08003239   Thumb Code     0  libspace.o(.text)
+    __user_setup_stackheap                   0x08003241   Thumb Code    74  sys_stackheap_outer.o(.text)
+    exit                                     0x0800328b   Thumb Code    18  exit.o(.text)
+    Addr_key_init                            0x0800329d   Thumb Code    68  implement.o(i.Addr_key_init)
+    BusFault_Handler                         0x080032e5   Thumb Code     4  gd32f30x_it.o(i.BusFault_Handler)
+    DebugMon_Handler                         0x080032e9   Thumb Code     2  gd32f30x_it.o(i.DebugMon_Handler)
+    DoorLock_Init                            0x080032ed   Thumb Code    84  led.o(i.DoorLock_Init)
+    FWDGT_Feed                               0x08003349   Thumb Code     8  tools.o(i.FWDGT_Feed)
+    FWDGT_Init                               0x08003351   Thumb Code    28  tools.o(i.FWDGT_Init)
+    Get_Adc                                  0x0800336d   Thumb Code    52  led.o(i.Get_Adc)
+    Get_Adc_Average                          0x080033a5   Thumb Code    46  led.o(i.Get_Adc_Average)
+    Get_NTC_Temp                             0x080033d5   Thumb Code    86  led.o(i.Get_NTC_Temp)
+    HardFault_Handler                        0x08003439   Thumb Code     4  gd32f30x_it.o(i.HardFault_Handler)
+    Implement                                0x0800343d   Thumb Code    92  implement.o(i.Implement)
+    LED_Init                                 0x080034a5   Thumb Code   172  led.o(i.LED_Init)
+    MemManage_Handler                        0x0800355d   Thumb Code     4  gd32f30x_it.o(i.MemManage_Handler)
+    NMI_Handler                              0x08003561   Thumb Code     2  gd32f30x_it.o(i.NMI_Handler)
+    NTC_Init                                 0x08003565   Thumb Code   124  led.o(i.NTC_Init)
+    PendSV_Handler                           0x080035e9   Thumb Code     2  gd32f30x_it.o(i.PendSV_Handler)
+    Relay_Init                               0x080035ed   Thumb Code   128  led.o(i.Relay_Init)
+    SVC_Handler                              0x0800367d   Thumb Code     2  gd32f30x_it.o(i.SVC_Handler)
+    SysTick_Handler                          0x0800367f   Thumb Code     2  gd32f30x_it.o(i.SysTick_Handler)
+    SystemInit                               0x08003681   Thumb Code   156  system_gd32f30x.o(i.SystemInit)
+    System_Init                              0x08003729   Thumb Code    60  implement.o(i.System_Init)
+    TIM3_Int_Init                            0x08003769   Thumb Code    86  tools.o(i.TIM3_Int_Init)
+    TIMER3_IRQHandler                        0x080037c5   Thumb Code    40  tools.o(i.TIMER3_IRQHandler)
+    USART0_IRQHandler                        0x080037f5   Thumb Code    88  usart.o(i.USART0_IRQHandler)
+    USART1_IRQHandler                        0x08003865   Thumb Code    88  usart.o(i.USART1_IRQHandler)
+    USART2_IRQHandler                        0x080038d5   Thumb Code    88  usart.o(i.USART2_IRQHandler)
+    UsageFault_Handler                       0x08003945   Thumb Code     4  gd32f30x_it.o(i.UsageFault_Handler)
+    __hardfp_log                             0x08003949   Thumb Code   872  log.o(i.__hardfp_log)
+    __kernel_poly                            0x08003d0d   Thumb Code   248  poly.o(i.__kernel_poly)
+    __mathlib_dbl_divzero                    0x08003e09   Thumb Code    28  dunder.o(i.__mathlib_dbl_divzero)
+    __mathlib_dbl_infnan                     0x08003e39   Thumb Code    20  dunder.o(i.__mathlib_dbl_infnan)
+    __mathlib_dbl_invalid                    0x08003e51   Thumb Code    24  dunder.o(i.__mathlib_dbl_invalid)
+    _sys_exit                                0x08003e71   Thumb Code     4  usart.o(i._sys_exit)
+    adc_calibration_enable                   0x08003e75   Thumb Code    42  gd32f30x_adc.o(i.adc_calibration_enable)
+    adc_channel_length_config                0x08003e9f   Thumb Code    70  gd32f30x_adc.o(i.adc_channel_length_config)
+    adc_data_alignment_config                0x08003ee5   Thumb Code    22  gd32f30x_adc.o(i.adc_data_alignment_config)
+    adc_deinit                               0x08003efd   Thumb Code    84  gd32f30x_adc.o(i.adc_deinit)
+    adc_enable                               0x08003f55   Thumb Code    18  gd32f30x_adc.o(i.adc_enable)
+    adc_external_trigger_config              0x08003f67   Thumb Code    62  gd32f30x_adc.o(i.adc_external_trigger_config)
+    adc_external_trigger_source_config       0x08003fa5   Thumb Code    48  gd32f30x_adc.o(i.adc_external_trigger_source_config)
+    adc_flag_get                             0x08003fd5   Thumb Code    14  gd32f30x_adc.o(i.adc_flag_get)
+    adc_mode_config                          0x08003fe5   Thumb Code    22  gd32f30x_adc.o(i.adc_mode_config)
+    adc_regular_channel_config               0x08004001   Thumb Code   172  gd32f30x_adc.o(i.adc_regular_channel_config)
+    adc_regular_data_read                    0x080040ad   Thumb Code     8  gd32f30x_adc.o(i.adc_regular_data_read)
+    adc_software_trigger_enable              0x080040b5   Thumb Code    30  gd32f30x_adc.o(i.adc_software_trigger_enable)
+    adc_special_function_config              0x080040d3   Thumb Code    90  gd32f30x_adc.o(i.adc_special_function_config)
+    cellNtcTemp                              0x0800412d   Thumb Code   246  led.o(i.cellNtcTemp)
+    delay_init                               0x08004259   Thumb Code    36  delay.o(i.delay_init)
+    delay_ms                                 0x08004281   Thumb Code    50  delay.o(i.delay_ms)
+    delay_us                                 0x080042b9   Thumb Code    72  delay.o(i.delay_us)
+    fwdgt_config                             0x08004305   Thumb Code    94  gd32f30x_fwdgt.o(i.fwdgt_config)
+    fwdgt_counter_reload                     0x0800436d   Thumb Code    10  gd32f30x_fwdgt.o(i.fwdgt_counter_reload)
+    fwdgt_enable                             0x0800437d   Thumb Code    10  gd32f30x_fwdgt.o(i.fwdgt_enable)
+    fwdgt_write_enable                       0x0800438d   Thumb Code    10  gd32f30x_fwdgt.o(i.fwdgt_write_enable)
+    get_addr                                 0x0800439d   Thumb Code   104  implement.o(i.get_addr)
+    gpio_bit_reset                           0x08004409   Thumb Code     4  gd32f30x_gpio.o(i.gpio_bit_reset)
+    gpio_bit_set                             0x0800440d   Thumb Code     4  gd32f30x_gpio.o(i.gpio_bit_set)
+    gpio_init                                0x08004411   Thumb Code   188  gd32f30x_gpio.o(i.gpio_init)
+    gpio_input_bit_get                       0x080044cd   Thumb Code    16  gd32f30x_gpio.o(i.gpio_input_bit_get)
+    gpio_pin_remap_config                    0x080044dd   Thumb Code   138  gd32f30x_gpio.o(i.gpio_pin_remap_config)
+    gpio_togglepin                           0x0800456d   Thumb Code    20  led.o(i.gpio_togglepin)
+    main                                     0x08004581   Thumb Code    14  main.o(i.main)
+    nvic_irq_enable                          0x08004591   Thumb Code   186  gd32f30x_misc.o(i.nvic_irq_enable)
+    nvic_priority_group_set                  0x08004655   Thumb Code    10  gd32f30x_misc.o(i.nvic_priority_group_set)
+    nvic_vector_table_set                    0x08004669   Thumb Code    16  gd32f30x_misc.o(i.nvic_vector_table_set)
+    rcu_adc_clock_config                     0x08004681   Thumb Code    98  gd32f30x_rcu.o(i.rcu_adc_clock_config)
+    rcu_clock_freq_get                       0x080046ed   Thumb Code   310  gd32f30x_rcu.o(i.rcu_clock_freq_get)
+    rcu_periph_clock_enable                  0x08004845   Thumb Code    28  gd32f30x_rcu.o(i.rcu_periph_clock_enable)
+    rcu_periph_reset_disable                 0x08004865   Thumb Code    28  gd32f30x_rcu.o(i.rcu_periph_reset_disable)
+    rcu_periph_reset_enable                  0x08004885   Thumb Code    28  gd32f30x_rcu.o(i.rcu_periph_reset_enable)
+    timer_deinit                             0x080049a9   Thumb Code   210  gd32f30x_timer.o(i.timer_deinit)
+    timer_enable                             0x08004a85   Thumb Code    10  gd32f30x_timer.o(i.timer_enable)
+    timer_init                               0x08004a91   Thumb Code   122  gd32f30x_timer.o(i.timer_init)
+    timer_interrupt_enable                   0x08004b29   Thumb Code     8  gd32f30x_timer.o(i.timer_interrupt_enable)
+    timer_interrupt_flag_clear               0x08004b31   Thumb Code     6  gd32f30x_timer.o(i.timer_interrupt_flag_clear)
+    timer_interrupt_flag_get                 0x08004b37   Thumb Code    24  gd32f30x_timer.o(i.timer_interrupt_flag_get)
+    timer_struct_para_init                   0x08004b4f   Thumb Code    22  gd32f30x_timer.o(i.timer_struct_para_init)
+    usart_baudrate_set                       0x08004b65   Thumb Code   136  gd32f30x_usart.o(i.usart_baudrate_set)
+    usart_data_receive                       0x08004bf5   Thumb Code    10  gd32f30x_usart.o(i.usart_data_receive)
+    usart_deinit                             0x08004c01   Thumb Code   136  gd32f30x_usart.o(i.usart_deinit)
+    usart_enable                             0x08004c91   Thumb Code    10  gd32f30x_usart.o(i.usart_enable)
+    usart_flag_get                           0x08004c9b   Thumb Code    30  gd32f30x_usart.o(i.usart_flag_get)
+    usart_init                               0x08004cb9   Thumb Code   450  usart.o(i.usart_init)
+    usart_interrupt_enable                   0x08004e95   Thumb Code    26  gd32f30x_usart.o(i.usart_interrupt_enable)
+    usart_interrupt_flag_clear               0x08004eaf   Thumb Code    18  gd32f30x_usart.o(i.usart_interrupt_flag_clear)
+    usart_interrupt_flag_get                 0x08004ec1   Thumb Code    56  gd32f30x_usart.o(i.usart_interrupt_flag_get)
+    usart_parity_config                      0x08004ef9   Thumb Code    16  gd32f30x_usart.o(i.usart_parity_config)
+    usart_receive_config                     0x08004f09   Thumb Code    20  gd32f30x_usart.o(i.usart_receive_config)
+    usart_stop_bit_set                       0x08004f1d   Thumb Code    16  gd32f30x_usart.o(i.usart_stop_bit_set)
+    usart_transmit_config                    0x08004f2d   Thumb Code    20  gd32f30x_usart.o(i.usart_transmit_config)
+    usart_word_length_set                    0x08004f41   Thumb Code    16  gd32f30x_usart.o(i.usart_word_length_set)
+    __aeabi_dneg                             0x08004f51   Thumb Code     0  basic.o(x$fpl$basic)
+    _dneg                                    0x08004f51   Thumb Code     6  basic.o(x$fpl$basic)
+    __aeabi_fneg                             0x08004f57   Thumb Code     0  basic.o(x$fpl$basic)
+    _fneg                                    0x08004f57   Thumb Code     6  basic.o(x$fpl$basic)
+    _dabs                                    0x08004f5d   Thumb Code     6  basic.o(x$fpl$basic)
+    _fabs                                    0x08004f63   Thumb Code     6  basic.o(x$fpl$basic)
+    __aeabi_d2f                              0x08004f69   Thumb Code     0  d2f.o(x$fpl$d2f)
+    _d2f                                     0x08004f69   Thumb Code    98  d2f.o(x$fpl$d2f)
+    __aeabi_dadd                             0x08004fcd   Thumb Code     0  daddsub_clz.o(x$fpl$dadd)
+    _dadd                                    0x08004fcd   Thumb Code   332  daddsub_clz.o(x$fpl$dadd)
+    __fpl_dcmp_Inf                           0x0800511d   Thumb Code    24  dcmpi.o(x$fpl$dcmpinf)
+    __aeabi_ddiv                             0x08005135   Thumb Code     0  ddiv.o(x$fpl$ddiv)
+    _ddiv                                    0x08005135   Thumb Code   552  ddiv.o(x$fpl$ddiv)
+    __aeabi_cdcmpeq                          0x080053e5   Thumb Code     0  deqf.o(x$fpl$deqf)
+    _dcmpeq                                  0x080053e5   Thumb Code   120  deqf.o(x$fpl$deqf)
+    __aeabi_i2d                              0x0800545d   Thumb Code     0  dflt_clz.o(x$fpl$dflt)
+    _dflt                                    0x0800545d   Thumb Code    46  dflt_clz.o(x$fpl$dflt)
+    __aeabi_dmul                             0x0800548d   Thumb Code     0  dmul.o(x$fpl$dmul)
+    _dmul                                    0x0800548d   Thumb Code   332  dmul.o(x$fpl$dmul)
+    __fpl_dnaninf                            0x080055e1   Thumb Code   156  dnaninf.o(x$fpl$dnaninf)
+    __fpl_dretinf                            0x0800567d   Thumb Code    12  dretinf.o(x$fpl$dretinf)
+    __aeabi_drsub                            0x08005689   Thumb Code     0  daddsub_clz.o(x$fpl$drsb)
+    _drsb                                    0x08005689   Thumb Code    22  daddsub_clz.o(x$fpl$drsb)
+    __aeabi_dsub                             0x080056a1   Thumb Code     0  daddsub_clz.o(x$fpl$dsub)
+    _dsub                                    0x080056a1   Thumb Code   464  daddsub_clz.o(x$fpl$dsub)
+    __aeabi_f2d                              0x08005875   Thumb Code     0  f2d.o(x$fpl$f2d)
+    _f2d                                     0x08005875   Thumb Code    86  f2d.o(x$fpl$f2d)
+    __fpl_fnaninf                            0x080058cb   Thumb Code   140  fnaninf.o(x$fpl$fnaninf)
+    _fp_init                                 0x08005957   Thumb Code    10  fpinit.o(x$fpl$fpinit)
+    __fplib_config_fpu_vfp                   0x0800595f   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    __fplib_config_pureend_doubles           0x0800595f   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    __fpl_fretinf                            0x08005961   Thumb Code    10  fretinf.o(x$fpl$fretinf)
+    __I$use$fp                               0x0800596a   Number         0  usenofp.o(x$fpl$usenofp)
+    __mathlib_zero                           0x080059a8   Data           8  qnan.o(.constdata)
+    Region$$Table$$Base                      0x080059b0   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x080059d0   Number         0  anon$$obj.o(Region$$Table)
+    __stdout                                 0x20000004   Data           4  usart.o(.data)
+    rxcountBOX1                              0x20000008   Data           1  usart.o(.data)
+    rxcountBOX2                              0x20000009   Data           1  usart.o(.data)
+    rxcountMaster                            0x2000000a   Data           1  usart.o(.data)
+    RS485_MasterData                         0x2000000b   Data           1  usart.o(.data)
+    RS485_BOX1Data                           0x2000000c   Data           1  usart.o(.data)
+    RS485_BOX2Data                           0x2000000d   Data           1  usart.o(.data)
+    USART_RX_STA                             0x2000000e   Data           2  usart.o(.data)
+    temp                                     0x20000010   Data           4  implement.o(.data)
+    rxbufferBOX1                             0x20000014   Data         100  usart.o(.bss)
+    rxbufferBOX2                             0x20000078   Data         100  usart.o(.bss)
+    rxbufferMaster                           0x200000dc   Data         100  usart.o(.bss)
+    USART_RX_BUF                             0x20000140   Data         200  usart.o(.bss)
+    __libspace_start                         0x20000208   Data          96  libspace.o(.bss)
+    __temporary_stack_top$libspace           0x20000268   Data           0  libspace.o(.bss)
+
+
+
+==============================================================================
+
+Memory Map of the image
+
+  Image Entry point : 0x08003131
+
+  Load Region LR_IROM1 (Base: 0x08003000, Size: 0x000029e4, Max: 0x0003d000, ABSOLUTE)
+
+    Execution Region ER_IROM1 (Exec base: 0x08003000, Load base: 0x08003000, Size: 0x000029d0, Max: 0x0003d000, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x08003000   0x08003000   0x00000130   Data   RO            3    RESET               startup_gd32f30x_hd.o
+    0x08003130   0x08003130   0x00000008   Code   RO         4592  * !!!main             c_w.l(__main.o)
+    0x08003138   0x08003138   0x00000034   Code   RO         4819    !!!scatter          c_w.l(__scatter.o)
+    0x0800316c   0x0800316c   0x0000001a   Code   RO         4821    !!handler_copy      c_w.l(__scatter_copy.o)
+    0x08003186   0x08003186   0x00000002   PAD
+    0x08003188   0x08003188   0x0000001c   Code   RO         4823    !!handler_zi        c_w.l(__scatter_zi.o)
+    0x080031a4   0x080031a4   0x00000002   Code   RO         4699    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
+    0x080031a6   0x080031a6   0x00000004   Code   RO         4702    .ARM.Collect$$libinit$$00000001  c_w.l(libinit2.o)
+    0x080031aa   0x080031aa   0x00000000   Code   RO         4705    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
+    0x080031aa   0x080031aa   0x00000000   Code   RO         4708    .ARM.Collect$$libinit$$0000000A  c_w.l(libinit2.o)
+    0x080031aa   0x080031aa   0x00000000   Code   RO         4710    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
+    0x080031aa   0x080031aa   0x00000000   Code   RO         4712    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
+    0x080031aa   0x080031aa   0x00000000   Code   RO         4715    .ARM.Collect$$libinit$$00000011  c_w.l(libinit2.o)
+    0x080031aa   0x080031aa   0x00000000   Code   RO         4717    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
+    0x080031aa   0x080031aa   0x00000000   Code   RO         4719    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
+    0x080031aa   0x080031aa   0x00000000   Code   RO         4721    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
+    0x080031aa   0x080031aa   0x00000000   Code   RO         4723    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
+    0x080031aa   0x080031aa   0x00000000   Code   RO         4725    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
+    0x080031aa   0x080031aa   0x00000000   Code   RO         4727    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
+    0x080031aa   0x080031aa   0x00000000   Code   RO         4729    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
+    0x080031aa   0x080031aa   0x00000000   Code   RO         4731    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
+    0x080031aa   0x080031aa   0x00000000   Code   RO         4733    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
+    0x080031aa   0x080031aa   0x00000000   Code   RO         4735    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
+    0x080031aa   0x080031aa   0x00000000   Code   RO         4739    .ARM.Collect$$libinit$$0000002C  c_w.l(libinit2.o)
+    0x080031aa   0x080031aa   0x00000000   Code   RO         4741    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
+    0x080031aa   0x080031aa   0x00000000   Code   RO         4743    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
+    0x080031aa   0x080031aa   0x00000000   Code   RO         4745    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
+    0x080031aa   0x080031aa   0x00000002   Code   RO         4746    .ARM.Collect$$libinit$$00000033  c_w.l(libinit2.o)
+    0x080031ac   0x080031ac   0x00000002   Code   RO         4764    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
+    0x080031ae   0x080031ae   0x00000000   Code   RO         4772    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
+    0x080031ae   0x080031ae   0x00000000   Code   RO         4774    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
+    0x080031ae   0x080031ae   0x00000000   Code   RO         4776    .ARM.Collect$$libshutdown$$00000006  c_w.l(libshutdown2.o)
+    0x080031ae   0x080031ae   0x00000000   Code   RO         4779    .ARM.Collect$$libshutdown$$00000009  c_w.l(libshutdown2.o)
+    0x080031ae   0x080031ae   0x00000000   Code   RO         4782    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
+    0x080031ae   0x080031ae   0x00000000   Code   RO         4784    .ARM.Collect$$libshutdown$$0000000E  c_w.l(libshutdown2.o)
+    0x080031ae   0x080031ae   0x00000000   Code   RO         4787    .ARM.Collect$$libshutdown$$00000011  c_w.l(libshutdown2.o)
+    0x080031ae   0x080031ae   0x00000002   Code   RO         4788    .ARM.Collect$$libshutdown$$00000012  c_w.l(libshutdown2.o)
+    0x080031b0   0x080031b0   0x00000000   Code   RO         4626    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
+    0x080031b0   0x080031b0   0x00000000   Code   RO         4666    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
+    0x080031b0   0x080031b0   0x00000006   Code   RO         4678    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
+    0x080031b6   0x080031b6   0x00000000   Code   RO         4668    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
+    0x080031b6   0x080031b6   0x00000004   Code   RO         4669    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
+    0x080031ba   0x080031ba   0x00000000   Code   RO         4671    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
+    0x080031ba   0x080031ba   0x00000008   Code   RO         4672    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
+    0x080031c2   0x080031c2   0x00000002   Code   RO         4700    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
+    0x080031c4   0x080031c4   0x00000000   Code   RO         4748    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
+    0x080031c4   0x080031c4   0x00000004   Code   RO         4749    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
+    0x080031c8   0x080031c8   0x00000006   Code   RO         4750    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
+    0x080031ce   0x080031ce   0x00000002   PAD
+    0x080031d0   0x080031d0   0x00000040   Code   RO            4    .text               startup_gd32f30x_hd.o
+    0x08003210   0x08003210   0x00000002   Code   RO         4588    .text               c_w.l(use_no_semi_2.o)
+    0x08003212   0x08003212   0x00000006   Code   RO         4590    .text               c_w.l(heapauxi.o)
+    0x08003218   0x08003218   0x00000002   Code   RO         4624    .text               c_w.l(use_no_semi.o)
+    0x0800321a   0x0800321a   0x00000016   Code   RO         4627    .text               c_w.l(_rserrno.o)
+    0x08003230   0x08003230   0x00000008   Code   RO         4683    .text               c_w.l(rt_errno_addr_intlibspace.o)
+    0x08003238   0x08003238   0x00000008   Code   RO         4687    .text               c_w.l(libspace.o)
+    0x08003240   0x08003240   0x0000004a   Code   RO         4690    .text               c_w.l(sys_stackheap_outer.o)
+    0x0800328a   0x0800328a   0x00000012   Code   RO         4692    .text               c_w.l(exit.o)
+    0x0800329c   0x0800329c   0x00000048   Code   RO          637    i.Addr_key_init     implement.o
+    0x080032e4   0x080032e4   0x00000004   Code   RO          162    i.BusFault_Handler  gd32f30x_it.o
+    0x080032e8   0x080032e8   0x00000002   Code   RO          163    i.DebugMon_Handler  gd32f30x_it.o
+    0x080032ea   0x080032ea   0x00000002   PAD
+    0x080032ec   0x080032ec   0x0000005c   Code   RO          560    i.DoorLock_Init     led.o
+    0x08003348   0x08003348   0x00000008   Code   RO          478    i.FWDGT_Feed        tools.o
+    0x08003350   0x08003350   0x0000001c   Code   RO          479    i.FWDGT_Init        tools.o
+    0x0800336c   0x0800336c   0x00000038   Code   RO          561    i.Get_Adc           led.o
+    0x080033a4   0x080033a4   0x0000002e   Code   RO          562    i.Get_Adc_Average   led.o
+    0x080033d2   0x080033d2   0x00000002   PAD
+    0x080033d4   0x080033d4   0x00000064   Code   RO          563    i.Get_NTC_Temp      led.o
+    0x08003438   0x08003438   0x00000004   Code   RO          164    i.HardFault_Handler  gd32f30x_it.o
+    0x0800343c   0x0800343c   0x00000068   Code   RO          638    i.Implement         implement.o
+    0x080034a4   0x080034a4   0x000000b8   Code   RO          564    i.LED_Init          led.o
+    0x0800355c   0x0800355c   0x00000004   Code   RO          165    i.MemManage_Handler  gd32f30x_it.o
+    0x08003560   0x08003560   0x00000002   Code   RO          166    i.NMI_Handler       gd32f30x_it.o
+    0x08003562   0x08003562   0x00000002   PAD
+    0x08003564   0x08003564   0x00000084   Code   RO          565    i.NTC_Init          led.o
+    0x080035e8   0x080035e8   0x00000002   Code   RO          167    i.PendSV_Handler    gd32f30x_it.o
+    0x080035ea   0x080035ea   0x00000002   PAD
+    0x080035ec   0x080035ec   0x00000090   Code   RO          567    i.Relay_Init        led.o
+    0x0800367c   0x0800367c   0x00000002   Code   RO          168    i.SVC_Handler       gd32f30x_it.o
+    0x0800367e   0x0800367e   0x00000002   Code   RO          169    i.SysTick_Handler   gd32f30x_it.o
+    0x08003680   0x08003680   0x000000a8   Code   RO          234    i.SystemInit        system_gd32f30x.o
+    0x08003728   0x08003728   0x00000040   Code   RO          640    i.System_Init       implement.o
+    0x08003768   0x08003768   0x0000005c   Code   RO          485    i.TIM3_Int_Init     tools.o
+    0x080037c4   0x080037c4   0x00000030   Code   RO          486    i.TIMER3_IRQHandler  tools.o
+    0x080037f4   0x080037f4   0x00000070   Code   RO          364    i.USART0_IRQHandler  usart.o
+    0x08003864   0x08003864   0x00000070   Code   RO          365    i.USART1_IRQHandler  usart.o
+    0x080038d4   0x080038d4   0x00000070   Code   RO          366    i.USART2_IRQHandler  usart.o
+    0x08003944   0x08003944   0x00000004   Code   RO          170    i.UsageFault_Handler  gd32f30x_it.o
+    0x08003948   0x08003948   0x000003c4   Code   RO         4610    i.__hardfp_log      m_wm.l(log.o)
+    0x08003d0c   0x08003d0c   0x000000f8   Code   RO         4662    i.__kernel_poly     m_wm.l(poly.o)
+    0x08003e04   0x08003e04   0x00000004   PAD
+    0x08003e08   0x08003e08   0x00000030   Code   RO         4648    i.__mathlib_dbl_divzero  m_wm.l(dunder.o)
+    0x08003e38   0x08003e38   0x00000014   Code   RO         4649    i.__mathlib_dbl_infnan  m_wm.l(dunder.o)
+    0x08003e4c   0x08003e4c   0x00000004   PAD
+    0x08003e50   0x08003e50   0x00000020   Code   RO         4651    i.__mathlib_dbl_invalid  m_wm.l(dunder.o)
+    0x08003e70   0x08003e70   0x00000004   Code   RO          368    i._sys_exit         usart.o
+    0x08003e74   0x08003e74   0x0000002a   Code   RO          685    i.adc_calibration_enable  gd32f30x_adc.o
+    0x08003e9e   0x08003e9e   0x00000046   Code   RO          686    i.adc_channel_length_config  gd32f30x_adc.o
+    0x08003ee4   0x08003ee4   0x00000016   Code   RO          687    i.adc_data_alignment_config  gd32f30x_adc.o
+    0x08003efa   0x08003efa   0x00000002   PAD
+    0x08003efc   0x08003efc   0x00000058   Code   RO          688    i.adc_deinit        gd32f30x_adc.o
+    0x08003f54   0x08003f54   0x00000012   Code   RO          693    i.adc_enable        gd32f30x_adc.o
+    0x08003f66   0x08003f66   0x0000003e   Code   RO          694    i.adc_external_trigger_config  gd32f30x_adc.o
+    0x08003fa4   0x08003fa4   0x00000030   Code   RO          695    i.adc_external_trigger_source_config  gd32f30x_adc.o
+    0x08003fd4   0x08003fd4   0x0000000e   Code   RO          697    i.adc_flag_get      gd32f30x_adc.o
+    0x08003fe2   0x08003fe2   0x00000002   PAD
+    0x08003fe4   0x08003fe4   0x0000001c   Code   RO          705    i.adc_mode_config   gd32f30x_adc.o
+    0x08004000   0x08004000   0x000000ac   Code   RO          709    i.adc_regular_channel_config  gd32f30x_adc.o
+    0x080040ac   0x080040ac   0x00000008   Code   RO          710    i.adc_regular_data_read  gd32f30x_adc.o
+    0x080040b4   0x080040b4   0x0000001e   Code   RO          712    i.adc_software_trigger_enable  gd32f30x_adc.o
+    0x080040d2   0x080040d2   0x0000005a   Code   RO          713    i.adc_special_function_config  gd32f30x_adc.o
+    0x0800412c   0x0800412c   0x0000012c   Code   RO          568    i.cellNtcTemp       led.o
+    0x08004258   0x08004258   0x00000028   Code   RO          276    i.delay_init        delay.o
+    0x08004280   0x08004280   0x00000038   Code   RO          277    i.delay_ms          delay.o
+    0x080042b8   0x080042b8   0x0000004c   Code   RO          278    i.delay_us          delay.o
+    0x08004304   0x08004304   0x00000068   Code   RO         2307    i.fwdgt_config      gd32f30x_fwdgt.o
+    0x0800436c   0x0800436c   0x00000010   Code   RO         2308    i.fwdgt_counter_reload  gd32f30x_fwdgt.o
+    0x0800437c   0x0800437c   0x00000010   Code   RO         2309    i.fwdgt_enable      gd32f30x_fwdgt.o
+    0x0800438c   0x0800438c   0x00000010   Code   RO         2314    i.fwdgt_write_enable  gd32f30x_fwdgt.o
+    0x0800439c   0x0800439c   0x0000006c   Code   RO          641    i.get_addr          implement.o
+    0x08004408   0x08004408   0x00000004   Code   RO         2370    i.gpio_bit_reset    gd32f30x_gpio.o
+    0x0800440c   0x0800440c   0x00000004   Code   RO         2371    i.gpio_bit_set      gd32f30x_gpio.o
+    0x08004410   0x08004410   0x000000bc   Code   RO         2380    i.gpio_init         gd32f30x_gpio.o
+    0x080044cc   0x080044cc   0x00000010   Code   RO         2381    i.gpio_input_bit_get  gd32f30x_gpio.o
+    0x080044dc   0x080044dc   0x00000090   Code   RO         2386    i.gpio_pin_remap_config  gd32f30x_gpio.o
+    0x0800456c   0x0800456c   0x00000014   Code   RO          569    i.gpio_togglepin    led.o
+    0x08004580   0x08004580   0x0000000e   Code   RO           13    i.main              main.o
+    0x0800458e   0x0800458e   0x00000002   PAD
+    0x08004590   0x08004590   0x000000c4   Code   RO         2698    i.nvic_irq_enable   gd32f30x_misc.o
+    0x08004654   0x08004654   0x00000014   Code   RO         2699    i.nvic_priority_group_set  gd32f30x_misc.o
+    0x08004668   0x08004668   0x00000018   Code   RO         2700    i.nvic_vector_table_set  gd32f30x_misc.o
+    0x08004680   0x08004680   0x0000006c   Code   RO         2888    i.rcu_adc_clock_config  gd32f30x_rcu.o
+    0x080046ec   0x080046ec   0x00000158   Code   RO         2897    i.rcu_clock_freq_get  gd32f30x_rcu.o
+    0x08004844   0x08004844   0x00000020   Code   RO         2915    i.rcu_periph_clock_enable  gd32f30x_rcu.o
+    0x08004864   0x08004864   0x00000020   Code   RO         2918    i.rcu_periph_reset_disable  gd32f30x_rcu.o
+    0x08004884   0x08004884   0x00000020   Code   RO         2919    i.rcu_periph_reset_enable  gd32f30x_rcu.o
+    0x080048a4   0x080048a4   0x000000fc   Code   RO          235    i.system_clock_120m_irc8m  system_gd32f30x.o
+    0x080049a0   0x080049a0   0x00000008   Code   RO          236    i.system_clock_config  system_gd32f30x.o
+    0x080049a8   0x080049a8   0x000000dc   Code   RO         3809    i.timer_deinit      gd32f30x_timer.o
+    0x08004a84   0x08004a84   0x0000000a   Code   RO         3814    i.timer_enable      gd32f30x_timer.o
+    0x08004a8e   0x08004a8e   0x00000002   PAD
+    0x08004a90   0x08004a90   0x00000098   Code   RO         3824    i.timer_init        gd32f30x_timer.o
+    0x08004b28   0x08004b28   0x00000008   Code   RO         3831    i.timer_interrupt_enable  gd32f30x_timer.o
+    0x08004b30   0x08004b30   0x00000006   Code   RO         3832    i.timer_interrupt_flag_clear  gd32f30x_timer.o
+    0x08004b36   0x08004b36   0x00000018   Code   RO         3833    i.timer_interrupt_flag_get  gd32f30x_timer.o
+    0x08004b4e   0x08004b4e   0x00000016   Code   RO         3844    i.timer_struct_para_init  gd32f30x_timer.o
+    0x08004b64   0x08004b64   0x00000090   Code   RO         4219    i.usart_baudrate_set  gd32f30x_usart.o
+    0x08004bf4   0x08004bf4   0x0000000a   Code   RO         4222    i.usart_data_receive  gd32f30x_usart.o
+    0x08004bfe   0x08004bfe   0x00000002   PAD
+    0x08004c00   0x08004c00   0x00000090   Code   RO         4224    i.usart_deinit      gd32f30x_usart.o
+    0x08004c90   0x08004c90   0x0000000a   Code   RO         4228    i.usart_enable      gd32f30x_usart.o
+    0x08004c9a   0x08004c9a   0x0000001e   Code   RO         4230    i.usart_flag_get    gd32f30x_usart.o
+    0x08004cb8   0x08004cb8   0x000001dc   Code   RO          371    i.usart_init        usart.o
+    0x08004e94   0x08004e94   0x0000001a   Code   RO         4237    i.usart_interrupt_enable  gd32f30x_usart.o
+    0x08004eae   0x08004eae   0x00000012   Code   RO         4238    i.usart_interrupt_flag_clear  gd32f30x_usart.o
+    0x08004ec0   0x08004ec0   0x00000038   Code   RO         4239    i.usart_interrupt_flag_get  gd32f30x_usart.o
+    0x08004ef8   0x08004ef8   0x00000010   Code   RO         4250    i.usart_parity_config  gd32f30x_usart.o
+    0x08004f08   0x08004f08   0x00000014   Code   RO         4252    i.usart_receive_config  gd32f30x_usart.o
+    0x08004f1c   0x08004f1c   0x00000010   Code   RO         4262    i.usart_stop_bit_set  gd32f30x_usart.o
+    0x08004f2c   0x08004f2c   0x00000014   Code   RO         4266    i.usart_transmit_config  gd32f30x_usart.o
+    0x08004f40   0x08004f40   0x00000010   Code   RO         4267    i.usart_word_length_set  gd32f30x_usart.o
+    0x08004f50   0x08004f50   0x00000018   Code   RO         4629    x$fpl$basic         fz_wm.l(basic.o)
+    0x08004f68   0x08004f68   0x00000062   Code   RO         4594    x$fpl$d2f           fz_wm.l(d2f.o)
+    0x08004fca   0x08004fca   0x00000002   PAD
+    0x08004fcc   0x08004fcc   0x00000150   Code   RO         4596    x$fpl$dadd          fz_wm.l(daddsub_clz.o)
+    0x0800511c   0x0800511c   0x00000018   Code   RO         4685    x$fpl$dcmpinf       fz_wm.l(dcmpi.o)
+    0x08005134   0x08005134   0x000002b0   Code   RO         4603    x$fpl$ddiv          fz_wm.l(ddiv.o)
+    0x080053e4   0x080053e4   0x00000078   Code   RO         4631    x$fpl$deqf          fz_wm.l(deqf.o)
+    0x0800545c   0x0800545c   0x0000002e   Code   RO         4634    x$fpl$dflt          fz_wm.l(dflt_clz.o)
+    0x0800548a   0x0800548a   0x00000002   PAD
+    0x0800548c   0x0800548c   0x00000154   Code   RO         4606    x$fpl$dmul          fz_wm.l(dmul.o)
+    0x080055e0   0x080055e0   0x0000009c   Code   RO         4639    x$fpl$dnaninf       fz_wm.l(dnaninf.o)
+    0x0800567c   0x0800567c   0x0000000c   Code   RO         4641    x$fpl$dretinf       fz_wm.l(dretinf.o)
+    0x08005688   0x08005688   0x00000016   Code   RO         4597    x$fpl$drsb          fz_wm.l(daddsub_clz.o)
+    0x0800569e   0x0800569e   0x00000002   PAD
+    0x080056a0   0x080056a0   0x000001d4   Code   RO         4598    x$fpl$dsub          fz_wm.l(daddsub_clz.o)
+    0x08005874   0x08005874   0x00000056   Code   RO         4608    x$fpl$f2d           fz_wm.l(f2d.o)
+    0x080058ca   0x080058ca   0x0000008c   Code   RO         4643    x$fpl$fnaninf       fz_wm.l(fnaninf.o)
+    0x08005956   0x08005956   0x0000000a   Code   RO         4756    x$fpl$fpinit        fz_wm.l(fpinit.o)
+    0x08005960   0x08005960   0x0000000a   Code   RO         4645    x$fpl$fretinf       fz_wm.l(fretinf.o)
+    0x0800596a   0x0800596a   0x00000000   Code   RO         4647    x$fpl$usenofp       fz_wm.l(usenofp.o)
+    0x0800596a   0x0800596a   0x00000006   PAD
+    0x08005970   0x08005970   0x00000038   Data   RO         4613    .constdata          m_wm.l(log.o)
+    0x080059a8   0x080059a8   0x00000008   Data   RO         4664    .constdata          m_wm.l(qnan.o)
+    0x080059b0   0x080059b0   0x00000020   Data   RO         4817    Region$$Table       anon$$obj.o
+
+
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x080059d0, Size: 0x00000a68, Max: 0x0000c000, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x20000000   0x080059d0   0x00000002   Data   RW          279    .data               delay.o
+    0x20000002   0x080059d2   0x00000002   PAD
+    0x20000004   0x080059d4   0x0000000c   Data   RW          373    .data               usart.o
+    0x20000010   0x080059e0   0x00000004   Data   RW          643    .data               implement.o
+    0x20000014        -       0x000001f4   Zero   RW          372    .bss                usart.o
+    0x20000208        -       0x00000060   Zero   RW         4688    .bss                c_w.l(libspace.o)
+    0x20000268        -       0x00000400   Zero   RW            2    HEAP                startup_gd32f30x_hd.o
+    0x20000668        -       0x00000400   Zero   RW            1    STACK               startup_gd32f30x_hd.o
+
+
+==============================================================================
+
+Image component sizes
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
+
+       172         14          0          2          0       2071   delay.o
+       692         10          0          0          0       9460   gd32f30x_adc.o
+       152         28          0          0          0       2678   gd32f30x_fwdgt.o
+       356          6          0          0          0       3949   gd32f30x_gpio.o
+        26          0          0          0          0       4458   gd32f30x_it.o
+       240         28          0          0          0       2260   gd32f30x_misc.o
+       548         68          0          0          0       4007   gd32f30x_rcu.o
+       442         40          0          0          0       5381   gd32f30x_timer.o
+       526         16          0          0          0       9252   gd32f30x_usart.o
+       348         24          0          4          0       3588   implement.o
+      1074        116          0          0          0       5841   led.o
+        14          0          0          0          0      48503   main.o
+        64         26        304          0       2048       1016   startup_gd32f30x_hd.o
+       428         28          0          0          0       2705   system_gd32f30x.o
+       176         14          0          0          0       2430   tools.o
+       816         98          0         12        500       5491   usart.o
+
+    ----------------------------------------------------------------------
+      6092        516        336         20       2548     113090   Object Totals
+         0          0         32          0          0          0   (incl. Generated)
+        18          0          0          2          0          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Member Name
+
+         8          0          0          0          0         68   __main.o
+         0          0          0          0          0          0   __rtentry.o
+        12          0          0          0          0          0   __rtentry2.o
+         6          0          0          0          0          0   __rtentry4.o
+        52          8          0          0          0          0   __scatter.o
+        26          0          0          0          0          0   __scatter_copy.o
+        28          0          0          0          0          0   __scatter_zi.o
+        22          0          0          0          0        100   _rserrno.o
+        18          0          0          0          0         80   exit.o
+         6          0          0          0          0        152   heapauxi.o
+         2          0          0          0          0          0   libinit.o
+         6          0          0          0          0          0   libinit2.o
+         2          0          0          0          0          0   libshutdown.o
+         2          0          0          0          0          0   libshutdown2.o
+         8          4          0          0         96         68   libspace.o
+         8          4          0          0          0         68   rt_errno_addr_intlibspace.o
+         2          0          0          0          0          0   rtexit.o
+        10          0          0          0          0          0   rtexit2.o
+        74          0          0          0          0         80   sys_stackheap_outer.o
+         2          0          0          0          0         68   use_no_semi.o
+         2          0          0          0          0         68   use_no_semi_2.o
+        24          0          0          0          0        164   basic.o
+        98          4          0          0          0        140   d2f.o
+       826         16          0          0          0        492   daddsub_clz.o
+        24          0          0          0          0        116   dcmpi.o
+       688        140          0          0          0        256   ddiv.o
+       120          4          0          0          0        140   deqf.o
+        46          0          0          0          0        116   dflt_clz.o
+       340         12          0          0          0        152   dmul.o
+       156          4          0          0          0        140   dnaninf.o
+        12          0          0          0          0        116   dretinf.o
+        86          4          0          0          0        132   f2d.o
+       140          4          0          0          0        132   fnaninf.o
+        10          0          0          0          0        116   fpinit.o
+        10          0          0          0          0        116   fretinf.o
+         0          0          0          0          0          0   usenofp.o
+       100         28          0          0          0        372   dunder.o
+       964         92         56          0          0        316   log.o
+       248          0          0          0          0        152   poly.o
+         0          0          8          0          0          0   qnan.o
+
+    ----------------------------------------------------------------------
+      4212        324         64          0         96       3920   Library Totals
+        24          0          0          0          0          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Name
+
+       296         16          0          0         96        752   c_w.l
+      2580        188          0          0          0       2328   fz_wm.l
+      1312        120         64          0          0        840   m_wm.l
+
+    ----------------------------------------------------------------------
+      4212        324         64          0         96       3920   Library Totals
+
+    ----------------------------------------------------------------------
+
+==============================================================================
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
+
+     10304        840        400         20       2644     106550   Grand Totals
+     10304        840        400         20       2644     106550   ELF Image Totals
+     10304        840        400         20          0          0   ROM Totals
+
+==============================================================================
+
+    Total RO  Size (Code + RO Data)                10704 (  10.45kB)
+    Total RW  Size (RW Data + ZI Data)              2664 (   2.60kB)
+    Total ROM Size (Code + RO Data + RW Data)      10724 (  10.47kB)
+
+==============================================================================
+

@@ -1,0 +1,17 @@
+{
+    "files.associations": {
+        "sys.h": "c",
+        "tools.h": "c",
+        "led.h": "c",
+        "headerfiles.h": "c",
+        "implement.h": "c",
+        "usart.h": "c",
+        "delay.h": "c",
+        "gd32f30x.h": "c",
+        "gd32f30x_libopt.h": "c",
+        "gd32f30x_fmc.h": "c",
+        "gd32f30x_adc.h": "c",
+        "gd32f30x_rcu.h": "c",
+        "math.h": "c"
+    }
+}

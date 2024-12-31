@@ -1,0 +1,6 @@
+{
+    "files.associations": {
+        "headerfiles.h": "c",
+        "implement.h": "c"
+    }
+}
