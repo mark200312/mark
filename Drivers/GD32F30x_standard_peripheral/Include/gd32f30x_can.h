@@ -672,9 +672,11 @@ typedef enum {
 #define CAN_INT_RFNE0                      CAN_INTEN_RFNEIE0            /*!< receive FIFO0 not empty interrupt enable */
 #define CAN_INT_RFF0                       CAN_INTEN_RFFIE0             /*!< receive FIFO0 full interrupt enable */
 #define CAN_INT_RFO0                       CAN_INTEN_RFOIE0             /*!< receive FIFO0 overfull interrupt enable */
+
 #define CAN_INT_RFNE1                      CAN_INTEN_RFNEIE1            /*!< receive FIFO1 not empty interrupt enable */
 #define CAN_INT_RFF1                       CAN_INTEN_RFFIE1             /*!< receive FIFO1 full interrupt enable */
 #define CAN_INT_RFO1                       CAN_INTEN_RFOIE1             /*!< receive FIFO1 overfull interrupt enable */
+
 #define CAN_INT_WERR                       CAN_INTEN_WERRIE             /*!< warning error interrupt enable */
 #define CAN_INT_PERR                       CAN_INTEN_PERRIE             /*!< passive error interrupt enable */
 #define CAN_INT_BO                         CAN_INTEN_BOIE               /*!< bus-off interrupt enable */

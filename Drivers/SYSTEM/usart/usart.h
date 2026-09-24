@@ -1,29 +1,41 @@
 #ifndef __USART_H
 #define __USART_H
 
-#include "stdio.h"
 #include "sys.h"
 //////////////////////////////////////////////////////////////////////////////////	 
 //串口0初始化
 ////////////////////////////////////////////////////////////////////////////////// 
-//如果想串口中断接收，请不要注释以下宏定义
-#define USART_REC_LEN               200         /* 定义最大接收字节数 200 */
-#define USART_EN_RX                 1           /* 使能（1）/禁止（0）串口0接收 */
+#define RX_DATA_LEN					7	    	
 
-extern uint8_t  USART_RX_BUF[USART_REC_LEN];    /*接收缓冲,最大USART_REC_LEN个字节.末字节为换行符*/ 
-extern uint16_t USART_RX_STA;         		      /*接收状态标记*/	
-int RS485_SendBox_1_Data(uint8_t *buf,uint32_t len);   
-int RS485_SendBox_2_Data(uint8_t *buf,uint32_t len);   
-int RS485_Send_MasterData(uint8_t *buf,uint32_t len); 
+#define DELAY_485_SEND				10			
+/**************************************** 结构体定义 ****************************************/
+typedef struct {
 
-void usart_init(uint32_t bound);                /* 串口初始化函数 */
+    char buffer[DATA_LEN];
+    uint8_t read;
+    uint8_t write;
+    
+} CircularBuffer;
+/************************ 函数声明 **********/
+void Serial_Receive_Handle(void);
+
+void Box_Receive_Handle(int boxid);
+
+void clear_rxbufferMaster(void);
+void clear_tempbuffer(void);
+void Clear_Rxbuffer_Box(int boxid);
+void clear_rxCircularMaster(void);
+
+int RS485_Sendbox_0_Data(const void *buf, const uint8_t len);
+int RS485_Sendbox_1_Data(const void *buf, const uint8_t len);    
 
 
+void usart_0_2_init(uint32_t bound);
+void usart_1_init(uint32_t bound); 
+int Send_Box_Data(int boxid, const void *buf, uint8_t len);
+void Reply_MasterData(void);
 
-static void RS485_delay(__IO u32 nCount)   // 简单延时函数
- { 
- for (; nCount != 0; nCount--);
- }
+
 
 
   
