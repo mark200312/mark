@@ -1,55 +1,33 @@
-# Prerequisites
-*.d
-
-# Object files
+# ===== 编译中间产物 =====
 *.o
-*.ko
-*.obj
+*.d
+*.bc
 *.elf
-
-# Linker output
-*.ilk
 *.map
-*.exp
+*.lst
+objs/
+build/
 
-# Precompiled Headers
-*.gch
-*.pch
-
-# Libraries
-*.lib
+# ===== 厂商 SDK 预编译静态库（体积大，可从 SDK 重新获取）=====
 *.a
-*.la
-*.lo
+*.lib
 
-# Shared objects (inc. Windows DLLs)
-*.dll
-*.so
-*.so.*
-*.dylib
-
-# Executables
+# ===== 工具可执行文件 =====
 *.exe
-*.out
-*.app
-*.i*86
-*.x86_64
-*.hex
+*.dll
 
-# Debug files
-*.dSYM/
-*.su
-*.idb
-*.pdb
+# ===== 字库 / 字体大文件 =====
+*.ttf
 
-# Kernel Module Compile Results
-*.mod*
-*.cmd
-.tmp_versions/
-modules.order
-Module.symvers
-Mkfile.old
-dkms.conf
+# ===== 固件与下载二进制 =====
+*.bin
+*.uart
 
-# debug information files
-*.dwo
+# ===== 编辑器 / IDE 缓存与截图 =====
+.screenshots/
+.trae/
+.vscode/
+*.cbp
+
+# ===== 临时文件 =====
+*.local
