@@ -429,7 +429,7 @@ RAM1_SIZE = RAM1_END - RAM1_BEG;
 CODE_BEG = 0x6000100;
 MEMORY
 {
- code0(rx) : ORIGIN = CODE_BEG, LENGTH = 1048576
+ code0(rx) : ORIGIN = CODE_BEG, LENGTH = 8388608
  ram0(rwx) : ORIGIN = RAM0_BEG, LENGTH = RAM0_SIZE
 
 
@@ -2761,7 +2761,7 @@ data_code_begin = data_begin + data_size;
 data_code_size = SIZEOF(.data_code);
 ASSERT((data_code_size % 4) == 0,"!!! data_code_size Not Align 4 Bytes !!!");
 ps_ram_data_code_begin = data_code_begin + data_code_size;
-ASSERT(1048576 > text_size,"check sdk_config.h CONFIG_FLASH_SIZE < text_size");
+ASSERT(8388608 > text_size,"check sdk_config.h CONFIG_FLASH_SIZE < text_size");
 ASSERT(_HEAP_BEGIN > bss_begin,"_HEAP_BEGIN < bss_begin");
 ASSERT(_HEAP_BEGIN > data_addr,"_HEAP_BEGIN < data_addr");
 ASSERT(_HEAP_BEGIN > data_code_addr,"_HEAP_BEGIN < data_code_addr");

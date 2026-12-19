@@ -137,5 +137,9 @@ void board_init()
     fm_dev_init((void *)(&fm_dev_data));
 #endif
 
+    // 功放供电控制：原理图上 PA10 为喇叭功放电源使能脚，低电平有效
+    // 开机即拉低使能，保证喇叭有电工作；该脚不随播放状态变化，常使能
+    // gpio_set_mode(PORTA, PORT_PIN_10, PORT_OUTPUT_LOW);
+
 }
 

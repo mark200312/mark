@@ -33,7 +33,7 @@
 
 #define CONFIG_SPI_DATA_WIDTH                     2                // flash通信
 #define CONFIG_SPI_MODE                           0                // flash模式
-#define CONFIG_FLASH_SIZE                         1048576          // flash容量
+#define CONFIG_FLASH_SIZE                         8388608          // flash容量（64Mbit）
 #define TCFG_VM_SIZE                              32               // VM大小（K）
 
 #define TCFG_NORFLASH_DEV_ENABLE                  0                // 外置flash配置
@@ -44,7 +44,7 @@
 #define TCFG_FLASH_DEV_SPI_CS_PORT                IO_PORTA_07      // CS片选IO
 #endif // TCFG_NORFLASH_DEV_ENABLE
 
-#define TCFG_PWMLED_ENABLE                        1                // LED配置
+#define TCFG_PWMLED_ENABLE                        0                // LED配置
 #if TCFG_PWMLED_ENABLE
 #define TCFG_LED_LAYOUT                           ONE_IO_TWO_LED   // 连接方式
 #define TCFG_LED_RED_ENABLE                       1                // 红灯(Red)
@@ -120,7 +120,7 @@
 #define TCFG_HW_SPI1_BAUD                         3000000          // SPI1  时钟：与TCFG_WS2812_SPI_BAUD保持一致(3MHz，4位编码=750kbps，时序四项全满足手册)
 #endif // TCFG_HW_SPI1_ENABLE
 
-#define TCFG_HW_SPI2_ENABLE                       1                // 硬件SPI2
+#define TCFG_HW_SPI2_ENABLE                       0                // 硬件SPI2
 #if TCFG_HW_SPI2_ENABLE
 #define TCFG_HW_SPI2_PORT_CLK                     NO_CONFIG_PORT   // SPI2 CLK脚
 #define TCFG_HW_SPI2_PORT_DO                      NO_CONFIG_PORT   // SPI2  DO脚
@@ -156,7 +156,7 @@
 
 // ------------功能配置.json------------
 #define TCFG_APP_BT_EN                            1                // 蓝牙模式
-#define TCFG_APP_MUSIC_EN                         1                // 音乐模式
+#define TCFG_APP_MUSIC_EN                         0                // 音乐模式
 #define TCFG_APP_LINEIN_EN                        0                // LINEIN模式
 #define TCFG_APP_FM_EN                            0                // FM模式
 #define TCFG_APP_PC_EN                            0                // PC模式
@@ -165,7 +165,7 @@
 #define TCFG_APP_RECORD_EN                        0                // 录音模式
 #define TCFG_APP_SURROUND_SOUND_EN                0                // 环绕声接收模式
 #define TCFG_APP_MIC_EN                           0                // MIC模式
-#define TCFG_MIC_EFFECT_ENABLE                    1                // 混响使能
+#define TCFG_MIC_EFFECT_ENABLE                    0                // 混响使能：本产品做拾音律动灯效，仅一路MIC2(PG8)供采集用，关闭混响避免重复打开MIC2冲突并节省资源
 #define TCFG_MIX_RECORD_ENABLE                    0                // 混合录音使能
 #define TCFG_DEC_ID3_V2_ENABLE                    0                // ID3_V2
 #define TCFG_DEC_ID3_V1_ENABLE                    0                // ID3_V1
@@ -231,7 +231,7 @@
 #define TCFG_LDOIN_KEEP_FILTER_TIME               440              // 维持电压滤波时间(ms)
 #endif // TCFG_CHARGE_ENABLE
 
-#define TCFG_BATTERY_CURVE_ENABLE                 0                // 电池曲线配置
+#define TCFG_BATTERY_CURVE_ENABLE                 1                // 电池曲线配置
 
 // ------------电源配置.json------------
 
@@ -449,8 +449,8 @@
 // ------------升级配置.json------------
 
 // ------------音频配置.json------------
-#define TCFG_AUDIO_DAC_CONNECT_MODE               DAC_OUTPUT_LR    // 声道配置
-#define TCFG_AUDIO_DAC_MODE                       DAC_MODE_H2_SINGLE // 输出方式
+#define TCFG_AUDIO_DAC_CONNECT_MODE               DAC_OUTPUT_MONO_L       // 声道配置：只输出左声道(DACLP接功放)，释放DACRP/PG8给ADC2采麦克风
+#define TCFG_AUDIO_DAC_MODE                       DAC_MODE_H2_SINGLE // 输出方式（判决测试：验证H2模式下RP输出级偏置是否钳死PG8）
 #define TCFG_AUDIO_DAC_LIGHT_CLOSE_ENABLE         0X0              // 轻量关闭
 #define TCFG_AUDIO_VCM_CAP_EN                     0x1              // VCM电容
 #define TCFG_AUDIO_DAC_POWER_ON_MODE              0X0              // DAC开启模式
@@ -458,7 +458,7 @@
 #define TCFG_AUDIO_DAC_PA_ISEL0                   4                // PA_ISEL0
 #define TCFG_AUDIO_DAC_PA_ISEL1                   3                // PA_ISEL1
 #define TCFG_AUDIO_DAC_IO_ENABLE                  0                // DAC IO
-#define TCFG_AUDIO_DAC_POWER_BOOST                1                // 音量增强模式
+#define TCFG_AUDIO_DAC_POWER_BOOST                0                // 音量增强模式
 #define TCFG_AUDIO_L_CHANNEL_GAIN                 0x03             // L Channel
 #define TCFG_AUDIO_R_CHANNEL_GAIN                 0x03             // R Channel
 #define TCFG_AUDIO_DIGITAL_GAIN                   0                // Digital Gain
@@ -467,14 +467,14 @@
 #if TCFG_AUDIO_ADC_ENABLE
 #define TCFG_AUDIO_MIC_LDO_VSEL                   5                // MIC LDO 电压
 #define TCFG_AUDIO_MIC_LDO_ISEL                   2                // MIC LDO 电流
-#define TCFG_ADC0_ENABLE                          1                // 使能
+#define TCFG_ADC0_ENABLE                          1                // 使能（A/B测试：恢复出厂4槽扫描状态）
 #define TCFG_ADC0_MODE                            0                // 模式
 #define TCFG_ADC0_AIN_SEL                         1                // 输入端口
 #define TCFG_ADC0_BIAS_SEL                        1                // 供电端口
 #define TCFG_ADC0_BIAS_RSEL                       4                // MIC BIAS上拉电阻挡位
 #define TCFG_ADC0_DCC_LEVEL                       14               // DCC 档位
 #define TCFG_ADC0_POWER_IO                        49889            // IO供电选择
-#define TCFG_ADC1_ENABLE                          1                // 使能
+#define TCFG_ADC1_ENABLE                          1                // 使能（A/B测试：恢复出厂4槽扫描状态）
 #define TCFG_ADC1_MODE                            0                // 模式
 #define TCFG_ADC1_AIN_SEL                         1                // 输入端口
 #define TCFG_ADC1_BIAS_SEL                        2                // 供电端口
@@ -484,11 +484,11 @@
 #define TCFG_ADC2_ENABLE                          1                // 使能
 #define TCFG_ADC2_MODE                            0                // 模式
 #define TCFG_ADC2_AIN_SEL                         1                // 输入端口
-#define TCFG_ADC2_BIAS_SEL                        4                // 供电端口
+#define TCFG_ADC2_BIAS_SEL                        16               // 供电端口：AUDIO_MIC_LDO_PWR(BIT4)=PA0，内部MIC_LDO从PA0输出3.0V给麦克风供电（板上PA0经R27 2.2k接mic+，C38 1uF为LDO输出电容）
 #define TCFG_ADC2_BIAS_RSEL                       4                // MIC BIAS上拉电阻挡位
 #define TCFG_ADC2_DCC_LEVEL                       14               // DCC 档位
 #define TCFG_ADC2_POWER_IO                        49889            // IO供电选择
-#define TCFG_ADC3_ENABLE                          1                // 使能
+#define TCFG_ADC3_ENABLE                          1                // 使能（A/B测试：恢复出厂4槽扫描状态）
 #define TCFG_ADC3_MODE                            0                // 模式
 #define TCFG_ADC3_AIN_SEL                         1                // 输入端口
 #define TCFG_ADC3_BIAS_SEL                        8                // 供电端口

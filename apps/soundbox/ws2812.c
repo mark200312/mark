@@ -46,8 +46,14 @@
 #define WS2812_BITS_PER_LED      (24 * 4)
 /* 整条灯带需要的 SPI 字节数：总位数向上取整到字节，编译期即可确定，无需动态分配 */
 #define WS2812_SPI_BYTES         ((TCFG_WS2812_LED_NUM * WS2812_BITS_PER_LED + 7) / 8)
+/* 帧前纯低电平字节数：128×8×333ns≈340us，满足 WS2812 复位要求(≥280us)。
+   单独一次 spi_dma_send 发低电平无效，因为紧接着的数据还要再启动一次 SPI，
+   第二次启动的毛刺会紧贴在数据前被首灯吃掉；必须拼成一次 DMA 发完。 */
+#define WS2812_LOW_BYTES         128
+#define WS2812_BIT_START         (WS2812_LOW_BYTES * 8)                  // 数据区在发送缓冲中的起始 bit（前置低电平之后）
 
-static u8 ws2812_tx_buf[WS2812_SPI_BYTES] __attribute__((aligned(4))); // SPI 发送缓存，4 字节对齐，兼容 DMA/字访问
+static u8 ws2812_tx_buf[WS2812_LOW_BYTES + WS2812_SPI_BYTES] __attribute__((aligned(4))); // 发送缓存：前置低电平 + 整帧数据
+static u8 ws2812_need_low;                                             // 下一帧是否需要前置低电平：上电首帧与 DVFS 换档后置1，其余帧只发数据
 static u8 ws2812_inited;                                               // 初始化标志：0=未初始化，1=SPI 已成功打开
 static u32 ws2812_last_sys_clk;                                        // 上一次刷新 SPI 分频时的 sys 时钟频率；0 表示尚未刷过分频，用于判断 DVFS 是否换档
 
@@ -70,6 +76,8 @@ static void ws2812_pack_bit(u32 *bit_idx, u8 one)
             ws2812_tx_buf[*bit_idx >> 3] |= 0x80 >> (*bit_idx & 0x7);// 字节下标=bit/8，位屏蔽字=0x80>>(bit%8)
         }
         (*bit_idx)++;                                               // 处理完一个 SPI 位，下标后移一位
+
+        
     }
 }
 
@@ -84,7 +92,8 @@ static void ws2812_pack_bit(u32 *bit_idx, u8 one)
 int ws2812_init(void)
 {
     if (ws2812_inited) {                                                    // 已初始化过则直接返回，防止重复 spi_open
-        return 0;                                                           // 幂等处理，允许多个模块各自调用初始化
+        return 0;                                            
+                       // 幂等处理，允许多个模块各自调用初始化
     }
 
     struct spi_platform_data *cfg = get_hw_spi_config(TCFG_WS2812_SPI_DEV); // 取 device_config.c 中 SPI1 的编译期只读配置
@@ -101,22 +110,13 @@ int ws2812_init(void)
     }
 
     ws2812_inited = 1;                                                      // 标记初始化完成，后续 set_all 才允许发送
+    ws2812_need_low = 1;                                                    // 上电首帧必须带前置低电平，冲掉 SPI 首启毛刺
     ws2812_last_sys_clk = clk_get("sys");                                   // 记录当前 sys 频率，flush 中据此判断是否需要重设分频
     printf("[ws2812] spi%d open ok, baud=%d\n",
            TCFG_WS2812_SPI_DEV, (int)spi_get_baud(TCFG_WS2812_SPI_DEV));     // 打印实际波特率，用于确认3MHz分频是否精确
     return 0;                                                               // 初始化成功
 }
 
-/**
- * @brief  所有灯珠显示同一种颜色
- * @param  r 红色分量 0~255
- * @param  g 绿色分量 0~255
- * @param  b 蓝色分量 0~255
- * @return 无
- * @note   调用时机：业务层灯效控制，必须在 ws2812_init() 成功之后调用；
- * @note   风险：本函数为阻塞发送，整条灯带约 0.78ms（180 字节@3MHz DMA=480us + 300us 复位延时），
- *         禁止在中断、定时器回调等实时性要求高的上下文调用。
- */
 /**
  * @brief  把一颗灯珠的 GRB 24bit 按 4 位编码写入发送缓存
  * @param  bit_idx 当前 SPI 位下标（指针传入，函数返回后已后移 96 位）
@@ -150,13 +150,17 @@ static void ws2812_flush(void)
     if (cur_sys_clk != ws2812_last_sys_clk) {                         // 仅当 sys 频率真的变化时才重配 SPI 分频
         spi_set_baud(TCFG_WS2812_SPI_DEV, TCFG_WS2812_SPI_BAUD);      // 按当前时钟重算分频，尽量锁定目标波特率
         ws2812_last_sys_clk = cur_sys_clk;                            // 记录本次分频对应的时钟，供下次对比
+        ws2812_need_low = 1;                                          // 重配分频会在 DO 上冒毛刺，下一帧必须带前置低电平
     }
-    /* 帧前补 1 字节 0x00：让 DO 先输出一段纯低电平（8bit×333ns≈2.66us 无高脉冲），
-       吸收 SPI 外设启动瞬间 DO 的初始电平跳变毛刺。WS2812 靠高脉冲宽度判定位，
-       纯低电平不计数为逻辑位，因此不会造成数据后移，却能让首灯进入干净的复位等待态，
-       避免启动毛刺被首灯当成有效数据吃掉、导致整帧后移一颗（首灯不亮）。 */
-    spi_send_byte(TCFG_WS2812_SPI_DEV, 0x00);                         // 帧前补低电平
-    spi_dma_send(TCFG_WS2812_SPI_DEV, ws2812_tx_buf, sizeof(ws2812_tx_buf)); // 阻塞发送整帧（分频稳定时不重配，无双帧毛刺）
+    /* 上电首帧和换档后：一次 DMA 连发"前置 340us 低电平 + 数据"，把 SPI 启动/重配的毛刺
+       关在低电平段里，由 ≥280us 复位丢弃，数据从干净状态开始，首灯不会错位成绿色。
+       其余帧时钟稳定无毛刺，只发数据即可，不必每帧都加 340us。 */
+    if (ws2812_need_low) {
+        spi_dma_send(TCFG_WS2812_SPI_DEV, ws2812_tx_buf, sizeof(ws2812_tx_buf)); // 前置低电平 + 数据，一次发完
+        ws2812_need_low = 0;                                          // 只加一帧，后续恢复正常发送
+    } else {
+        spi_dma_send(TCFG_WS2812_SPI_DEV, ws2812_tx_buf + WS2812_LOW_BYTES, WS2812_SPI_BYTES); // 只发数据区
+    }
     /* 帧后补 1 字节 0x00：强制 DO 以低电平结束。否则 DO 会停在最后一颗 B 的 bit0 电平上，
        若该位为 1，DO 将保持高电平 300us，不构成 WS2812 要求的 ≥280us 复位低电平，
        下一帧起始相位错乱。补 0x00 后 DO 可靠拉低，再配合 udelay(300) 形成稳定复位。 */
@@ -171,7 +175,7 @@ void ws2812_set_all(u8 r, u8 g, u8 b)
     }
 
     memset(ws2812_tx_buf, 0, sizeof(ws2812_tx_buf));                // 清空缓存（pack_bit 只置 1 不清 0）
-    u32 bit_idx = 0;                                               // 从头开始写
+    u32 bit_idx = WS2812_BIT_START;                               // 跳过前置低电平区，从数据区开始写
     for (u32 led = 0; led < TCFG_WS2812_LED_NUM; led++) {          // 逐颗灯珠填同样的颜色
         ws2812_pack_led(&bit_idx, r, g, b);                        // 编码一颗灯珠的 24bit
     }
@@ -190,7 +194,7 @@ void ws2812_set_one(u8 index, u8 r, u8 g, u8 b)
      * 避免灯带中途出现异常锁存；位宽无关、可证正确，保持与 set_all 一致的编码路径。
      */
     memset(ws2812_tx_buf, 0, sizeof(ws2812_tx_buf));               // 先整体清零，pack_bit 只置 1 不清 0
-    u32 bit_idx = 0;                                               // 从第 0 颗开始顺序编码，保证每颗 24bit 位对齐
+    u32 bit_idx = WS2812_BIT_START;                               // 跳过前置低电平区，从数据区开始编码，保证每颗 24bit 位对齐
     for (u32 led = 0; led < TCFG_WS2812_LED_NUM; led++) {          // 逐颗灯珠编码，保证每颗 24bit 对齐
         if (led == index) {
             ws2812_pack_led(&bit_idx, r, g, b);                    // 目标灯珠写指定颜色
@@ -222,7 +226,7 @@ void ws2812_set_frame(const u8 *rgb, u32 led_num)
     }
 
     memset(ws2812_tx_buf, 0, sizeof(ws2812_tx_buf));               // 整体清零，pack_bit 只置 1 不清 0
-    u32 bit_idx = 0;                                               // 从第 0 颗开始顺序编码，保证每颗 24bit 位对齐
+    u32 bit_idx = WS2812_BIT_START;                               // 跳过前置低电平区，从数据区开始编码，保证每颗 24bit 位对齐
     for (u32 led = 0; led < TCFG_WS2812_LED_NUM; led++) {          // 逐颗编码整条灯带（固定长度，位对齐不漂移）
         if (led < led_num && rgb) {                                // 前 led_num 颗从数组取色，其余（或 rgb 为 NULL）熄灭
             u8 r = rgb[led * 3 + 0];                               // 第 led 颗的红色分量
@@ -257,28 +261,5 @@ u32 ws2812_get_spi_baud(void)
 {
     return spi_get_baud(TCFG_WS2812_SPI_DEV);          // 读取驱动内部记录的当前波特率
 }
-
-#if TCFG_WS2812_BOOT_TEST_EN
-/**
- * @brief  开机点亮测试：初始化后全部显示暗白色，用于确认 PB3 接线和时序
- * @param  无
- * @return 恒返回 0，避免 late_initcall 调用链因返回值异常
- * @note   调用时机：late_initcall 阶段，系统初始化完成后自动执行；
- * @note   风险：灯珠较多时全亮电流较大，测试亮度取 0x20 控制电流，
- *         量产时把 TCFG_WS2812_BOOT_TEST_EN 置 0 关闭测试。
- */
-static int ws2812_boot_test(void)
-{
-    if (ws2812_init()) {                                            // SPI 初始化失败则直接退出，不打印成功日志、不点灯
-        return 0;
-    }
-
-    printf("[ws2812] init ok, led_num=%d\n", TCFG_WS2812_LED_NUM);   // 打印初始化结果，显示在调试串口（PA7，2Mbps）
-    ws2812_set_all(0x20, 0x20, 0x20);                               // 全部显示暗白色（R=G=B=0x20），便于观察 15 颗灯是否都亮
-    return 0;
-}
-
-late_initcall(ws2812_boot_test);   // 注册到 late_initcall 链表，系统初始化完成后自动调用
-#endif /* TCFG_WS2812_BOOT_TEST_EN */
 
 #endif /* TCFG_WS2812_ENABLE */

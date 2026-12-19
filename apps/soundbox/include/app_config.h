@@ -59,23 +59,101 @@
 #define TCFG_WS2812_ENABLE          1        //WS2812灯带总开关
 #define TCFG_WS2812_SPI_DEV         1        //使用硬件SPI1，DO已配置到IO_PORTB_03
 #define TCFG_WS2812_SPI_BAUD        3000000  //SPI时钟3MHz：3M/4位编码=750kbps≈手册800kbps；T0H=333ns/T1H=667ns/T0L=1000ns/T1L=667ns四项全落手册容差内；boot192M(÷64)与空闲24M(÷8)均整除，Ts恒为333.33ns零漂移
-#define TCFG_WS2812_LED_NUM         15       //灯珠数量：实际15颗
-#define TCFG_WS2812_BOOT_TEST_EN    0        //开机点亮测试，已由灯效演示任务替代，保持关闭
+#define TCFG_WS2812_LED_NUM         15      //灯珠数量：实际15颗
 
 //*********************************************************************************//
-//                          拾音律动灯效配置（方案B：全灯同色混合）                  //
+//                          拾音律动灯效配置                                        //
 //*********************************************************************************//
-#define TCFG_BEAT_LED_ENABLE        1        //灯效渲染模块总开关
+#define TCFG_BEAT_LED_ENABLE        1        //灯效模块总开关(拾音采集+FFT+节拍检测+场景渲染)
 #define TCFG_BEAT_LED_FPS           30       //灯效刷新帧率，配合音频分析帧率使用
-#define TCFG_BEAT_LED_BASE_BRIGHT   16       //无节拍时的底色亮度 0~255，避免完全熄灭
-#define TCFG_BEAT_LED_MAX_BRIGHT    200      //节拍命中瞬间的峰值亮度 0~255，限制功耗
-#define TCFG_BEAT_LED_BEAT_DECAY    45       //节拍后每帧亮度衰减百分比 0~100，越大衰减越快
-#define TCFG_BEAT_LED_COLOR_SMOOTH  40       //颜色平滑系数 0~100，越大跟随越快、越小越柔和
-#define TCFG_BEAT_LED_DEMO_EN       1        //无音频输入时的彩虹演示模式，联调完成后置0
-#define TCFG_BEAT_LED_IDLE_DELAY    20       //空闲时任务轮询间隔(单位tick,10ms/tick)，20=200ms，约5fps
-#define TCFG_BEAT_LED_TASK_PRIO     2        //灯效任务优先级(数值越大越高)：2低于btctrler(4)/jlstream(5)，点灯不抢音频
-#define TCFG_BEAT_LED_TASK_STACK    256      //灯效任务栈，单位u32字(不是字节)：256字=1KB，接FFT后再按需扩大
-#define TCFG_BEAT_LED_LOG_FRAMES    15       //演示模式日志打印间隔(帧)：15帧=0.5s，与1s节拍错开可同时看到beat=0/1
+#define TCFG_BEAT_LED_TASK_PRIO     2        //灯效任务优先级(数值越大越高)：2低于jlstream/btstack(3)、btctrler(4)、音频子线程(5)，点灯不抢音频
+#define TCFG_BEAT_LED_TASK_STACK    1024      //灯效任务栈，单位u32字(不是字节)：1024字=4KB
+#define TCFG_BEAT_LED_LOG_FRAMES    15       //采集统计日志打印间隔(帧)：15帧=0.5s
+
+//*********************************************************************************//
+//                     PG8(MIC2/ADC2) 拾音采集与频谱分析配置                        //
+//*********************************************************************************//
+#define TCFG_BEAT_MIC_SAMPLE_RATE       16000 //采集采样率(Hz)：总扫描率，单通道=16k/4槽=4kHz
+#define TCFG_BEAT_MIC_ADC_GAIN          17    //模拟增益档位0~19(步进2dB，17=+26dB约20倍)：比原14档再放大2倍，解决手机半音量/小音量音乐进不去
+#define TCFG_BEAT_MIC_FRAME_STRIDE      4     //ADC回调每帧的通道槽数(实测MIC2在槽0，其余3槽为未接通道)，按此步长抽取本通道
+#define TCFG_BEAT_MIC_IRQ_POINTS        128   //每次ADC中断采样点数：128点@16k=8ms一次中断
+#define TCFG_BEAT_MIC_BUF_NUM           2     //采样缓冲块数(乒乓)
+#define TCFG_BEAT_FFT_POINTS            256   //FFT点数：256点@4kHz单通道=64ms窗，频率分辨率15.625Hz
+#define TCFG_BEAT_WIN_FRAMES            16    //自适应阈值滑窗长度(FFT帧数)：4kHz下256点≈64ms/帧，16帧≈1秒
+#define TCFG_BEAT_THRESHOLD_X100        110   //节拍阈值=滑窗平均通量×该值/100，从1.0抬到1.1，配合人声否决挡掉说话的零散小通量
+#define TCFG_BEAT_MIN_THRESHOLD         35    //阈值下限：保持35，正常音量鼓点flux常30~50，太低会让鼓点进不去
+#define TCFG_BEAT_REFRACTORY            4     //命中后不应期(FFT帧数)：4帧≈256ms，原3帧(192ms)挡不住200~250ms的重复触发，导致间隔序列里混进大量半拍
+#define TCFG_BEAT_VOICE_REJECT_X100     160   //人声否决-通量比：人声带通量 > 检测带通量×160% 才判为说话(原主力判据)
+#define TCFG_BEAT_VOICE_KICK_RATIO_X100 100  //人声否决-能量比：从120收紧到100(voice>kick)；说话voice/kick稳定1.2~2.5必触发，环境声≈1.0也触发，音乐底鼓0.3~0.5不触发
+#define TCFG_IMPACT_REJECT_EN            1    //机械冲击否决总开关：挡敲桌/拍打/摔落这类低频瞬态(声学上与底鼓同源，只能靠过载+次声峰特征筛掉)
+#define TCFG_IMPACT_PP_MAX                0   //冲击否决-过载门：0=关闭。增益14(+20dB)下外界音乐pp就有15000~32000，旧的8000门限把音乐全判成拍打(实测每帧IMPACT-REJECT)；只保留次声峰判据
+#define TCFG_IMPACT_SUBSONIC_MAG          0   //冲击否决-次声峰门：0=关闭。bin1~2(15~31Hz)的150~330幅值实为50Hz工频在矩形窗下的频谱泄漏，原门限150把大量安静帧误判成拍桌
+
+//*********************************************************************************//
+//              节奏门控（商品货逻辑：只有成节奏的音乐才律动）                        //
+//*********************************************************************************//
+#define TCFG_RHYTHM_MIN_MS              240   //节拍间隔下限(ms)：从250降到230，允许480ms/2=240ms的折算结果通过；说话音节间隔仍大多<230ms被挡，安全边界足够
+#define TCFG_RHYTHM_MAX_MS              1000  //入场节拍间隔上限(ms)：说话词间停顿/换气常>1000ms会被判超界，仍留足慢歌空间
+#define TCFG_RHYTHM_ACTIVE_MAX_MS       2000  //律动中间隔上限(ms)：间奏/轻乐句拍点稀疏(实测770/1052/1092/1798ms)，仍按1000判超界会连续miss清缓冲→4.5秒无合法间隔误退(日志mxsll3r4 22:24.492)；放宽到2000，入场仍严格1000
+#define TCFG_RHYTHM_MIN_CNT             6     //稳定节拍间隔数量：从6降到5(连续6次命中才进)，配合FOLD放宽后入场更快(~2.8秒)
+#define TCFG_RHYTHM_WIN                 6     //节拍间隔环形缓冲长度：只保留最近6个间隔
+#define TCFG_RHYTHM_JITTER_X100         50    //间隔波动容限(%)：从40提到50，密集切分鼓点音乐(IOI=570/360/900/600/870/480)折算后波动40.6%，40%刚好被挡在门外；50%能过，随机敲桌仍过不了
+#define TCFG_RHYTHM_FOLD_EN             1     //间隔折算开关：维持1，容忍音乐漏检/变奏导致的半拍/倍拍
+#define TCFG_RHYTHM_FOLD_MAX            3     //最大折算倍数：维持3，容忍3倍间隔(如270/810)折算回1拍
+#define TCFG_RHYTHM_FOLD_TOL_X100       30    //折算容限(%)：从15提到30，570vs720差21%、870vs720差21%之前折不回导致进不去；30%能把这些正常切分折算回1拍
+#define TCFG_RHYTHM_REARM_X100          70    //幅度迟滞恢复阈值(%)：能量回落到上次触发值的70%以下才允许下一拍，防止持续响度连成一片闪
+#define TCFG_RHYTHM_REARM_MS            200   //迟滞兜底恢复(ms)：距上次命中超过该时间无条件重新武装，防止低幅度命中后门限卡在70%以下永不恢复
+#define TCFG_RHYTHM_STALE_MS            4000  //音乐停止判定(ms)：律动期间连续4秒平滑能量低于"音乐确认门"就退出(实际含0.5秒平滑衰减约4~5秒内必退)
+#define TCFG_RHYTHM_STALE_K_X10         16    //音乐确认门(×0.1=×1.6)：从1.8降到1.6，音乐轻乐句env=95 vs fl=52×1.6=83留足余量不误退；环境噪声(≈1×底噪)过不了，且停后节奏判据仍会4.5秒兜底退出
+#define TCFG_RHYTHM_ENV_WIN             8     //平滑能量窗口(FFT帧)：8帧≈0.5秒，抗单帧尖峰(敲一下/关门抬不动平均值)
+#define TCFG_RHYTHM_VOICE_VET_EN        0     //律动期间说话验证开关：默认关闭——实测明亮/带人声音乐 voice(b2+b3)常>lowmid(b1+b2)，vbm累计到1152ms会误退正在播放的音乐；说话退出改由 sustain_ok(持续发声占比)判据负责
+#define TCFG_RHYTHM_VOICE_VET_MS        3000  //说话特征累计时长门限(ms)：仅开关打开时生效
+#define TCFG_RHYTHM_SPEECH_WIN          16    //入场人声占比滑窗长度(FFT帧)：16帧≈1秒
+#define TCFG_RHYTHM_SPEECH_VOICE_X100   70    //入场人声占比否决门限(%)：最近1秒voice(b2+b3)>lowmid(b1+b2)帧占比≥70%判为说话不让进；音乐实测~32%，说话~70~90%；只在入场检查不影响律动中
+#define TCFG_RHYTHM_SPEECH_LOW_X100     65    //低频独占帧判定门限(%)：voice(b2+b3) < lowmid(b1+b2)×65% 判为"低频独占"(人声低频为主)；从55提到65，日志mxsmd08s说话voice/lowmid在0.4~0.65之间晃，55%时sl只有50~68导致拦不住也退不掉，65%后实测~90%帧命中
+#define TCFG_RHYTHM_SPEECH_LOW_RATIO_X100 75  //低频独占门限(%)：最近1秒低频独占帧占比≥75%判为说话；入场用它否决进入，律动中用它触发退出
+#define TCFG_RHYTHM_SPEECH_EXIT_EN      1     //律动期间低频独占说话退出开关：音乐停后大声说话(日志mxsm12u8 04:40停后sl=75~100持续25秒才退)，占比≥75%持续4秒→退出
+#define TCFG_RHYTHM_SPEECH_EXIT_MS      4000  //律动期间说话退出持续时长(ms)：4秒，音乐停后说话4~5秒内退出
+#define TCFG_RHYTHM_NO_RHYTHM_EXIT_EN   1     //律动期间节奏性退出开关：连续4秒无合法节拍间隔或间隔持续不稳定→退出；配合"忽略<230ms假拍+折算容限30%+波动50%"，音乐轻乐句也能保持稳定不误退，而说话/噪音/敲桌退不掉能量判据的由它兜住
+#define TCFG_RHYTHM_NO_RHYTHM_MS        4500  //节奏不稳/无合法间隔持续时长门限(ms)：设4.5秒，音乐轻乐句里合法间隔最长间隔实测3.6秒(留余量不误退)，停后4.5秒内必退
+#define TCFG_RHYTHM_IOI_MISS_MAX        3     //连续IOI超界容忍次数：从硬编码2提到3，间奏/漏检多一次机会不立刻清缓冲；说话/敲桌本来就攒不到6个稳定间隔，清不清缓冲不影响入场拦截
+#define TCFG_MUSIC_SUSTAIN_EN           1     //音乐持续性判据：靠"能量是否持续高于底噪"区分持续音乐与敲桌/关门/说话，能量层最有效的一招
+#define TCFG_MUSIC_SUSTAIN_GATE_AFTER_ACTIVE_EN 1  //律动期间sustain放行：入场时sustain挡敲桌/说话误入(保留)，一旦进入律动状态，时间层已接管节奏判定，能量层不再卡onset；否则间奏/稀疏鼓点会同时触发sustain掉→onset断→ioi_clear→stale跑到→退出，两层锁死导致刚进就退
+#define TCFG_MUSIC_SUSTAIN_WIN          16    //持续性统计窗口(FFT帧)：16帧≈1秒，正好覆盖两三个节拍周期
+#define TCFG_MUSIC_SUSTAIN_X100         80    //响帧占比门限(%)：音乐持续发声≥80%，敲桌/关门<20%，说话停顿多约60~75%
+#define TCFG_MUSIC_LOUD_K_X10           15    //"响帧"定义-相对门：本帧能量 > 底噪×1.5(×10定点)
+#define TCFG_MUSIC_LOUD_MIN             90    //"响帧"定义-绝对下限：从100降到90；之前100让音乐间奏kick=85-99都不算响帧→sustain_ok恒0；降到90后音乐间奏能过，说话kick≈80-90仍在边缘，配合能量比否决双保险
+#define TCFG_NOISE_FLOOR_K_X10          25    //稳态噪声门倍数(×0.1)：入场阶段能量需超过底噪2.5倍才允许计入节拍(挡环境声/敲桌)
+#define TCFG_RHYTHM_ACTIVE_GATE_K_X10   15    //律动期间幅度门倍数(×0.1)：从2.5降到1.5，音乐变轻的乐句kick=94~136(<2.5×fl=130被挡光)能继续计入节拍；实测fl=52时1.5×=78，轻乐句94+都能过
+#define TCFG_NOISE_FLOOR_DOWN_SHIFT     1     //底噪下跟速度(右移1位=÷2)：能量低于底噪时快速跟随下行
+#define TCFG_NOISE_FLOOR_UP_SHIFT       6     //底噪上爬速度(右移6位=÷64)：能量高于底噪时极慢上爬，避免被音乐抬高
+
+//*********************************************************************************//
+//                        观景香薰灯效：场景状态机配置                                //
+//*********************************************************************************//
+#define TCFG_SCENE_DEFAULT              3     //上电默认场景：0=柔和常亮，1=呼吸，2=渐变，3=观景律动，4=关灯（当前无按键，固定进观景律动）
+#define TCFG_BOOT_ANIM_MS               2000  //上电流水渐亮动画总时长(ms)：15颗灯依次点亮
+#define TCFG_SCENE_SOLID_X100           30    //柔和常亮场景亮度(%)：30%=约76/255，现场按需调
+#define TCFG_IDLE_MIN_X100              15     //无音乐时柔和呼吸的亮度下限(%)：直接线性占空比，不做gamma压缩，否则几乎全黑
+#define TCFG_IDLE_MAX_X100              30    //无音乐时柔和呼吸的亮度上限(%)：放大一点让呼吸肉眼可见，便于确认灯没卡死
+#define TCFG_BASE_MIN_X100              30    //观景律动底光下限(%)：安静时的最低基础亮度
+#define TCFG_BASE_MAX_X100              100   //观景律动底光上限(%)：声音最响时底光能到的最高值
+#define TCFG_BRIGHT_GAMMA2_EN           1     //亮度gamma开关：1=亮度做平方(视觉线性、低亮更暗、高低差距更明显)，0=线性占空比
+#define TCFG_BASE_E_FLOOR               60    //绝对噪声门：随ADC增益+20dB同比放大10倍(原6)，低于该值视为静音
+#define TCFG_BASE_PEAK_FLOOR            160   //AGC峰值下限：随ADC增益同比放大10倍(原16)，防止安静时归一化爆表
+#define TCFG_BASE_PEAK_UP_X256          64    //AGC峰值上升系数(×1/256)：能量变大时快速跟上
+#define TCFG_BASE_PEAK_DOWN_X256        16    //AGC峰值下降系数(×1/256)：约0.5秒时间常数，声音变小后亮度回落更跟手(原8约1秒，听感拖)
+#define TCFG_PULSE_GAIN_X100            80    //节拍脉冲亮度增量(%)：命中节拍时在底光上额外叠加
+#define TCFG_PULSE_DECAY_MS             180   //节拍脉冲衰减时间(ms)：鼓点拖尾更短更利落(原320偏长)
+#define TCFG_BREATHE_PERIOD_MS          4000  //呼吸场景一个完整明暗周期(ms)
+#define TCFG_GRADIENT_PERIOD_MS         12000 //渐变场景一个完整色轮周期(ms)
+#define TCFG_RAINBOW_SATURATION         100   //彩虹饱和度(%)：100=最艳，降低会发白
+#define TCFG_BEAT_HUE_STEP              90    //节拍换色：每个鼓点色相跳变角度(度)
+#define TCFG_HUE_SPEED_BASE             10    //彩虹基础转速(度/秒)：10≈36秒转一圈
+#define TCFG_HUE_SPEED_GAIN             150   //满能量时额外增加的转速(度/秒)：越响转得越快
+#define TCFG_HUE_BEAT_BOOST             20    //能量变速模式下，命中节拍时额外的色相冲量(度)
+#define TCFG_COLOR_MODE_DEFAULT         1     //默认颜色模式：0=匀速彩虹 1=节拍换色+能量变速 2=能量变速 3=频谱染色 4=纯色
+#define TCFG_COLOR_WARM                 0xFF7A18 //暖色(橙)：上电动画与纯色/呼吸场景的基调色
 
 #define NO_CONFIG_PORT						(-1)
 

@@ -1,4 +1,4 @@
-# ===== 编译中间产物 =====
+# ===== 编译中间产物（可再生，勿上传）=====
 *.o
 *.d
 *.bc
@@ -6,28 +6,23 @@
 *.map
 *.lst
 objs/
-build/
 
-# ===== 厂商 SDK 预编译静态库（体积大，可从 SDK 重新获取）=====
-*.a
-*.lib
+# build/ 里只有 fileList.mk / fileList.dumy 是每次编译由 genFileList.c 再生的；
+# Makefile.mk、genFileList.c、include_dir.txt、README、fileList.c 是编译核心，必须上传
+build/fileList.mk
+build/fileList.dumy
 
-# ===== 工具可执行文件 =====
-*.exe
-*.dll
-
-# ===== 字库 / 字体大文件 =====
-*.ttf
-
-# ===== 固件与下载二进制 =====
-*.bin
-*.uart
-
-# ===== 编辑器 / IDE 缓存与截图 =====
+# ===== 编辑器缓存（不上传）=====
 .screenshots/
 .trae/
-.vscode/
+_bak_micdebug/
 *.cbp
-
-# ===== 临时文件 =====
 *.local
+
+# ===== 编译依赖：以下类型已纳入版本控制，保证 clone 后可直接编译 =====
+# *.a / *.lib    厂商预编译静态库（cpu/br28/liba/，143 个约 58MB）
+# *.exe / *.dll  编译与下载工具（tools/utils/、cpu/br28/tools/）
+# *.bin / *.uart 加载器与 OTA 资源（cpu/br28/tools/）
+# *.ttf          字库文件
+# .vscode/       编译任务配置（tasks.json / winmk.bat / c_cpp_properties.json）
+# 请勿把这些类型重新加回忽略，否则 clone 下来的仓库因缺库/缺工具无法编译。

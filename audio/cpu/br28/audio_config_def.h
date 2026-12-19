@@ -17,7 +17,7 @@
 // 			ASS通用配置
 //**************************************
 #define MEDIA_24BIT_ENABLE					TCFG_AUDIO_BIT_WIDTH
-#define AUD_DAC_TRIM_ENABLE					1
+#define AUD_DAC_TRIM_ENABLE					0	// 诊断Build C：跳过DAC trim（不读不写VM里的trim值，DAC用上电默认偏置）——验证"VM里残缺的trim值毒化了DAC偏置导致MIC输入网络失效"假设
 #define TCFG_AUDIO_DAC_NOISEGATE_ENABLE     1
 #define AUDIO_DAC_MAX_SAMPLE_RATE           48000
 
